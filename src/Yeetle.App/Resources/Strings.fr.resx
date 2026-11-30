@@ -232,7 +232,7 @@ Fermez tout programme qui pourrait l'utiliser, puis relancez Yeetle.</value>
     <value>Arrêter la session</value>
   </data>
   <data name="StopSessionTip" xml:space="preserve">
-    <value>Terminer la session (Échap)</value>
+    <value>Terminer la session (Échap) : le résumé, puis l'enregistrer ou l'abandonner, puis la bibliothèque.</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>Retour</value>
@@ -270,27 +270,6 @@ Fermez tout programme qui pourrait l'utiliser, puis relancez Yeetle.</value>
   <data name="DiscardSession" xml:space="preserve">
     <value>Abandonner</value>
   </data>
-  <data name="CloseDuringSessionTitle" xml:space="preserve">
-    <value>Une session est en cours</value>
-  </data>
-  <data name="CloseDuringSessionMessage" xml:space="preserve">
-    <value>{0} gardés, {1} yeetés, {2} passés jusqu'ici. Enregistrer ces décisions avant de quitter ?</value>
-  </data>
-  <data name="SaveAndLeave" xml:space="preserve">
-    <value>Enregistrer et quitter</value>
-  </data>
-  <data name="DiscardAndLeave" xml:space="preserve">
-    <value>Abandonner et quitter</value>
-  </data>
-  <data name="InterruptedTitle" xml:space="preserve">
-    <value>Session inachevée</value>
-  </data>
-  <data name="InterruptedMessage" xml:space="preserve">
-    <value>Une session commencée le {0:g} n'a pas été terminée ({1} clips décidés). Que faut-il en faire ?</value>
-  </data>
-  <data name="Resume" xml:space="preserve">
-    <value>Reprendre</value>
-  </data>
   <data name="Commit" xml:space="preserve">
     <value>Valider</value>
   </data>
@@ -322,7 +301,7 @@ Fermez tout programme qui pourrait l'utiliser, puis relancez Yeetle.</value>
     <value>Nom du tag…</value>
   </data>
   <data name="RulePickOne" xml:space="preserve">
-    <value>un seul</value>
+    <value>exclusif</value>
   </data>
   <data name="RulePickMany" xml:space="preserve">
     <value>plusieurs</value>
@@ -351,17 +330,11 @@ Fermez tout programme qui pourrait l'utiliser, puis relancez Yeetle.</value>
   <data name="TagManagerTitle" xml:space="preserve">
     <value>Gestionnaire de tags</value>
   </data>
-  <data name="TagManagerHint" xml:space="preserve">
-    <value>Les boîtes contiennent les tags et portent les règles. Les changements sont enregistrés tout de suite et s'appliquent aussi à une session en cours. L'ordre ici est celui des noms de fichiers renommés.</value>
-  </data>
   <data name="NoTagsInManager" xml:space="preserve">
-    <value>Pas encore de tags. Commencez par une boîte, par exemple « Jeu » (un seul) ou « Moments » (plusieurs).</value>
+    <value>Pas encore de tags. Commencez par une boîte, par exemple « Jeu » (exclusif) ou « Moments » (plusieurs).</value>
   </data>
   <data name="AddTopLevelBox" xml:space="preserve">
     <value>+ Nouvelle boîte principale</value>
-  </data>
-  <data name="AddTag" xml:space="preserve">
-    <value>+ Tag</value>
   </data>
   <data name="DirectlyUnderTag" xml:space="preserve">
     <value>Directement sous {0}</value>
@@ -377,9 +350,6 @@ Fermez tout programme qui pourrait l'utiliser, puis relancez Yeetle.</value>
   </data>
   <data name="PendingTagHint" xml:space="preserve">
     <value>« {0} » n'est pas encore un tag. Appuyez sur + Tag dans la boîte qui lui correspond.</value>
-  </data>
-  <data name="SelectSomething" xml:space="preserve">
-    <value>Sélectionnez un tag ou une boîte pour le modifier.</value>
   </data>
   <data name="NameLabel" xml:space="preserve">
     <value>Nom</value>
@@ -413,15 +383,6 @@ Fermez tout programme qui pourrait l'utiliser, puis relancez Yeetle.</value>
   </data>
   <data name="HotkeyTaken" xml:space="preserve">
     <value>{0} est déjà utilisée par un autre tag.</value>
-  </data>
-  <data name="UsageLabel" xml:space="preserve">
-    <value>Utilisé sur</value>
-  </data>
-  <data name="TagClipCount" xml:space="preserve">
-    <value>{0} clip(s)</value>
-  </data>
-  <data name="FileNameFormLabel" xml:space="preserve">
-    <value>Dans les noms de fichiers renommés</value>
   </data>
   <data name="BelowThisTag" xml:space="preserve">
     <value>Sous ce tag</value>
@@ -697,9 +658,6 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="EditorSaveFailed" xml:space="preserve">
     <value>La dernière modification n'a pas pu être enregistrée : {0}</value>
   </data>
-  <data name="EditorSavedHint" xml:space="preserve">
-    <value>Les modifications sont enregistrées tout de suite. Ctrl+Z les annule.</value>
-  </data>
   <data name="BackToLibrary" xml:space="preserve">
     <value>Retour à la bibliothèque</value>
   </data>
@@ -848,10 +806,10 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
     <value>Ouvrir le fichier de tags</value>
   </data>
   <data name="ImportTagFile" xml:space="preserve">
-    <value>Ajouter les tags du fichier</value>
+    <value>Ajouter des tags...</value>
   </data>
   <data name="TagFileHint" xml:space="preserve">
-    <value>Vos tags sont aussi gardés dans un fichier modifiable avec n'importe quel éditeur de texte (tags.json). Yeetle y prend ce qui est nouveau à chaque démarrage, ou tout de suite avec Ajouter les tags du fichier. Il ne supprime ni ne renomme jamais rien : faites-le ici.</value>
+    <value>Vos tags sont aussi gardés dans un fichier modifiable avec n'importe quel éditeur de texte (tags.json). Yeetle y ajoute ce qui est nouveau à chaque démarrage. Ajouter des tags... ajoute ce qui est nouveau dans un fichier choisi ; rien n'est jamais supprimé ni renommé : faites-le ici.</value>
   </data>
   <data name="TagFileAdded" xml:space="preserve">
     <value>{0} tags ajoutés depuis le fichier de tags.</value>
@@ -883,14 +841,20 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="UpdateFailedTip" xml:space="preserve">
     <value>Yeetle {0} n'a pas pu être téléchargé. Vérifiez la connexion et cliquez pour réessayer.</value>
   </data>
-  <data name="UpdateDuringSessionMessage" xml:space="preserve">
-    <value>{0} gardés, {1} yeetés, {2} passés jusqu'ici. Enregistrer ces décisions avant la mise à jour ? Yeetle redémarre avec la nouvelle version.</value>
+  <data name="UpdatePromptTitle" xml:space="preserve">
+    <value>Mise à jour trouvée</value>
   </data>
-  <data name="SaveAndUpdate" xml:space="preserve">
-    <value>Enregistrer et mettre à jour</value>
+  <data name="UpdatePromptMessage" xml:space="preserve">
+    <value>Une mise à jour de {0} vers {1} a été trouvée. Voulez-vous mettre à jour maintenant ?</value>
   </data>
-  <data name="DiscardAndUpdate" xml:space="preserve">
-    <value>Abandonner et mettre à jour</value>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Oui</value>
+  </data>
+  <data name="UpdateSkipVersion" xml:space="preserve">
+    <value>Ignorer cette version</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Plus tard</value>
   </data>
   <data name="TagFilterCount" xml:space="preserve">
     <value>({0})</value>
@@ -927,9 +891,6 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   </data>
   <data name="ReviewedDayTimeFormat" xml:space="preserve">
     <value>{0:g}</value>
-  </data>
-  <data name="DecisionNow" xml:space="preserve">
-    <value>maintenant {0}</value>
   </data>
   <data name="DecisionNowTip" xml:space="preserve">
     <value>Décidé autrement depuis cette session. Le badge montre ce qui a été décidé alors.</value>
@@ -1269,5 +1230,86 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   </data>
   <data name="HomeReady" xml:space="preserve">
     <value>Prêt à trier</value>
+  </data>
+  <data name="PauseSession" xml:space="preserve">
+    <value>Mettre en pause</value>
+  </data>
+  <data name="PauseSessionTip" xml:space="preserve">
+    <value>Quitter la session pour l'instant et la reprendre plus tard là où vous l'avez laissée ; rien n'est perdu. Fermer Yeetle fait de même.</value>
+  </data>
+  <data name="ResumeSession" xml:space="preserve">
+    <value>Reprendre la session</value>
+  </data>
+  <data name="HomePaused" xml:space="preserve">
+    <value>Une session est en pause : {0} clips décidés sur {1}.</value>
+  </data>
+  <data name="SwitchDecisionTip" xml:space="preserve">
+    <value>Cliquez pour passer de Gardé à Yeeté et inversement (Entrée garde, Suppr yeete).</value>
+  </data>
+  <data name="TagFileType" xml:space="preserve">
+    <value>Fichiers de tags</value>
+  </data>
+  <data name="PickTagFileTitle" xml:space="preserve">
+    <value>Choisir un fichier de tags</value>
+  </data>
+  <data name="ResetTags" xml:space="preserve">
+    <value>Réinitialiser les tags...</value>
+  </data>
+  <data name="ResetTagsTip" xml:space="preserve">
+    <value>Rend vos tags exactement ceux d'un fichier de tags, comme default-tags.json (les tags livrés avec Yeetle). Demande d'abord et fait une sauvegarde.</value>
+  </data>
+  <data name="ResetTagsTitle" xml:space="preserve">
+    <value>Réinitialiser les tags selon ce fichier ?</value>
+  </data>
+  <data name="ResetTagsMessage" xml:space="preserve">
+    <value>Vos tags deviendront exactement ceux de {0} : les boîtes et tags absents du fichier sont supprimés (les clips qui les portent les gardent comme tags supprimés), les supprimés présents dans le fichier reviennent, et noms, ordre et règles suivent le fichier. Une sauvegarde est faite avant. Ctrl+Z ne peut pas l'annuler.</value>
+  </data>
+  <data name="ResetTagsConfirm" xml:space="preserve">
+    <value>Réinitialiser</value>
+  </data>
+  <data name="TagFileReset" xml:space="preserve">
+    <value>Tags réinitialisés : {0} tags ajoutés, {1} boîtes et tags supprimés.</value>
+  </data>
+  <data name="TagChangeUndone" xml:space="preserve">
+    <value>Dernière modification annulée.</value>
+  </data>
+  <data name="NothingToUndo" xml:space="preserve">
+    <value>Plus rien à annuler (Ctrl+Z annule les {0} dernières modifications).</value>
+  </data>
+  <data name="TagDeletedUndoHint" xml:space="preserve">
+    <value>« {0} » supprimé. Ctrl+Z le fait revenir.</value>
+  </data>
+  <data name="DeleteWithChildrenMessage" xml:space="preserve">
+    <value>Cela supprimera « {0} » et tous les tags en dessous. Les clips qui les portent ({1}) les gardent comme tags supprimés. Êtes-vous sûr ?</value>
+  </data>
+  <data name="FindClipsWithTag" xml:space="preserve">
+    <value>Trouver les clips avec ce tag</value>
+  </data>
+  <data name="FindClipsTip" xml:space="preserve">
+    <value>Ouvre la bibliothèque filtrée sur ce tag ({0} clips). Pas pendant une session.</value>
+  </data>
+  <data name="ExclusiveLabel" xml:space="preserve">
+    <value>Exclusif</value>
+  </data>
+  <data name="ExclusiveTip" xml:space="preserve">
+    <value>Un clip reçoit au plus un tag de cette boîte : en choisir un autre le remplace. Décoché, autant qu'on veut.</value>
+  </data>
+  <data name="DeleteTagBadgeTip" xml:space="preserve">
+    <value>Supprimer ce tag (Ctrl+Z le fait revenir)</value>
+  </data>
+  <data name="AddTagTip" xml:space="preserve">
+    <value>Ajouter un tag à cette boîte</value>
+  </data>
+  <data name="NoTagMatchInManager" xml:space="preserve">
+    <value>Aucun tag ne correspond à la recherche.</value>
+  </data>
+  <data name="TagSearchPlaceholder" xml:space="preserve">
+    <value>Chercher des tags</value>
+  </data>
+  <data name="RenameFilesTo" xml:space="preserve">
+    <value>Renommer les fichiers en :</value>
+  </data>
+  <data name="RenameFilesToTip" xml:space="preserve">
+    <value>Ce que ce tag écrit dans les noms de fichiers renommés, par ex. WD pour Wardogs. Vide, il écrit son nom.</value>
   </data>
 </root>

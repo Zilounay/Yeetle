@@ -30,6 +30,8 @@ public sealed class JsonTagFiles(AppPaths paths) : ITagFiles
 
     public string UserFilePath => paths.Tags;
 
+    public string DefaultCopyPath => paths.DefaultTags;
+
     public VocabularyTemplate LoadDefault() => Parse(DefaultText());
 
     public VocabularyTemplate LoadUserFile()
@@ -40,6 +42,18 @@ public sealed class JsonTagFiles(AppPaths paths) : ITagFiles
             File.WriteAllText(paths.Tags, DefaultText());
         }
         return Parse(File.ReadAllText(paths.Tags));
+    }
+
+    public VocabularyTemplate Load(string path) => Parse(File.ReadAllText(path));
+
+    // Only written when it differs, so a start does not touch the disk for nothing.
+    public void WriteDefaultCopy()
+    {
+        var text = DefaultText();
+        if (File.Exists(paths.DefaultTags) && File.ReadAllText(paths.DefaultTags) == text)
+            return;
+        Directory.CreateDirectory(paths.Root);
+        File.WriteAllText(paths.DefaultTags, text);
     }
 
     public static string DefaultText()

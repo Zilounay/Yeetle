@@ -42,16 +42,35 @@ public partial class VideoOverlayWindow : Window
         _idleTimer.Tick += (_, _) => GoIdle();
         PointerMoved += (_, _) => WakeUp();
         PointerEntered += (_, _) => WakeUp();
-        // Theatre mode (#95): the right edge slides the Tags panel in; leaving it slides it away.
-        TagEdge.PointerEntered += (_, _) => TagDrawer.Classes.Set(OpenClass, true);
-        TagDrawer.PointerExited += (_, _) => TagDrawer.Classes.Set(OpenClass, false);
+        // The sound and speed blocks open on hover, and stay open near them for a moment (#69 review).
+        _sound = new HoverExpander(this, SoundBlock);
+        _ = new HoverExpander(this, SpeedBlock);
+        // Theatre mode (#95): the right edge slides the Tags panel in; leaving it slides it away, and
+        // the clip's tags over the picture make room for it meanwhile.
+        _drawer = new HoverExpander(this, TagDrawer, trigger: TagEdge);
+        _drawer.OpenChanged += (_, open) => Root.Classes.Set(DrawerOpenClass, open);
         // A list opened from the sound block is a window of its own: the block stays open meanwhile.
         foreach (var list in new[] { AudioTracks, AudioDevices })
         {
             list.DropDownOpened += (_, _) => SetPinned(true);
             list.DropDownClosed += (_, _) => SetPinned(false);
         }
+        // A click on the picture plays or pauses (#69 review).
+        ClickArea.PointerPressed += OnPictureClicked;
         DataContextChanged += (_, _) => FollowDecisions();
+    }
+
+    private readonly HoverExpander _sound;
+    private readonly HoverExpander _drawer;
+
+    private void OnPictureClicked(object? sender, PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(ClickArea).Properties.IsLeftButtonPressed
+            || DataContext is not MainWindowViewModel { Player.TogglePauseCommand: var toggle } || !toggle.CanExecute(null))
+            return;
+        e.Handled = true;
+        toggle.Execute(null);
+        WakeUp();
     }
 
     // How long the mouse may rest over the video before the controls fade out (#93).
@@ -88,7 +107,7 @@ public partial class VideoOverlayWindow : Window
     private void SetPinned(bool open)
     {
         _listOpen = open;
-        SoundBlock.Classes.Set(PinnedClass, open);
+        _sound.SetPinned(open);
         if (!open)
             WakeUp();
     }
@@ -142,8 +161,7 @@ public partial class VideoOverlayWindow : Window
 
     private const string IdleClass = "idle";
     private const string ChromeClass = "chrome";
-    private const string PinnedClass = "pinned";
-    private const string OpenClass = "open";
+    private const string DrawerOpenClass = "drawerOpen";
 
     // Shows the overlay over the area and keeps it there as the owner moves or resizes.
     public void Follow(Window owner, Control area)

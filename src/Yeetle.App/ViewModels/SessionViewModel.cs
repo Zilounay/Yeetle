@@ -34,7 +34,7 @@ public sealed partial class SessionViewModel : ViewModelBase
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsHome))]
     [NotifyCanExecuteChangedFor(nameof(KeepCommand), nameof(YeetCommand), nameof(SkipCommand), nameof(BackCommand),
-        nameof(UndoCommand), nameof(StopCommand), nameof(StartCommand), nameof(GoToClipCommand))]
+        nameof(UndoCommand), nameof(StopCommand), nameof(PauseCommand), nameof(StartCommand), nameof(GoToClipCommand))]
     private bool _isActive;
 
     [ObservableProperty]
@@ -143,16 +143,25 @@ public sealed partial class SessionViewModel : ViewModelBase
         }
         else
         {
+            OnPropertyChanged(nameof(StartText));
             _ = RefreshHomeAsync();
         }
     }
 
+    // The home page: the session paused, if one is (the journal of a session never ended), or how
+    // many clips wait for a new one.
     public async Task RefreshHomeAsync()
     {
         if (IsActive)
             return;
+        var paused = _sessions.FindUnfinishedAsync();
         NewCount = await _sessions.CountNewAsync();
-        HomeText = NewCount > 0 ? string.Format(Strings.HomeNewClips, NewCount) : Strings.HomeNoNewClips;
+        Paused = await paused;
+        if (IsActive)
+            return;
+        HomeText = Paused is { } session
+            ? string.Format(Strings.HomePaused, session.Decided, session.Snapshot.Clips.Count)
+            : NewCount > 0 ? string.Format(Strings.HomeNewClips, NewCount) : Strings.HomeNoNewClips;
         IsHomeLoaded = true;
     }
 
@@ -160,59 +169,59 @@ public sealed partial class SessionViewModel : ViewModelBase
     [ObservableProperty]
     private bool _isHomeLoaded;
 
-    // After a crash: Resume / Commit / Discard (spec §5). Closing the question asks again next start.
-    public async Task OfferUnfinishedAsync()
+    // A session paused (#69 review): Pause, closing the app or a crash leave it in the journal, and
+    // Start picks it up where it was left.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsPaused), nameof(StartText))]
+    [NotifyCanExecuteChangedFor(nameof(StartCommand))]
+    private UnfinishedSession? _paused;
+
+    public bool IsPaused => Paused is not null;
+
+    public string StartText => IsPaused ? Strings.ResumeSession : Strings.StartSession;
+
+    // Raised when a session is paused or has ended, so the window can show the library.
+    public event EventHandler? Left;
+
+    // Closing the window mid-session pauses it: only Stop, or the last clip, ends a session. The
+    // window waits until the journal is written. Never refuses.
+    public async Task<bool> ConfirmCloseAsync()
     {
-        if (await _sessions.FindUnfinishedAsync() is not { } unfinished)
-            return;
-        var choice = await _dialogs.ChooseAsync(Strings.InterruptedTitle,
-            string.Format(Strings.InterruptedMessage, unfinished.StartedAt, unfinished.Decided),
-            [(Strings.Resume, Ending.Resume), (Strings.Commit, Ending.Save), (Strings.Discard, Ending.Discard)]);
-        switch (choice)
+        if (_session is not null)
         {
-            case Ending.Resume:
-                Begin(await _sessions.ResumeAsync(unfinished));
-                break;
-            case Ending.Save:
-                if (await SaveAsync(unfinished.Id, unfinished.Snapshot.Clips))
-                    await OfferFileOperationsAsync(unfinished.Snapshot.Clips);
-                break;
-            case Ending.Discard:
-                await DiscardAsync(unfinished.Id);
-                break;
+            await _sessions.FlushJournalAsync();
+            await LeaveAsync();
         }
+        return true;
     }
 
-    // Asked when the window closes mid-session. False keeps the app open.
-    public Task<bool> ConfirmCloseAsync() =>
-        ConfirmLeaveAsync(Strings.CloseDuringSessionMessage, Strings.SaveAndLeave, Strings.DiscardAndLeave);
-
-    // Before restarting into an update (#22): the same choice as when closing.
-    public Task<bool> ConfirmUpdateAsync() =>
-        ConfirmLeaveAsync(Strings.UpdateDuringSessionMessage, Strings.SaveAndUpdate, Strings.DiscardAndUpdate);
-
-    // Save / Discard / Cancel when a running session has to end. True once it has ended (or when
-    // none runs); false keeps it going.
-    private async Task<bool> ConfirmLeaveAsync(string message, string save, string discard)
-    {
-        if (_session is not { } session)
-            return true;
-        var choice = await _dialogs.ChooseAsync(Strings.CloseDuringSessionTitle, Summary(message, session),
-            [(save, Ending.Save), (discard, Ending.Discard)]);
-        return choice is { } ending && await EndAsync(ending);
-    }
+    // Before restarting into an update (#22): the same as closing.
+    public Task<bool> ConfirmUpdateAsync() => ConfirmCloseAsync();
 
     [RelayCommand(CanExecute = nameof(CanStart))]
     private async Task StartAsync()
     {
         Notice = string.Empty;
-        if (await _sessions.StartAsync() is { } session)
+        var session = Paused is { } paused ? await _sessions.ResumeAsync(paused) : await _sessions.StartAsync();
+        Paused = null;
+        if (session is not null)
             Begin(session);
         else
             await RefreshHomeAsync();
     }
 
-    private bool CanStart() => !IsActive && NewCount > 0;
+    private bool CanStart() => !IsActive && (NewCount > 0 || IsPaused);
+
+    // Leaves the session as it is, to come back to it later; everything is in the journal already.
+    [RelayCommand(CanExecute = nameof(IsActive))]
+    private async Task PauseAsync()
+    {
+        if (_session is null)
+            return;
+        await _sessions.FlushJournalAsync();
+        await LeaveAsync();
+        Left?.Invoke(this, EventArgs.Empty);
+    }
 
     [RelayCommand(CanExecute = nameof(IsActive))]
     private async Task KeepAsync()
@@ -311,8 +320,11 @@ public sealed partial class SessionViewModel : ViewModelBase
         if (choice is { } ending)
         {
             var reviews = session.Reviews;
-            if (await EndAsync(ending == SummaryChoice.Commit ? Ending.Save : Ending.Discard) && ending == SummaryChoice.Commit)
+            var ended = await EndAsync(ending == SummaryChoice.Commit ? Ending.Save : Ending.Discard);
+            if (ended && ending == SummaryChoice.Commit)
                 await OfferFileOperationsAsync(reviews);
+            if (ended)
+                Left?.Invoke(this, EventArgs.Empty);
         }
         else if (session.IsAtEnd)
         {
@@ -329,6 +341,15 @@ public sealed partial class SessionViewModel : ViewModelBase
             : await DiscardAsync(session.Id);
         if (!saved)
             return false;
+        await LeaveAsync();
+        return true;
+    }
+
+    // The screen lets go of the session, saved, discarded or paused.
+    private async Task LeaveAsync()
+    {
+        if (_session is not { } session)
+            return;
         session.Changed -= OnSessionChanged;
         _session = null;
         Tags.Attach(null);
@@ -341,7 +362,6 @@ public sealed partial class SessionViewModel : ViewModelBase
         await _player.ReleaseFilesAsync();
         await RefreshHomeAsync();
         Changed?.Invoke(this, EventArgs.Empty);
-        return true;
     }
 
     // After a commit, two separate opt-in prompts (spec §5): delete the yeeted files, then rename
@@ -466,14 +486,8 @@ public sealed partial class SessionViewModel : ViewModelBase
         }
     }
 
-    private static string Summary(string format, ActiveSession session) => string.Format(format,
-        session.Reviews.Count(r => r.Decision == Decision.Kept),
-        session.Reviews.Count(r => r.Decision == Decision.Yeeted),
-        session.Reviews.Count(r => r.Visited && r.Decision == Decision.New));
-
     private enum Ending
     {
-        Resume,
         Save,
         Discard,
     }

@@ -15,6 +15,26 @@
         <Style Selector="Button.chip TextBlock">
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
+        <!-- The decision chip: green for Kept, red for Yeeted, as the Keep and Yeet buttons. -->
+        <Style Selector="Button.decisionChip">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="Margin" Value="0,0,0,14" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="CornerRadius" Value="{StaticResource YtChipRadius}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.decisionChip.kept, Button.decisionChip.kept:pointerover">
+            <Setter Property="Background" Value="{StaticResource YtKeepBrush}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.decisionChip.yeeted, Button.decisionChip.yeeted:pointerover">
+            <Setter Property="Background" Value="{StaticResource YtYeetBrush}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
         <Style Selector="TextBlock.boxTitle">
             <Setter Property="FontSize" Value="13" />
             <Setter Property="FontWeight" Value="Bold" />
@@ -48,6 +68,21 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
             </StackPanel>
+
+            <!-- The clip's decision, first and in its colour, when it is Kept or Yeeted (#69 review). On
+                 a clip opened from the Explorer a click switches it. -->
+            <Button DockPanel.Dock="Top" Classes="decisionChip" Classes.kept="{Binding IsKept}" Classes.yeeted="{Binding IsYeeted}"
+                    Command="{Binding ClickDecisionCommand}" IsHitTestVisible="{Binding CanSwitchDecision}"
+                    IsVisible="{Binding HasDecision}" ToolTip.Tip="{res:Tr SwitchDecisionTip}"
+                    AutomationProperties.Name="{Binding DecisionText}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Panel>
+                        <TextBlock Classes="icon" FontSize="14" Foreground="White" Text="{StaticResource IconCheck}" IsVisible="{Binding IsKept}" />
+                        <TextBlock Classes="icon" FontSize="14" Foreground="White" Text="{StaticResource IconClose}" IsVisible="{Binding IsYeeted}" />
+                    </Panel>
+                    <TextBlock VerticalAlignment="Center" Text="{Binding DecisionText}" />
+                </StackPanel>
+            </Button>
 
             <TextBlock DockPanel.Dock="Top" Text="{Binding Message}" TextWrapping="Wrap" Margin="0,0,0,10"
                        Foreground="{StaticResource YtDangerTextBrush}"

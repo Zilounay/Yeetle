@@ -27,6 +27,7 @@
         <x:String x:Key="IconCheck">&#xE73E;</x:String>
         <x:String x:Key="IconClose">&#xE711;</x:String>
         <x:String x:Key="IconForward">&#xE72A;</x:String>
+        <x:String x:Key="IconBack">&#xE72B;</x:String>
         <x:String x:Key="IconAdd">&#xE710;</x:String>
         <x:String x:Key="IconWarning">&#xE7BA;</x:String>
         <x:String x:Key="IconVideo">&#xE714;</x:String>

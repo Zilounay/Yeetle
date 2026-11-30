@@ -29,6 +29,11 @@ public static class FileNameBuilder
         return string.Concat(kept.Take(MaxTagLength));
     }
 
+    // What a tag writes in filenames: its own "Rename files to" text when the user gave one in the
+    // Tag Manager (Wardogs as WD), else its name; made safe the same way either way.
+    public static string FormOf(string tagName, string? fileName) =>
+        ForFileName(string.IsNullOrWhiteSpace(fileName) ? tagName : fileName);
+
     // tagNames come in Tag Manager order. isTaken tells whether a name is already used in the
     // folder (case-insensitively, as Windows does), not counting the file being renamed. The date
     // always comes after the tags, so the name can never be reserved (CON, NUL) or end in a dot.

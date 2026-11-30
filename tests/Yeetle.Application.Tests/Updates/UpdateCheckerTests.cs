@@ -5,7 +5,7 @@ namespace Yeetle.Application.Tests.Updates;
 
 public class UpdateCheckerTests
 {
-    private static readonly AvailableUpdate Newer = new("0.0.2");
+    private static readonly AvailableUpdate Newer = new("0.0.2", "0.0.1");
 
     private static CancellationToken Cancellation => TestContext.Current.CancellationToken;
 
@@ -21,6 +21,16 @@ public class UpdateCheckerTests
         _updates.Found = Newer;
 
         Assert.Equal(Newer, await _checker.CheckAsync(Cancellation));
+    }
+
+    [Fact]
+    public async Task The_startup_check_does_not_offer_a_skipped_version()
+    {
+        _updates.Found = Newer;
+
+        Assert.Null(await _checker.CheckAtStartupAsync(Newer.Version, Cancellation));
+        Assert.Equal(Newer, await _checker.CheckAtStartupAsync("0.0.1", Cancellation));
+        Assert.Equal(Newer, await _checker.CheckAtStartupAsync(null, Cancellation));
     }
 
     [Fact]

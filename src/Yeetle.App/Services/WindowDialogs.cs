@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Platform.Storage;
 using Yeetle.App.Resources;
 using Yeetle.App.ViewModels;
 using Yeetle.App.Views;
@@ -38,6 +39,8 @@ public sealed class WindowDialogs(
         {
             if (newTagName is not null && open.DataContext is TagManagerViewModel viewModel)
                 viewModel.PendingName = newTagName;
+            if (open.WindowState == WindowState.Minimized)
+                open.WindowState = WindowState.Normal;
             open.Activate();
             return;
         }
@@ -56,6 +59,34 @@ public sealed class WindowDialogs(
         else
             window.Show();
     }
+
+    // The Tag Manager is owned by the main window, so it would stay in front of it: it is minimized,
+    // still open, and the Tag Manager button brings it back.
+    public void ShowMainWindow()
+    {
+        if (_tagManager is { } tagManager)
+            tagManager.WindowState = WindowState.Minimized;
+        if (Avalonia.Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow: { } main })
+            main.Activate();
+    }
+
+    // Opens in the folder of the tags files, where tags.json and default-tags.json sit side by side.
+    public async Task<string?> PickTagFileAsync(string title, string folder)
+    {
+        if (ActiveWindow() is not { } window)
+            return null;
+        var storage = window.StorageProvider;
+        var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = title,
+            AllowMultiple = false,
+            SuggestedStartLocation = await storage.TryGetFolderFromPathAsync(folder),
+            FileTypeFilter = [new FilePickerFileType(Strings.TagFileType) { Patterns = [TagFilePattern] }],
+        });
+        return files.FirstOrDefault()?.TryGetLocalPath();
+    }
+
+    private const string TagFilePattern = "*.json";
 
     public void ShowSettings()
     {

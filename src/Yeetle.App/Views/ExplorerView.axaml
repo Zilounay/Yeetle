@@ -10,6 +10,8 @@
          selection toolbar, the clip table and a footer on the right, each side a glass card. -->
     <UserControl.Resources>
         <x:Double x:Key="DimmedOpacity">0.55</x:Double>
+        <!-- A past session's decision changed since: still readable under its line. -->
+        <x:Double x:Key="StruckOpacity">0.75</x:Double>
         <!-- Column widths, shared by the header and the rows. -->
         <GridLength x:Key="DateColumn">150</GridLength>
         <GridLength x:Key="DurationColumn">80</GridLength>
@@ -83,8 +85,28 @@
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="FontWeight" Value="Bold" />
         </Style>
-        <Style Selector="Border.clipRow Border.pill">
-            <Setter Property="Margin" Value="8,0,0,0" />
+        <!-- The decision struck through: a thick line across the pill, in its text colour. -->
+        <Style Selector="Rectangle.strike">
+            <Setter Property="IsVisible" Value="False" />
+            <Setter Property="Height" Value="2" />
+            <Setter Property="Margin" Value="3,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Fill" Value="{StaticResource YtTextSecondaryBrush}" />
+        </Style>
+        <Style Selector="Panel.struck Rectangle.strike">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="Panel.struck Border.pill">
+            <Setter Property="Opacity" Value="{StaticResource StruckOpacity}" />
+        </Style>
+        <Style Selector="Rectangle.strike.kept">
+            <Setter Property="Fill" Value="{StaticResource YtKeepTextBrush}" />
+        </Style>
+        <Style Selector="Rectangle.strike.yeeted">
+            <Setter Property="Fill" Value="{StaticResource YtYeetTextBrush}" />
+        </Style>
+        <Style Selector="Rectangle.strike.new">
+            <Setter Property="Fill" Value="{StaticResource YtNewTextBrush}" />
         </Style>
     </UserControl.Styles>
 
@@ -158,6 +180,8 @@
                             <TreeView.Styles>
                                 <Style Selector="TreeView.filters TreeViewItem" x:DataType="vm:TagFilterItem">
                                     <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                                    <!-- In Sessions mode, only the tags of the session picked (#69 review). -->
+                                    <Setter Property="IsVisible" Value="{Binding IsShown}" />
                                 </Style>
                                 <!-- Ticking is what filters; a selected row would only look like it does too. -->
                                 <Style Selector="TreeView.filters TreeViewItem:selected /template/ Border#SelectionBorder">
@@ -168,7 +192,7 @@
                                 </Style>
                             </TreeView.Styles>
                             <TreeView.ItemTemplate>
-                                <TreeDataTemplate DataType="vm:TagFilterItem" ItemsSource="{Binding Children}">
+                                <TreeDataTemplate DataType="vm:TagFilterItem" ItemsSource="{Binding ShownChildren}">
                                     <Panel>
                                         <TextBlock Classes="label" Text="{Binding Label}" VerticalAlignment="Center" IsVisible="{Binding IsHeader}" />
                                         <CheckBox IsChecked="{Binding IsChecked}" IsVisible="{Binding IsTag}" MinHeight="0">
@@ -324,16 +348,30 @@
                                                 <ColumnDefinition Width="2*" />
                                             </Grid.ColumnDefinitions>
                                             <DockPanel>
-                                                <Border DockPanel.Dock="Right" Classes="pill warning" IsVisible="{Binding HasStateBadge}">
-                                                    <TextBlock Text="{Binding StateBadge}" />
-                                                </Border>
-                                                <!-- A past session's clip decided otherwise since: "now Kept" (#72). -->
-                                                <TextBlock DockPanel.Dock="Right" Classes="count" Margin="6,0,0,0" Text="{Binding DecisionNow}"
-                                                           IsVisible="{Binding HasDecisionNow}" ToolTip.Tip="{res:Tr DecisionNowTip}" />
-                                                <Border DockPanel.Dock="Right" Classes="pill neutral" Classes.yeeted="{Binding IsYeeted}"
-                                                        Classes.kept="{Binding IsKept}" IsVisible="{Binding HasDecisionBadge}">
-                                                    <TextBlock Text="{Binding DecisionBadge}" />
-                                                </Border>
+                                                <!-- The decision in its colour, then the file state; a past session's
+                                                     clip decided otherwise since shows "~Skipped~ → Yeeted" (#69 review). -->
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6" Margin="8,0,0,0">
+                                                    <Panel Classes.struck="{Binding HasDecisionNow}">
+                                                        <Border Classes="pill decision" Classes.kept="{Binding Decision.IsKept}"
+                                                                Classes.yeeted="{Binding Decision.IsYeeted}" Classes.new="{Binding Decision.IsNew}"
+                                                                Classes.neutral="{Binding Decision.IsSkipped}">
+                                                            <TextBlock Text="{Binding Decision.Text}" />
+                                                        </Border>
+                                                        <Rectangle Classes="strike" Classes.kept="{Binding Decision.IsKept}"
+                                                                   Classes.yeeted="{Binding Decision.IsYeeted}" Classes.new="{Binding Decision.IsNew}" />
+                                                    </Panel>
+                                                    <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasDecisionNow}"
+                                                                ToolTip.Tip="{res:Tr DecisionNowTip}">
+                                                        <TextBlock Classes="count" Text="→" />
+                                                        <Border Classes="pill decision" Classes.kept="{Binding DecisionNow.IsKept}"
+                                                                Classes.yeeted="{Binding DecisionNow.IsYeeted}" Classes.new="{Binding DecisionNow.IsNew}">
+                                                            <TextBlock Text="{Binding DecisionNow.Text}" />
+                                                        </Border>
+                                                    </StackPanel>
+                                                    <Border Classes="pill warning" IsVisible="{Binding HasStateBadge}">
+                                                        <TextBlock Text="{Binding StateBadge}" />
+                                                    </Border>
+                                                </StackPanel>
                                                 <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
                                                            ToolTip.Tip="{Binding Clip.FullPath}" VerticalAlignment="Center" />
                                             </DockPanel>

@@ -1,7 +1,8 @@
 namespace Yeetle.Application.Updates;
 
-// A newer version published on GitHub Releases (spec §12). Version is shown to the user, e.g. "0.0.2".
-public sealed record AvailableUpdate(string Version);
+// A newer version published on GitHub Releases (spec §12). Both versions are shown to the user, e.g.
+// "Update from 0.0.1 to 0.0.2".
+public sealed record AvailableUpdate(string Version, string CurrentVersion);
 
 // One-click updates (spec §12): installed copies check GitHub Releases, download the new version
 // and restart into it. The only network calls besides usage statistics (CLAUDE.md invariant 5).

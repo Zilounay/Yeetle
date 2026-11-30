@@ -51,6 +51,61 @@ public sealed class SqliteVocabularyImportStore(SqliteConnectionFactory connecti
         return plan.NewTagCount;
     }
 
+    // Nodes found again get the file's name, place and rules and come back if deleted; new ones are
+    // created; the rest are retired with their hotkeys freed, as a delete does (spec §6).
+    public (int Added, int Retired) Reset(VocabularyTemplate template)
+    {
+        using var connection = connections.Open();
+        using var transaction = connection.BeginTransaction();
+        var nodes = connection.Query<NodeRow>("SELECT Id, Kind, ParentId, Name, Retired FROM Nodes;", transaction: transaction)
+            .Select(n => new VocabularyNode(n.Id, Enum.Parse<NodeKind>(n.Kind), n.ParentId, n.Name, n.Retired))
+            .ToList();
+        var paths = connection.Query<(string Path, long NodeId)>("SELECT Path, NodeId FROM ImportedPaths;", transaction: transaction)
+            .ToDictionary(p => p.Path, p => p.NodeId);
+        var plan = VocabularyReset.Plan(template, nodes, paths);
+
+        var ids = new List<long>(plan.Nodes.Count);
+        foreach (var node in plan.Nodes)
+        {
+            var isBox = node.Kind == NodeKind.Box;
+            var values = new
+            {
+                id = node.ExistingId,
+                kind = node.Kind.ToString(),
+                parentId = node.Parent is { } parent ? ids[parent] : (long?)null,
+                name = node.Name,
+                order = node.Order,
+                rule = isBox ? node.Rule.ToString() : null,
+                required = isBox && node.Required,
+            };
+            if (node.ExistingId is { } existing)
+            {
+                connection.Execute(
+                    """
+                    UPDATE Nodes SET ParentId = @parentId, Name = @name, SortOrder = @order, Rule = @rule,
+                                     Required = @required, Retired = 0
+                    WHERE Id = @id;
+                    """, values, transaction);
+                ids.Add(existing);
+            }
+            else
+            {
+                ids.Add(connection.ExecuteScalar<long>(
+                    """
+                    INSERT INTO Nodes (Kind, ParentId, Name, SortOrder, Rule, Required)
+                    VALUES (@kind, @parentId, @name, @order, @rule, @required)
+                    RETURNING Id;
+                    """, values, transaction));
+            }
+        }
+        connection.Execute("UPDATE Nodes SET Retired = 1, Hotkey = NULL WHERE Id = @id;",
+            plan.Retire.Select(id => new { id }), transaction);
+        connection.Execute("INSERT OR REPLACE INTO ImportedPaths (Path, NodeId) VALUES (@path, @nodeId);",
+            plan.Nodes.Select((n, i) => new { path = n.Path, nodeId = ids[i] }), transaction);
+        transaction.Commit();
+        return (plan.NewTagCount, plan.RetiredCount);
+    }
+
     private sealed class NodeRow
     {
         public long Id { get; init; }

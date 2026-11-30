@@ -39,6 +39,8 @@
             <SolidColorBrush x:Key="YtSkipBrush" Color="#D9282A32" />
             <SolidColorBrush x:Key="YtSkipBarBrush" Color="#7D8291" />
             <SolidColorBrush x:Key="YtSkipSoftBrush" Color="#14FFFFFF" />
+            <SolidColorBrush x:Key="YtNewSoftBrush" Color="#29A66BFF" />
+            <SolidColorBrush x:Key="YtNewTextBrush" Color="#C7A4FF" />
             <!-- Destructive buttons and warnings. -->
             <SolidColorBrush x:Key="YtDangerBrush" Color="#1AEF5B5B" />
             <SolidColorBrush x:Key="YtDangerBorderBrush" Color="#73EF5B5B" />
@@ -213,6 +215,14 @@
     </Style>
     <Style Selector="Border.pill.yeeted TextBlock">
         <Setter Property="Foreground" Value="{StaticResource YtYeetTextBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <!-- New, not decided yet: purple, apart from the three decision colours (#69 review). -->
+    <Style Selector="Border.pill.new">
+        <Setter Property="Background" Value="{StaticResource YtNewSoftBrush}" />
+    </Style>
+    <Style Selector="Border.pill.new TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource YtNewTextBrush}" />
         <Setter Property="FontWeight" Value="Bold" />
     </Style>
     <Style Selector="Border.pill.neutral">
@@ -398,7 +408,7 @@
         <Setter Property="Foreground" Value="{StaticResource YtTextBrush}" />
     </Style>
 
-    <!-- Segmented choices (Session | Explorer, English | Français, Pick one | Pick many) inside a
+    <!-- Segmented choices (Session | Explorer, English | Français, Exclusive | Pick many) inside a
          Border.segmented; the current one is filled. -->
     <Style Selector="Border.segmented">
         <Setter Property="Background" Value="{StaticResource YtControlBrush}" />
@@ -459,8 +469,15 @@
     <Style Selector="Button.keep">
         <Setter Property="Background" Value="{StaticResource YtKeepBrush}" />
     </Style>
+    <!-- Over a bright picture the colour glow alone is lost: a dark shadow under it sets the buttons
+         off from any video (#69 review). -->
     <Style Selector="Button.keep /template/ Border#RootBorder">
-        <Setter Property="BoxShadow" Value="0 10 26 0 #591F9D57" />
+        <Setter Property="BoxShadow" Value="0 10 26 0 #591F9D57, 0 6 18 0 #B3000000" />
+    </Style>
+    <!-- Keep and Yeet read first: their words larger and bold, the icon left as it is. -->
+    <Style Selector="Button.keep TextBlock:not(.icon), Button.yeet TextBlock:not(.icon)">
+        <Setter Property="FontSize" Value="21" />
+        <Setter Property="FontWeight" Value="ExtraBold" />
     </Style>
     <Style Selector="Button.keep:pointerover">
         <Setter Property="Background" Value="{StaticResource YtKeepBarBrush}" />
@@ -470,7 +487,7 @@
         <Setter Property="Background" Value="{StaticResource YtYeetBrush}" />
     </Style>
     <Style Selector="Button.yeet /template/ Border#RootBorder">
-        <Setter Property="BoxShadow" Value="0 10 26 0 #59D9434A" />
+        <Setter Property="BoxShadow" Value="0 10 26 0 #59D9434A, 0 6 18 0 #B3000000" />
     </Style>
     <Style Selector="Button.yeet:pointerover">
         <Setter Property="Background" Value="{StaticResource YtYeetBarBrush}" />
@@ -488,17 +505,15 @@
         <Setter Property="Foreground" Value="{StaticResource YtTextBrush}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
     </Style>
+    <Style Selector="Button.skip /template/ Border#RootBorder">
+        <Setter Property="BoxShadow" Value="0 6 18 0 #B3000000" />
+    </Style>
     <Style Selector="Button.skip:pointerover">
         <Setter Property="Background" Value="#F0373A44" />
         <Setter Property="Foreground" Value="{StaticResource YtTextBrush}" />
     </Style>
     <Style Selector="Button.skip:pointerover /template/ Border#RootBorder">
         <Setter Property="BorderBrush" Value="{StaticResource YtControlBorderBrush}" />
-    </Style>
-    <!-- The current decision of a clip opened from the Explorer. -->
-    <Style Selector="Button.keep.current /template/ Border#RootBorder, Button.yeet.current /template/ Border#RootBorder">
-        <Setter Property="BorderBrush" Value="White" />
-        <Setter Property="BorderThickness" Value="3" />
     </Style>
     <Style Selector="Button.keep:disabled, Button.yeet:disabled, Button.skip:disabled">
         <Setter Property="Opacity" Value="{StaticResource YtDisabledOpacity}" />

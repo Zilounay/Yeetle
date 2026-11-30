@@ -23,6 +23,10 @@ public sealed class AppPaths(string root)
     // The user's own tags file (spec §6), written from the default one at first start.
     public string Tags => Path.Combine(Root, "tags.json");
 
+    // A copy of the tags file shipped with Yeetle, written at every start beside the user's own, so
+    // "Reset tags..." can pick it (#69 review).
+    public string DefaultTags => Path.Combine(Root, "default-tags.json");
+
     public string Backups => Path.Combine(Root, "Backups");
 
     public string Logs => Path.Combine(Root, "Logs");

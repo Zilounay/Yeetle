@@ -346,15 +346,6 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to + Tag.
-        /// </summary>
-        public static string AddTag {
-            get {
-                return ResourceManager.GetString("AddTag", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to + Tag under it.
         /// </summary>
         public static string AddTagUnder {
@@ -688,24 +679,6 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} kept, {1} yeeted, {2} skipped so far. Save these decisions before leaving?.
-        /// </summary>
-        public static string CloseDuringSessionMessage {
-            get {
-                return ResourceManager.GetString("CloseDuringSessionMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to A session is running.
-        /// </summary>
-        public static string CloseDuringSessionTitle {
-            get {
-                return ResourceManager.GetString("CloseDuringSessionTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Colour.
         /// </summary>
         public static string ColourLabel {
@@ -849,15 +822,6 @@ namespace Yeetle.App.Resources {
         public static string DecisionNew {
             get {
                 return ResourceManager.GetString("DecisionNew", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to now {0}.
-        /// </summary>
-        public static string DecisionNow {
-            get {
-                return ResourceManager.GetString("DecisionNow", resourceCulture);
             }
         }
         
@@ -1016,24 +980,6 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Discard and leave.
-        /// </summary>
-        public static string DiscardAndLeave {
-            get {
-                return ResourceManager.GetString("DiscardAndLeave", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Discard and update.
-        /// </summary>
-        public static string DiscardAndUpdate {
-            get {
-                return ResourceManager.GetString("DiscardAndUpdate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Discard.
         /// </summary>
         public static string DiscardSession {
@@ -1066,15 +1012,6 @@ namespace Yeetle.App.Resources {
         public static string EditorFileNotPresent {
             get {
                 return ResourceManager.GetString("EditorFileNotPresent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Changes are saved at once. Ctrl+Z undoes them..
-        /// </summary>
-        public static string EditorSavedHint {
-            get {
-                return ResourceManager.GetString("EditorSavedHint", resourceCulture);
             }
         }
         
@@ -1156,15 +1093,6 @@ namespace Yeetle.App.Resources {
         public static string FileListTitle {
             get {
                 return ResourceManager.GetString("FileListTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to In renamed filenames.
-        /// </summary>
-        public static string FileNameFormLabel {
-            get {
-                return ResourceManager.GetString("FileNameFormLabel", resourceCulture);
             }
         }
         
@@ -1453,24 +1381,6 @@ namespace Yeetle.App.Resources {
         public static string IncludeSubfolders {
             get {
                 return ResourceManager.GetString("IncludeSubfolders", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to A session started on {0:g} was not finished ({1} clips decided). What should happen to it?.
-        /// </summary>
-        public static string InterruptedMessage {
-            get {
-                return ResourceManager.GetString("InterruptedMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Unfinished session.
-        /// </summary>
-        public static string InterruptedTitle {
-            get {
-                return ResourceManager.GetString("InterruptedTitle", resourceCulture);
             }
         }
         
@@ -1853,7 +1763,7 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No tags yet. Start with a box, for example &quot;Game&quot; (pick one) or &quot;Moments&quot; (pick many)..
+        ///   Looks up a localized string similar to No tags yet. Start with a box, for example &quot;Game&quot; (exclusive) or &quot;Moments&quot; (pick many)..
         /// </summary>
         public static string NoTagsInManager {
             get {
@@ -2510,15 +2420,6 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Resume.
-        /// </summary>
-        public static string Resume {
-            get {
-                return ResourceManager.GetString("Resume", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Scan again.
         /// </summary>
         public static string ResumeScanning {
@@ -2564,7 +2465,7 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to pick one.
+        ///   Looks up a localized string similar to exclusive.
         /// </summary>
         public static string RulePickOne {
             get {
@@ -2578,24 +2479,6 @@ namespace Yeetle.App.Resources {
         public static string RuleRequired {
             get {
                 return ResourceManager.GetString("RuleRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Save and leave.
-        /// </summary>
-        public static string SaveAndLeave {
-            get {
-                return ResourceManager.GetString("SaveAndLeave", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Save and update.
-        /// </summary>
-        public static string SaveAndUpdate {
-            get {
-                return ResourceManager.GetString("SaveAndUpdate", resourceCulture);
             }
         }
         
@@ -2677,15 +2560,6 @@ namespace Yeetle.App.Resources {
         public static string SelectedCount {
             get {
                 return ResourceManager.GetString("SelectedCount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select a tag or a box to edit it..
-        /// </summary>
-        public static string SelectSomething {
-            get {
-                return ResourceManager.GetString("SelectSomething", resourceCulture);
             }
         }
         
@@ -3149,15 +3023,6 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} clip(s).
-        /// </summary>
-        public static string TagClipCount {
-            get {
-                return ResourceManager.GetString("TagClipCount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to ({0}).
         /// </summary>
         public static string TagFilterCount {
@@ -3190,15 +3055,6 @@ namespace Yeetle.App.Resources {
         public static string TagHotkeysLabel {
             get {
                 return ResourceManager.GetString("TagHotkeysLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Boxes hold tags and carry the rules. Changes are saved at once and also apply to a running session. The order here is the order used in renamed filenames..
-        /// </summary>
-        public static string TagManagerHint {
-            get {
-                return ResourceManager.GetString("TagManagerHint", resourceCulture);
             }
         }
         
@@ -3419,15 +3275,6 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} kept, {1} yeeted, {2} skipped so far. Save these decisions before updating? Yeetle restarts with the new version..
-        /// </summary>
-        public static string UpdateDuringSessionMessage {
-            get {
-                return ResourceManager.GetString("UpdateDuringSessionMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Update failed, try again.
         /// </summary>
         public static string UpdateFailed {
@@ -3442,6 +3289,51 @@ namespace Yeetle.App.Resources {
         public static string UpdateFailedTip {
             get {
                 return ResourceManager.GetString("UpdateFailedTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update found.
+        /// </summary>
+        public static string UpdatePromptTitle {
+            get {
+                return ResourceManager.GetString("UpdatePromptTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update from {0} to {1} was found. Would you like to update now?.
+        /// </summary>
+        public static string UpdatePromptMessage {
+            get {
+                return ResourceManager.GetString("UpdatePromptMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yes.
+        /// </summary>
+        public static string UpdateNow {
+            get {
+                return ResourceManager.GetString("UpdateNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip this version.
+        /// </summary>
+        public static string UpdateSkipVersion {
+            get {
+                return ResourceManager.GetString("UpdateSkipVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Later.
+        /// </summary>
+        public static string UpdateLater {
+            get {
+                return ResourceManager.GetString("UpdateLater", resourceCulture);
             }
         }
         
@@ -3487,15 +3379,6 @@ namespace Yeetle.App.Resources {
         public static string UpdatesLabel {
             get {
                 return ResourceManager.GetString("UpdatesLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Used on.
-        /// </summary>
-        public static string UsageLabel {
-            get {
-                return ResourceManager.GetString("UsageLabel", resourceCulture);
             }
         }
         
@@ -3821,6 +3704,249 @@ namespace Yeetle.App.Resources {
             }
         }
 
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pause session.
+        /// </summary>
+        public static string PauseSession {
+            get {
+                return ResourceManager.GetString("PauseSession", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Leave the session for now and pick it up later where you left it; nothing is lost. Closing Yeetle does the same..
+        /// </summary>
+        public static string PauseSessionTip {
+            get {
+                return ResourceManager.GetString("PauseSessionTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Resume session.
+        /// </summary>
+        public static string ResumeSession {
+            get {
+                return ResourceManager.GetString("ResumeSession", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A session is paused: {0} of {1} clips decided..
+        /// </summary>
+        public static string HomePaused {
+            get {
+                return ResourceManager.GetString("HomePaused", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Click to switch between Kept and Yeeted (Enter keeps, Del yeets)..
+        /// </summary>
+        public static string SwitchDecisionTip {
+            get {
+                return ResourceManager.GetString("SwitchDecisionTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tags files.
+        /// </summary>
+        public static string TagFileType {
+            get {
+                return ResourceManager.GetString("TagFileType", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a tags file.
+        /// </summary>
+        public static string PickTagFileTitle {
+            get {
+                return ResourceManager.GetString("PickTagFileTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Reset tags....
+        /// </summary>
+        public static string ResetTags {
+            get {
+                return ResourceManager.GetString("ResetTags", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Makes your tags exactly those of a tags file, such as default-tags.json (the tags Yeetle ships with). Asks first and takes a backup..
+        /// </summary>
+        public static string ResetTagsTip {
+            get {
+                return ResourceManager.GetString("ResetTagsTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Reset the tags to this file?.
+        /// </summary>
+        public static string ResetTagsTitle {
+            get {
+                return ResourceManager.GetString("ResetTagsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Your tags will become exactly those of {0}: boxes and tags it does not have are deleted (clips that carry them keep them as deleted tags), deleted ones it has come back, and names, order and rules follow the file. A backup is taken first. Ctrl+Z cannot undo this..
+        /// </summary>
+        public static string ResetTagsMessage {
+            get {
+                return ResourceManager.GetString("ResetTagsMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Reset tags.
+        /// </summary>
+        public static string ResetTagsConfirm {
+            get {
+                return ResourceManager.GetString("ResetTagsConfirm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tags reset: {0} tags added, {1} boxes and tags deleted..
+        /// </summary>
+        public static string TagFileReset {
+            get {
+                return ResourceManager.GetString("TagFileReset", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Last change undone..
+        /// </summary>
+        public static string TagChangeUndone {
+            get {
+                return ResourceManager.GetString("TagChangeUndone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing left to undo (Ctrl+Z takes back the last {0} changes)..
+        /// </summary>
+        public static string NothingToUndo {
+            get {
+                return ResourceManager.GetString("NothingToUndo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; deleted. Ctrl+Z brings it back..
+        /// </summary>
+        public static string TagDeletedUndoHint {
+            get {
+                return ResourceManager.GetString("TagDeletedUndoHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This will delete &quot;{0}&quot; and all the tags below it. Clips that carry them ({1}) keep them as deleted tags. Are you sure?.
+        /// </summary>
+        public static string DeleteWithChildrenMessage {
+            get {
+                return ResourceManager.GetString("DeleteWithChildrenMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Find clips with this tag.
+        /// </summary>
+        public static string FindClipsWithTag {
+            get {
+                return ResourceManager.GetString("FindClipsWithTag", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Opens the library filtered on this tag ({0} clips). Not during a session..
+        /// </summary>
+        public static string FindClipsTip {
+            get {
+                return ResourceManager.GetString("FindClipsTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Exclusive.
+        /// </summary>
+        public static string ExclusiveLabel {
+            get {
+                return ResourceManager.GetString("ExclusiveLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A clip gets at most one tag of this box: picking another one swaps it. Unticked, any number..
+        /// </summary>
+        public static string ExclusiveTip {
+            get {
+                return ResourceManager.GetString("ExclusiveTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Delete this tag (Ctrl+Z brings it back).
+        /// </summary>
+        public static string DeleteTagBadgeTip {
+            get {
+                return ResourceManager.GetString("DeleteTagBadgeTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Add a tag to this box.
+        /// </summary>
+        public static string AddTagTip {
+            get {
+                return ResourceManager.GetString("AddTagTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to No tag matches the search..
+        /// </summary>
+        public static string NoTagMatchInManager {
+            get {
+                return ResourceManager.GetString("NoTagMatchInManager", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Search tags.
+        /// </summary>
+        public static string TagSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("TagSearchPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Rename files to:.
+        /// </summary>
+        public static string RenameFilesTo {
+            get {
+                return ResourceManager.GetString("RenameFilesTo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to What this tag writes in renamed filenames, e.g. WD for Wardogs. Empty writes its name..
+        /// </summary>
+        public static string RenameFilesToTip {
+            get {
+                return ResourceManager.GetString("RenameFilesToTip", resourceCulture);
+            }
+        }
 
     }
 }

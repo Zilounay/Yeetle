@@ -35,7 +35,7 @@ public partial class MainWindow : Window
 
     private MainWindowViewModel? ViewModel => DataContext as MainWindowViewModel;
 
-    // Closing mid-session asks Save and leave / Discard and leave / Cancel (spec §5).
+    // Closing mid-session pauses it (spec §5): the window waits until its journal is written.
     private async void OnClosing(object? sender, WindowClosingEventArgs e)
     {
         if (ViewModel is not { } viewModel)

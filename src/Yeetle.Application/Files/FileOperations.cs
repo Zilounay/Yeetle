@@ -32,14 +32,16 @@ public sealed class FileOperations(
     // New names from the clip's tags in Tag Manager order, then the recording date (spec §9).
     public Task<RenamePreview> PlanRenameAsync(IReadOnlyCollection<ClipId> clips) => Task.Run(() =>
     {
-        var vocabulary = tags.LoadCatalog().Vocabulary;
+        var catalog = tags.LoadCatalog();
+        var vocabulary = catalog.Vocabulary;
         // Names given to earlier files of this batch, so two clips never get the same one.
         var claimed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var items = new List<RenameItem>();
         foreach (var target in store.Targets(clips).Where(t => files.Exists(t.FullPath)))
         {
             var folder = Path.GetDirectoryName(target.FullPath)!;
-            var names = vocabulary.InManagerOrder.Where(target.Tags.Contains).Select(t => vocabulary.Tag(t).Name);
+            // Each tag as it writes itself in filenames: its "Rename files to" text, or its name.
+            var names = vocabulary.InManagerOrder.Where(target.Tags.Contains).Select(catalog.FileNameOf);
             var plan = FileNameBuilder.Build(folder, names, target.RecordedAt, Path.GetExtension(target.RelativePath),
                 name => IsTaken(target, name, claimed));
             var newRelative = plan.FileName is { } fileName ? SiblingPath(target, fileName) : null;

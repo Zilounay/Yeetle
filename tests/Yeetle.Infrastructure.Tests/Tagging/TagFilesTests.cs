@@ -23,6 +23,48 @@ public class TagFilesTests : IDisposable
     public void Dispose() => _data.Dispose();
 
     [Fact]
+    public void A_copy_of_the_default_file_is_written_beside_the_user_file()
+    {
+        _import.ImportAtStart();
+
+        Assert.Equal(JsonTagFiles.DefaultText(), File.ReadAllText(_data.Paths.DefaultTags));
+        Assert.Equal(_data.Paths.Root, _import.FolderPath);
+    }
+
+    [Fact]
+    public void A_reset_makes_the_vocabulary_match_the_file_and_keeps_ids()
+    {
+        var game = _tags.AddBox(null, "Game", BoxRule.PickMany);
+        var cs = _tags.AddTag(game, "CS");
+        var mine = _tags.AddTag(game, "My game");
+        var path = Path.Combine(_data.Paths.Root, "reset.json");
+        File.WriteAllText(path, """{ "boxes": [ { "box": "Game", "pick": "one", "tags": [ "Counter-Strike 2", "CS" ] } ] }""");
+
+        var result = _import.ResetFromFile(path);
+
+        var vocabulary = _tags.LoadCatalog().Vocabulary;
+        Assert.Equal((1, 1), (result.AddedTags, result.RetiredBoxesAndTags));
+        Assert.Equal(["Counter-Strike 2", "CS"], vocabulary.InManagerOrder.Select(t => vocabulary.Tag(t).Name));
+        Assert.Contains(cs, vocabulary.InManagerOrder);
+        Assert.DoesNotContain(mine, vocabulary.InManagerOrder);
+        Assert.Equal(BoxRule.PickOne, vocabulary.Box(game).Rule);
+    }
+
+    [Fact]
+    public void A_reset_from_a_broken_file_changes_nothing()
+    {
+        var game = _tags.AddBox(null, "Game", BoxRule.PickMany);
+        _tags.AddTag(game, "CS");
+        var path = Path.Combine(_data.Paths.Root, "broken.json");
+        File.WriteAllText(path, "{ \"boxes\": [ ");
+
+        var result = _import.ResetFromFile(path);
+
+        Assert.NotNull(result.Problem);
+        Assert.Single(_tags.LoadCatalog().Vocabulary.InManagerOrder);
+    }
+
+    [Fact]
     public void The_default_file_reads_with_the_games_and_their_rules()
     {
         var template = new JsonTagFiles(_data.Paths).LoadDefault();

@@ -88,6 +88,9 @@ public sealed class GeneralSettings
 
     // The update check at startup (spec §12); Settings can also check at any time.
     public bool CheckForUpdatesAtStartup { get; set; } = true;
+
+    // The version answered "Skip this version" at startup: it is not offered again (spec §12).
+    public string? SkippedUpdateVersion { get; set; }
 }
 
 // The colours of buttons, selected tags, the seek bar and the background glow (spec §11, decided on

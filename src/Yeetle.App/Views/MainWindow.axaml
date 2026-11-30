@@ -101,7 +101,7 @@
             <!-- Top bar: the app, Session | Explorer, the progress, the library actions, Stop. -->
             <Border Classes="header">
                 <StackPanel Spacing="10">
-                    <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="16">
+                    <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto" ColumnSpacing="16">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <Border Classes="logo">
                                 <TextBlock Classes="icon" FontSize="18" Foreground="White" Text="{StaticResource IconVideo}" />
@@ -118,8 +118,34 @@
                                         ToolTip.ShowOnDisabled="True" />
                             </StackPanel>
                         </Border>
+                        <!-- Leaving the screen, next to the tabs (#69 review): Pause keeps the session for
+                             later, Stop ends it (summary, then commit or discard); both go to the
+                             library. A clip opened from the Explorer has Back to library instead. -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <Button Classes="ghost" ToolTip.Tip="{res:Tr PauseSessionTip}" Command="{Binding Session.PauseCommand}"
+                                    AutomationProperties.Name="{res:Tr PauseSession}" IsVisible="{Binding Session.IsActive}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Classes="icon" FontSize="13" Text="{StaticResource IconPause}" />
+                                    <TextBlock VerticalAlignment="Center" Text="{res:Tr PauseSession}" />
+                                </StackPanel>
+                            </Button>
+                            <Button Classes="danger" ToolTip.Tip="{res:Tr StopSessionTip}" Command="{Binding Session.StopCommand}"
+                                    AutomationProperties.Name="{res:Tr StopSession}" IsVisible="{Binding Session.IsActive}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Classes="icon" FontSize="12" Foreground="{StaticResource YtDangerTextBrush}" Text="{StaticResource IconStop}" />
+                                    <TextBlock VerticalAlignment="Center" Text="{res:Tr StopSession}" />
+                                </StackPanel>
+                            </Button>
+                            <Button Classes="ghost" ToolTip.Tip="{res:Tr BackToLibraryTip}" Command="{Binding Editor.CloseCommand}"
+                                    AutomationProperties.Name="{res:Tr BackToLibrary}" IsVisible="{Binding IsEditorPage}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Classes="icon" FontSize="13" Text="{StaticResource IconBack}" />
+                                    <TextBlock VerticalAlignment="Center" Text="{res:Tr BackToLibrary}" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
                         <!-- Where the session stands: n / total, the decisions so far, in their colours. -->
-                        <Grid Grid.Column="2" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center"
+                        <Grid Grid.Column="3" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center"
                               IsVisible="{Binding Session.IsActive}">
                             <TextBlock FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Text="{Binding Session.Counter}" />
                             <Border Grid.Column="1" Height="8" CornerRadius="4" ClipToBounds="True" VerticalAlignment="Center"
@@ -137,10 +163,10 @@
                                 <TextBlock FontSize="12" Classes="secondary" Text="{Binding Session.SkippedText}" />
                             </StackPanel>
                         </Grid>
-                        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6">
+                        <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="6">
                             <!-- One-click update (spec §12): shown once the startup check finds a newer version. -->
                             <Button Classes="primary" Content="{Binding UpdateText}" ToolTip.Tip="{Binding UpdateTip}"
-                                    Command="{Binding InstallUpdateCommand}" IsVisible="{Binding HasUpdate}" />
+                                    Command="{Binding InstallUpdateCommand}" IsVisible="{Binding ShowsUpdate}" />
                             <Button Classes="iconButton" ToolTip.Tip="{res:Tr RescanTip}" AutomationProperties.Name="{res:Tr Rescan}"
                                     Command="{Binding RescanCommand}">
                                 <TextBlock Classes="icon" Text="{StaticResource IconRescan}" />
@@ -156,14 +182,6 @@
                             <Button Classes="iconButton" ToolTip.Tip="{res:Tr SettingsButtonTip}" AutomationProperties.Name="{res:Tr SettingsTitle}"
                                     Command="{Binding OpenSettingsCommand}">
                                 <TextBlock Classes="icon" Text="{StaticResource IconSettings}" />
-                            </Button>
-                            <Button Classes="danger" ToolTip.Tip="{res:Tr StopSessionTip}" Command="{Binding Session.StopCommand}"
-                                    AutomationProperties.Name="{res:Tr StopSession}"
-                                    IsVisible="{Binding Session.IsActive}">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <TextBlock Classes="icon" FontSize="12" Foreground="{StaticResource YtDangerTextBrush}" Text="{StaticResource IconStop}" />
-                                    <TextBlock VerticalAlignment="Center" Text="{res:Tr StopSession}" />
-                                </StackPanel>
                             </Button>
                         </StackPanel>
                     </Grid>
@@ -198,20 +216,17 @@
                         <!-- Until the count of new clips arrives (#78): a placeholder as tall as the text. -->
                         <Border Classes="skeleton" Width="420" Height="36" Margin="0,4" IsVisible="{Binding !Session.IsHomeLoaded}" />
                     </StackPanel>
+                    <!-- Resume when a session is paused (#69 review). Nothing goes below it. -->
                     <Button Classes="primary start" HorizontalAlignment="Left" Command="{Binding Session.StartCommand}"
-                            AutomationProperties.Name="{res:Tr StartSession}">
+                            AutomationProperties.Name="{Binding Session.StartText}">
                         <StackPanel Orientation="Horizontal" Spacing="12">
                             <TextBlock Classes="icon" Foreground="White" Text="{StaticResource IconPlay}" />
-                            <TextBlock VerticalAlignment="Center" Text="{res:Tr StartSession}" />
+                            <TextBlock VerticalAlignment="Center" Text="{Binding Session.StartText}" />
                         </StackPanel>
                     </Button>
                     <!-- Starting scans first, then loads the clips (#78). -->
                     <ProgressBar Classes="busy" Classes.on="{Binding Session.StartCommand.IsRunning}" Width="240"
                                  HorizontalAlignment="Left" IsVisible="{Binding Session.StartCommand.IsRunning}" />
-                    <TextBlock Classes="hint" FontSize="15" Text="{Binding Session.Notice}" IsVisible="{Binding ShowSessionNotice}" />
-                    <TextBlock Classes="hint" FontSize="15" Text="{Binding ScanSummary}" IsVisible="{Binding ShowScanSummary}" />
-                    <TextBlock Classes="hint" FontSize="15" Text="{Binding Player.Message}"
-                               IsVisible="{Binding Player.Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                 </StackPanel>
             </Border>
 

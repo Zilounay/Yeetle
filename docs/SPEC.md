@@ -97,15 +97,15 @@ Yeetle reads the user's folders and records what it finds; it never writes to th
 
 A session runs through every New clip, oldest recording first, one clip at a time; it can be stopped at any moment and resumed another day.
 
-**Starting.** The home screen is a page of its own (never a black video area): how many New clips are waiting, a Start button, and the outcome of the last session or scan. It becomes a dashboard (decided in #63, built in #96) with five cards: Ready to review (New clip count, folders, oldest recording, estimated time at the default speed, Start); Last session (date, Kept / Yeeted / Skipped bar and counts, files deleted and renamed); Recently kept (click opens the clip); Clips reviewed per week (last 8 weeks, from the session history); and Most used tags (click opens the Explorer filtered on that tag). Cards without data yet say so in one line instead of showing zeros. A skipped clip stays New and is the first one shown next time, until it is decided. The Explorer is unavailable while a session runs; Settings and the Tag Manager stay reachable.
+**Starting.** The home screen is a page of its own (never a black video area): how many New clips are waiting, a Start button, and the outcome of the last session or scan. It becomes a dashboard (decided in #63, built in #96) with five cards: Ready to review (New clip count, folders, oldest recording, estimated time at the default speed, Start); Last session (date, Kept / Yeeted / Skipped bar and counts, files deleted and renamed); Recently kept (click opens the clip); Clips reviewed per week (last 8 weeks, from the session history); and Most used tags (click opens the Explorer filtered on that tag). Cards without data yet say so in one line instead of showing zeros. Nothing is written under the Start button (#69 review). While a session is paused (see Leaving), the home page says so ("A session is paused: 5 of 23 clips decided") and the button reads Resume session: it picks the session up at the clip where it was left, with its decisions, tags and markers; clips recorded since wait for the next session. A skipped clip stays New and is the first one shown next time, until it is decided. The Explorer is unavailable while a session runs (it is available while one is paused); Settings and the Tag Manager stay reachable.
 
 **The screen.** The current clip plays automatically from 0:00 and loops. A progress counter shows the position, e.g. 17 / 43, next to a bar with one green (kept), one red (yeeted) and one grey (skipped) segment, each as long as its share of the session's clips, updated after every decision. Under the top bar, a session timeline (#68) has one cell per clip: green (kept), red (yeeted), grey (skipped), blue for the clip playing, dark for the clips not reached yet, so history and what is left show at a glance. Hovering a cell shows its number, file name and state; clicking a clip already reached goes back (or forward again) to it, like Back or Skip pressed several times. Clips not reached yet cannot be clicked, so sticky tags keep carrying over in order. Cells get thinner rather than scroll in long sessions. Tags and markers sit in a compact side area. A clip strip under the video (2 previous clips, the current one, 2 next ones, each with a decision badge) is built but hidden since #62: it added little.
 
 **Layout (decided in #9).** Dark theme throughout; Keep is green, Yeet red, Skip grey.
 
-- Top bar: the Yeetle name, the Session / Explorer tabs (Explorer greyed out during a session), the counter with its decision bar, then Rescan, Tag Manager, Folders, the Stop session button (Esc) and Settings; the session timeline runs under it, across the full width. The Tag Manager opens as its own window beside the main one, so it stays reachable during a session.
-- Left, taking most of the width: the video at 16:9. Over it, in the transparent overlay window (section 13): the position and filename with the recording date at top left, and at the bottom the Yeet / Skip / Keep buttons, then three small tinted blocks rather than one large one (#62): on the left the sound (mute icon, volume slider, audio-track and output pickers), in the middle, under Skip, the playback icons (undo, previous clip, play / pause, next clip, add marker), on the right the speed and the theatre-mode button. The seek bar with its marker ticks sits below them in its own block. The sound block shows only the volume icon and opens while the pointer is on it (#93). On the right, the speed is a small round dot with the speed in use ("1x"), which opens to the speed buttons on hover, next to theatre mode as a plain button of its own (#94). The clip info and every control fade out after 2.5 s without mouse movement over the video, with the cursor, and come back when the mouse moves; never while the pointer is on a control, a list is open or the seek bar is dragged (#93). Icons come from Windows' icon font; each has a tooltip with its key.
-- Right column: a Tags panel (the Search button, then one group per visible box with its rules, e.g. "Counter-Strike 2 › Map · pick one · required", and its chips with their hotkeys) and a Markers panel (time and label, with inline editing). Carried-over tags have a dashed outline, a carried-over icon and a remove cross. An empty required box that blocked Keep is outlined red with "Press Keep again to keep anyway."
+- Top bar: the Yeetle name, the Session / Explorer tabs (Explorer greyed out during a session), then right beside them Pause session (grey) and Stop session (red, Esc) while a session runs, or Back to library for a clip opened from the Explorer (#69 review), then the counter with its decision bar, then Rescan, Tag Manager, Folders and Settings; the session timeline runs under it, across the full width. The Tag Manager opens as its own window beside the main one, so it stays reachable during a session.
+- Left, taking most of the width: the video at 16:9. Over it, in the transparent overlay window (section 13): the position and filename with the recording date at top left, and at the bottom the Yeet / Skip / Keep buttons (Yeet and Keep with large bold words, all three with a dark shadow so they stand out from any picture, #69 review), then three small tinted blocks rather than one large one (#62): on the left the sound (mute icon, volume slider, audio-track and output pickers), in the middle, under Skip, the playback icons (undo, previous clip, play / pause, next clip, add marker), on the right the speed and the theatre-mode button. The seek bar with its marker ticks sits below them in its own block. The sound block shows only the volume icon and opens while the pointer is on it (#93). On the right, the speed is a small round dot with the speed in use ("1x"), which opens to the speed buttons on hover, next to theatre mode as a plain button of its own (#94). An opened block fades in, stays open as long as the pointer is within its open edges plus a small margin (dragging the volume slider past its end keeps it open) or one of its lists is open, and fades out 1 s after the pointer left it, so coming back in time keeps it open (#69 review). A click anywhere else on the picture plays or pauses. The clip info and every control fade out after 2.5 s without mouse movement over the video, with the cursor, and come back when the mouse moves; never while the pointer is on a control, a list is open or the seek bar is dragged (#93). Icons come from Windows' icon font; each has a tooltip with its key.
+- Right column: a Tags panel (the Search button, the clip's decision when it is Kept or Yeeted as a first chip in green or red, then one group per visible box with its rules, e.g. "Counter-Strike 2 › Map · exclusive · required", and its chips with their hotkeys) and a Markers panel (time and label, with inline editing). Carried-over tags have a dashed outline, a carried-over icon and a remove cross. An empty required box that blocked Keep is outlined red with "Press Keep again to keep anyway."
 
 **Deciding.** Enter keeps, Del yeets, Shift+Right moves on without deciding (a skip), Shift+Left goes back. Keep and Yeet move to the next clip. Any decision can be changed until the session ends. Ctrl+Z undoes the last actions (decisions, tags, markers) step by step.
 
@@ -113,37 +113,37 @@ A session runs through every New clip, oldest recording first, one clip at a tim
 
 **Required boxes (soft).** If a visible required box is empty when the user presses Keep, the box flashes red and the clip is not kept; pressing Keep again keeps it anyway.
 
-**Tag changes mid-session.** Editing tags in the Tag Manager applies immediately and permanently: clips only hold tag IDs, so a renamed tag simply shows its new name. Creating a tag adds it to no clip and makes it a chip at once. Deleting a tag (after a warning with the clip count) retires it (section 6): it leaves the session's clips, but committed clips keep it.
+**Tag changes mid-session.** Editing tags in the Tag Manager applies immediately and permanently: clips only hold tag IDs, so a renamed tag simply shows its new name. Creating a tag adds it to no clip and makes it a chip at once. Deleting a tag retires it (section 6): it leaves the session's clips, but committed clips keep it.
 
-**Crash safety.** Every action is written immediately to a session journal in the database. Nothing becomes final until Commit, but after a crash Yeetle offers: Resume / Commit / Discard.
+**Crash safety.** Every action is written immediately to a session journal in the database. Nothing becomes final until Commit; after a crash the session is simply paused, and the home page offers to resume it.
 
-**Leaving.** A clearly visible Stop button ends the session. Closing the app mid-session asks: Save and leave / Discard and leave / Cancel.
+**Leaving (decided in the #69 review).** Pause session leaves the session as it is and goes to the library; it is picked up later from the home page, also after a restart. Closing the app (or restarting into an update) mid-session pauses it without asking. Only Stop session (Esc) or passing the last clip ends a session, through the summary below, and then goes to the library. A clip edited in the Explorer while its session is paused gets the session's decision and tags if that session is committed.
 
 **Ending.** The user first sees a read-only summary, then chooses Commit or Discard. After a commit, two separate opt-in prompts follow: "X files were yeeted. Delete them from the filesystem as well?" with the Recycle Bin warning (section 9), then "Rename all kept files by their tags? (N files affected)" with a preview. Only kept clips are ever renamed.
 
 ```
 Session ends (Stop, or last clip reached)
   -> Read-only summary (counts + kept / yeeted / skipped lists)
-  -> Commit? --discard--> nothing saved; clips stay New -> home
+  -> Commit? --discard--> nothing saved; clips stay New -> the library
        | commit
   -> Saved to the database (journal cleared, backup taken)
   -> "Delete the yeeted files?"  (yes: Recycle Bin where possible, honest warning)
   -> "Rename the kept files by their tags?"  (yes: preview old -> new; originals stored)
-  -> home
+  -> the library (Explorer)
 ```
 
 Discarding drops every decision, tag and marker made in the session; the clips stay New.
 
-**Summary and prompt layouts (decided in #9).** The summary and the prompts are dialog windows over the session screen, since the video is a native window and would cover a page drawn in the main window. The summary shows four count cards (Reviewed, Kept, Yeeted, Skipped), then for each non-empty category a bold title and its files, one name per line in smaller text, with the tags and marker count on hover (simplified in #62), then Discard session and Commit N decisions. The delete prompt states the file count and total size, the Recycle Bin warning and the file list, with "Keep the files" as the safe choice next to "Delete N files". The rename prompt shows a current name → new name table with notes for shortened or numbered names, warns that editing projects will show renamed files as offline, and offers "Keep current names" or "Rename N files". The rename results then offer Show in folder (Windows Explorer on a renamed file) and Restore original names. While any of these dialogs is open, the controls over the video step aside so they can never cover it. After the last prompt, the home page shows.
+**Summary and prompt layouts (decided in #9).** The summary and the prompts are dialog windows over the session screen, since the video is a native window and would cover a page drawn in the main window. The summary shows four count cards (Reviewed, Kept, Yeeted, Skipped), then for each non-empty category a bold title and its files, one name per line in smaller text, with the tags and marker count on hover (simplified in #62), then Discard session and Commit N decisions. The delete prompt states the file count and total size, the Recycle Bin warning and the file list, with "Keep the files" as the safe choice next to "Delete N files". The rename prompt shows a current name → new name table with notes for shortened or numbered names, warns that editing projects will show renamed files as offline, and offers "Keep current names" or "Rename N files". The rename results then offer Show in folder (Windows Explorer on a renamed file) and Restore original names. While any of these dialogs is open, the controls over the video step aside so they can never cover it. After the last prompt, the library shows.
 
 ## 6. Tagging model
 
 The vocabulary has two kinds of things: tags, which are put on clips, and boxes, which hold tags and carry the rules. This replaces v0.1's tags + top-level groups, which could not express "a clip is on one map".
 
 ```
-[Game]  pick one · required
+[Game]  exclusive · required
    Counter-Strike 2
-      [Map]  pick one · required
+      [Map]  exclusive · required
          Dust2   Mirage   Ancient
       [Weapon]  pick many
          M4   AWP
@@ -160,7 +160,7 @@ Boxes (in brackets) are never put on a clip or in a filename; everything else is
 
 **Rules**
 
-- A box has one switch, Pick one or Pick many, and an optional Required flag.
+- A box is Exclusive (a clip gets at most one of its tags) or Pick many: an Exclusive checkbox, unticked meaning pick many, with an optional Required flag.
 - A box sits at the top level or under a tag. A box under a tag only appears when that tag is selected, so Dota's Hero box never shows on a CS clip.
 - A tag can also hold tags directly, without a named box (Funny → Unexpected): that is an invisible pick-many box.
 - Selecting a tag also selects its parent tags, and both are stored on the clip. Removing a tag removes the tags below it.
@@ -168,7 +168,7 @@ Boxes (in brackets) are never put on a clip or in a filename; everything else is
 - Required is soft: it only applies when the box is visible, and only warns (section 5).
 - Several top-level tags on one clip are allowed (two games, or games plus people); only box rules limit choices.
 - Clips store tag IDs only. Renaming a tag changes its name everywhere; a new tag starts on no clip and always gets a new ID. Moving tags is not supported.
-- Deleting a tag or box (after a warning with the count) retires it and everything below it (decided in #62): it leaves the Tag Manager, its hotkey is freed and it can no longer be picked or filtered on, but clips that already carry it keep it and show it under its old name, after their other tags. A running session drops it from its clips; editing an old clip in the Explorer leaves it on. Retired tags are left out of new filenames. The rows stay in the database, so an ID is never reused.
+- Deleting a tag or box retires it and everything below it (decided in #62); a box, or a tag with tags below it, asks first with the clip count, a tag alone goes at once (#69 review), and Ctrl+Z in the Tag Manager brings either back: it leaves the Tag Manager, its hotkey is freed and it can no longer be picked or filtered on, but clips that already carry it keep it and show it under its old name, after their other tags. A running session drops it from its clips; editing an old clip in the Explorer leaves it on. Retired tags are left out of new filenames. The rows stay in the database, so an ID is never reused.
 
 **Searching.** Tags from the same box combine with OR, tags from different boxes with AND. "CS2 + Dust2 + Mirage + M4" finds CS2 clips on Dust2 or Mirage that have an M4.
 
@@ -177,15 +177,16 @@ Boxes (in brackets) are never put on a clip or in a filename; everything else is
 - Visible chips (decided in #62): every tag of every visible box (top-level boxes, and the boxes under any selected tag), so any tag is one click away. Within a box, tags used on the most recently recorded clips come first, then the most used ones, then the newest. Carried-over tags from the previous clip are selected.
 - T or the Search button opens the search box. Typing shows matching existing tags with their path (Dota 2 › Hero › Crystal Maiden); Enter applies the highlighted one (the first match unless the arrows moved it) and a click applies the one clicked. Enter with no match opens the Tag Manager with the typed text ready as a new tag. Tags cannot be created from the box itself.
 
-**Tag Manager.** Reachable from Settings and from the main screens, even during a session. It shows the whole vocabulary visually as nested boxes and chips, with fast creation, rename, delete, colour, hotkey, pick one/many and Required. Its order is the order used in renamed filenames.
+**Tag Manager.** Reachable from Settings and from the main screens, even during a session. It shows the whole vocabulary visually as nested boxes and chips, with fast creation, rename, delete, colour, hotkey, Exclusive or pick many and Required. Its order is the order used in renamed filenames.
 
-**Tag Manager layout (decided in #9).** On the left, the vocabulary as nested cards: each box card has its name, a Pick one / Pick many switch and a Required checkbox, then its tag chips (colour dot and hotkey) and a "+ Tag" button. A tag with boxes under it shows ▸. Clicking a tag selects it and opens its boxes below the card, indented, the way down to the selection staying open; clicking the selected tag (or box) again unselects it and closes them, and with nothing selected the right panel is empty (#81). Only the boxes on the way to the selection are open, so a vocabulary with hundreds of champions stays easy to scan; something added under a tag is selected, which opens it. A "+ New top-level box" button ends the list. Above the cards, "Open tags file" and "Add tags from file" (see below). On the right, a panel for the selected tag or box: its path, name, colour, hotkey (press a key to change), how many clips it is on, its filename form, Move up / Move down (the order used in filenames), and Delete. A newly created box or tag is selected with the cursor in its name field, ready to type.
+**Tag Manager layout (decided in #9, revised in the #69 review).** On the left, the vocabulary as nested cards: each box card has its name, Exclusive and Required checkboxes, then its tag chips (colour dot and hotkey) ended by a "+" chip that adds a tag, where the next tag will sit. Hovering a chip shows a small red badge with a white cross that deletes it. A tag with boxes under it shows ▸. Clicking a tag selects it and opens its boxes below the card, indented, the way down to the selection staying open; clicking the selected tag (or box) again unselects it and closes them (#81). Only the boxes on the way to the selection are open, so a vocabulary with hundreds of champions stays easy to scan; something added under a tag is selected, which opens it, and nothing else on screen folds or moves: the new box or tag scrolls into view with the cursor in its name. A "+ New top-level box" button ends the list. Above the cards, "Open tags file", "Add tags..." and "Reset tags..." (see below). On the right, a search box over tag names, searched at each key from the first letter: it keeps the tags whose name contains the text with everything below them, and the tags and boxes above them, so two tags of the same name in two games are told apart ("Ward" shows Wardogs and all its tags; "Lakota" shows only Lakota under Wardogs › Vehicles › Helicopter). Below it, a panel for the selected tag or box: its path, name (saved as it is typed), colour, hotkey (press a key to change), a "Find clips with this tag" button that opens the library filtered on it, minimizing the Tag Manager (not during a session), "Rename files to:" (the tag's part of renamed filenames, its name by default, e.g. WD for Wardogs), Move up / Move down (the order used in filenames), and Delete. A newly created box or tag is selected with the cursor in its name field, ready to type. Ctrl+Z takes back the last 10 changes, newest first (a run of keystrokes in one field is one change); adding or resetting from a file cannot be undone and forgets what came before.
 
 **Starter tags and the tags file (decided in #65).** Yeetle ships a starter vocabulary: games (League of Legends, Dota 2, Counter-Strike 2, Valorant, Escape from Tarkov, Arc Raiders, Wardogs, Rob Run, Battlefield 6) with their champions, heroes, maps, weapon types and weapons, game-specific moments, and general Moment, Context and People boxes. Maps are required only for Counter-Strike 2, Valorant and Escape from Tarkov. It lives in `src/Yeetle.Infrastructure/Tagging/default-tags.json`, a JSON file with notes (`//`) whose format is described at its top, next to a pointer to a free online viewer (JSON Crack) for reading it (#82), and is embedded in the app.
 
-- At first start Yeetle writes a copy, `tags.json`, beside the database. People may edit it with any text editor.
-- At every start, Yeetle adds to the vocabulary what the default file and then `tags.json` have and the vocabulary does not. "Add tags from file" in the Tag Manager does the same for `tags.json` at once and says how many tags were added, or what is wrong in the file (line number, or the entry's place, e.g. "Game › Counter-Strike 2: unknown key …"). A file that cannot be read changes nothing and never stops the app.
+- At first start Yeetle writes a copy, `tags.json`, beside the database. People may edit it with any text editor. At every start it also writes `default-tags.json` there, the file this Yeetle ships, so both are side by side (#69 review).
+- At every start, Yeetle adds to the vocabulary what the default file and then `tags.json` have and the vocabulary does not. "Add tags..." in the Tag Manager does the same for a file picked in that folder and says how many tags were added, or what is wrong in the file (line number, or the entry's place, e.g. "Game › Counter-Strike 2: unknown key …"). A file that cannot be read changes nothing and never stops the app.
 - An import only adds. It never removes, renames, reorders or changes the rules of anything; those are done in the Tag Manager. A newer Yeetle with a longer default file therefore only brings new tags.
+- "Reset tags..." (#69 review) is the one exception, asked for by the user: after a warning and a backup, the vocabulary becomes exactly the picked file (`default-tags.json` for the shipped tags). Boxes and tags the file does not have are deleted (retired, so clips keep them), deleted ones it has come back, and names, order and rules follow the file. A node is found again by its remembered path, then by name under the same parent, so clips keep their tags and tags keep their hotkeys and colours.
 - Every box and tag a file brings is remembered by its path (its names from the top). A path seen before is never created again, so a tag renamed or deleted in the Tag Manager stays renamed or deleted. A path seen for the first time reuses a box or tag of the same name (ignoring case) under the same parent, so tags made by hand are not doubled; a deleted one of that name counts as deleted.
 - `tags.json` is not rewritten by Yeetle once it exists, so it does not follow Tag Manager changes. Exporting the vocabulary to a file is a later idea (`docs/IDEAS.md`).
 
@@ -197,7 +198,7 @@ The same player is used in sessions and when a clip is opened from the Explorer;
 
 **Player.**
 
-- Play/pause, seek bar, volume slider, mute, theatre mode (no full screen). In theatre mode the side panels step aside, but the clip's tags stay listed at the top right of the video as small chips (a click removes one), and moving the pointer to the right tenth of the video, above the bottom controls, slides the full Tags panel in over the picture; it slides away when the pointer leaves it (#95).
+- Play/pause (also a click on the picture), seek bar, volume slider, mute, theatre mode (no full screen). In theatre mode the side panels step aside, but the clip's decision and tags stay listed at the top right of the video as small chips (a click removes a tag), and a faint, flat chevron at the right edge points left to where the full Tags panel is: moving the pointer to the right tenth of the video, above the bottom controls, slides it in over the picture, on an opaque background, while the small chips slide away; it slides away a moment after the pointer leaves it, and the chips come back (#95, #69 review).
 - Speeds 1x, 1.25x, 1.5x, 2x, 3x, 4x, stepped with numpad + and − or picked with the speed buttons.
 - Every clip starts at 0:00 and loops at the end; there is no auto-advance.
 - Audio: the first track in the file plays by default. Switching is one key (B cycles tracks, as in VLC) or a small always-visible picker (dropdown or scroll wheel), never a right-click menu. Typical OBS setup: game mix, mic, Discord on separate tracks.
@@ -228,7 +229,7 @@ The Explorer is the second half of Yeetle: a virtual library of every clip in th
 
 **Why custom.** Windows can embed a real Explorer view, but only for real folders; showing Yeetle's filtered results inside it would need a native shell extension, which is fragile and can crash Explorer itself. So the view is built in Avalonia and reuses the real Windows pieces where possible. Estimated effort: 1–2 weeks.
 
-**View.** A list, newest recording first. Each row shows the shortened name, recording date, duration and tags. Sorting by date, duration or name. The list is virtualized. A thumbnail grid is a later feature (section 2).
+**View.** A list, newest recording first. Each row shows the shortened name, its decision as a coloured pill (Kept green, Yeeted red, New purple; in a past session Skipped grey) and file-state badge (Missing yellow), recording date, duration and tags (#69 review). Sorting by date, duration or name. The list is virtualized. A thumbnail grid is a later feature (section 2).
 
 **Layout (decided in #9).** The top bar holds the tabs (Session shows how many clips are New), a search box over filenames and marker labels, Rescan and Settings. A filter column on the left lists the tag boxes as a folding tree of checkboxes, like folders in Windows Explorer: what is under a tag is folded into it until opened, and each tag shows how many clips of the library carry it, smaller and greyer than its name (#83); then Decision, File state and Incomplete. The main area has a selection toolbar (count, Show in folder, Set Kept, Set Yeeted, Markers, Rename by tags, Restore names, Wipe data, Delete), the Name / Recording date / Duration / Tags table (Missing or Offline clips dimmed with a state badge), and a footer with the match count and a drag-out hint. The marker window is a small window with the text block and a Copy all button.
 
@@ -236,7 +237,7 @@ The Explorer is the second half of Yeetle: a virtual library of every clip in th
 
 **Selection and actions.** Explorer-standard behavior: click, Ctrl/Shift multi-select, Ctrl+A and arrow keys; Enter opens and Del deletes (the Keep and Yeet keys). Right-click shows the genuine Windows context menu for the files (Open with, Send to, etc.) with Yeetle's own entries on top, only those that apply to the selection. Actions:
 
-- Open: the clip opens in Yeetle's player/editor, without carousel or Skip. Tags, markers and the Keep/Yeet decision are editable and saved immediately, with undo. A clip whose file is not on disk (Missing, Offline, Deleted) opens with its name, why it cannot play and Back to library only: no playback, decision or tagging (#79).
+- Open: the clip opens in Yeetle's player/editor, without carousel, Skip or decision buttons; Back to library sits in the top bar. Tags, markers and the Keep/Yeet decision are editable and saved immediately, with undo: the decision is the first chip of the Tags panel, in green or red, and a click (or Enter / Del) switches it (#69 review). A clip whose file is not on disk (Missing, Offline, Deleted) opens with its name, why it cannot play and Back to library only: no playback, decision or tagging (#79).
 - Show in folder, for one clip, in the toolbar and the right-click menu. The toolbar has no Open or Windows player button: Enter, a double-click or the menu open a clip, and Windows' own menu offers Open with (#80).
 - Set Kept / Yeeted (un-yeeting is just setting Kept).
 - Delete from disk (section 9).
@@ -246,7 +247,7 @@ The Explorer is the second half of Yeetle: a virtual library of every clip in th
 
 **Drag out.** Dragging a selection hands the real files to the target (Windows Explorer, Premiere Pro, DaVinci Resolve, a browser upload, another folder) as a copy, never a move. Missing, Offline and Deleted clips are left out of the drag with a short notice.
 
-**Sessions history (decided in #72).** A "Clips | Sessions" switch at the top of the filter column shows the same library from the sessions' side. In Sessions mode the column lists every committed session, most recent first, with its date and time, duration and Kept / Yeeted / Skipped counts; picking one lists the clips it handled in the same table, in review order: a Reviewed column (time of the decision, with the day when it differs from the session's) instead of the recording date, and the decision taken then as the badge (Kept, Yeeted, Skipped). The tags shown are the current ones, with a small sign when they changed since; a clip decided otherwise since shows "now Kept" (or Yeeted, New) next to its badge. Search, tag filters, a decision filter (Kept / Yeeted / Skipped then), sorting and every action work as in Clips mode. A clip wiped and reviewed again appears in both sessions. Only committed sessions are recorded; discarded ones never appear, nor sessions committed before this was built.
+**Sessions history (decided in #72).** A "Clips | Sessions" switch at the top of the filter column shows the same library from the sessions' side. In Sessions mode the column lists every committed session, most recent first, with its date and time, duration and Kept / Yeeted / Skipped counts; picking one lists the clips it handled in the same table, in review order: a Reviewed column (time of the decision, with the day when it differs from the session's) instead of the recording date, and the decision taken then as the badge (Kept, Yeeted, Skipped). The tags shown are the current ones, with a small sign when they changed since; a clip decided otherwise since shows the badge of then struck through, an arrow and the decision of now ("~~Skipped~~ → Yeeted", #69 review). The tag tree then counts the clips of the session picked and hides every tag none of them carries, and boxes left empty (#69 review). Search, tag filters, a decision filter (Kept / Yeeted / Skipped then), sorting and every action work as in Clips mode. A clip wiped and reviewed again appears in both sessions. Only committed sessions are recorded; discarded ones never appear, nor sessions committed before this was built.
 
 ## 9. File operations and safety
 
@@ -263,7 +264,7 @@ Delete and rename are the only two things Yeetle ever does to a file, and both r
 **Rename.**
 
 - Offered after a commit (kept clips of that session, opt-in each time) and from the Explorer.
-- New name = the clip's tags in Tag Manager order, then the recording date and time, then the original extension: `CounterStrike2_Dust2_M4_Funny_2026-10-11_22-15-36.mp4`. Within a tag, spaces and hyphens are dropped so the underscore stays the only separator.
+- New name = the clip's tags in Tag Manager order, then the recording date and time, then the original extension: `CounterStrike2_Dust2_M4_Funny_2026-10-11_22-15-36.mp4`. Each tag writes its "Rename files to" text when it has one (WD for Wardogs), else its name (#69 review). Within a tag, spaces and hyphens are dropped so the underscore stays the only separator.
 - Each tag is capped at 15 characters in a filename. If the full path would exceed the Windows limit of 260 characters, tags are shortened, last in order first, until it fits.
 - Name collisions get a numeric suffix (`_2`, `_3`).
 - A preview lists old → new names, flags any shortened ones and warns that editing projects that use the old names (e.g. in Premiere) will show the media as offline.
@@ -282,11 +283,12 @@ The database holds the user's work, so it is backed up automatically, upgraded c
 | Library database | SQLite (`yeetle.db`) | Clips, folders, tags and boxes, markers, session journal, sessions history, file-operation log |
 | App settings | JSON file (`settings.json`, beside the database) | Kept outside the database so a broken database does not also lose the source folders. For testing, the `YEETLE_DATA_FOLDER` environment variable moves everything in this table to another folder |
 | Tags file | JSON file (`tags.json`, beside the database) | Written from the starter vocabulary at first start; editable by hand; only ever adds tags (section 6) |
+| Default tags file | JSON file (`default-tags.json`, beside the database) | The starter vocabulary of this Yeetle, written at every start, for "Reset tags..." (section 6) |
 | Telemetry | Separate SQLite file | So restoring a backup does not roll it back, and a telemetry problem never blocks the app |
 | Backups | SQLite copies | See below |
 | Logs | Text files | Keep full file paths locally; paths are removed only if logs are ever sent |
 
-**Main tables (first draft).** Clips, SourceFolders, Nodes (tags and boxes in one tree: kind, parent, name, order, colour, hotkey, pick one/many, required, retired), ClipTags, ImportedPaths (each box and tag path a tags file brought, and its node), Markers, SessionJournal, SessionClips and SessionClipTags (what each committed session handled: position, decision then, review time, tags then; #72), FileOperations. The schema version is stored in the database.
+**Main tables (first draft).** Clips, SourceFolders, Nodes (tags and boxes in one tree: kind, parent, name, order, colour, hotkey, exclusive or pick many, required, retired, filename text), ClipTags, ImportedPaths (each box and tag path a tags file brought, and its node), Markers, SessionJournal, SessionClips and SessionClipTags (what each committed session handled: position, decision then, review time, tags then; #72), FileOperations. The schema version is stored in the database.
 
 **Migrations.** Numbered SQL scripts run in order at startup, before anything else touches the data. A backup is taken before every migration. A migration never drops user data. An older Yeetle that finds a newer schema refuses to open it with a clear message instead of damaging it.
 
@@ -337,7 +339,7 @@ Yeetle is free, open source under GPL-3.0, funded by PayPal donations, and updat
 
 **Donations.** PayPal only, to ZiL's account, through a donation link rather than a raw email address in the code. A prompt appears only at app start or on the session summary, never mid-session, at milestones such as 30 days of actual use or 1,000 clips yeeted. Yeetle remembers the last prompt and waits at least 14 days before another one. Each prompt offers Donate / Not now / Don't ask again.
 
-**Updates (MVP).** Velopack with GitHub Releases. Yeetle checks in the background at startup; when a version is available the top bar shows "Update to X.Y.Z", and one click downloads it and restarts (during a session, the Save / Discard / Cancel choice comes first). A failed check is only logged. Installation is per-user and needs no administrator rights. The app installs to `%LOCALAPPDATA%\YeetleApp\`, apart from the user's data in `%LOCALAPPDATA%\Yeetle\` (section 10), so updates and uninstalling never touch the data.
+**Updates (MVP).** Velopack with GitHub Releases. Yeetle checks in the background at startup and never updates during a session. A version found is asked about once no session is running (and after any first-scan question): "Update from 0.0.1 to 0.0.2 was found. Would you like to update now?" with Yes (download and restart), Skip this version (not offered again at startup; Settings' Check now still finds it) and Later. Outside sessions the top bar also shows "Update to X.Y.Z" until the next startup; one click downloads and restarts, and a session started during the download is paused first, as when closing. A failed check is only logged. Installation is per-user and needs no administrator rights. The app installs to `%LOCALAPPDATA%\YeetleApp\`, apart from the user's data in `%LOCALAPPDATA%\Yeetle\` (section 10), so updates and uninstalling never touch the data.
 
 **Versions (decided in #22).** Plain X.Y.Z, no `-beta`: the first release is 0.0.1, then minor and major numbers climb; every 0.x release is a beta and 1.0.0 is the public release. Builds between releases carry the CI run number in their file version (`0.0.1.<build>`). A pushed `vX.Y.Z` tag publishes the release (`docs/RELEASING.md`); tags of 1.0.0 and later are refused while a `release blocker` issue is open.
 
@@ -412,7 +414,7 @@ Playback keys follow VLC where they do not clash with review actions; every key 
 | Yeet and go to next clip | Del | Reversible until the session ends |
 | Next clip without deciding (skip) | Shift+Right | VLC uses this for a 3 s jump |
 | Previous clip | Shift+Left | |
-| Undo | Ctrl+Z | Repeatable |
+| Undo | Ctrl+Z | Repeatable; in the Tag Manager, its last 10 changes |
 | Play / pause | Space | VLC |
 | Seek back / forward | Left / Right | VLC keys; 5 s by default |
 | Long seek back / forward | Ctrl+Left / Ctrl+Right | VLC keys; 30 s by default |
@@ -425,7 +427,7 @@ Playback keys follow VLC where they do not clash with review actions; every key 
 | Add marker | K | M is taken by Mute |
 | Type-to-tag box | T | |
 | Tag shortcuts | 1–9 and 0 (number row), F1–F12 | Assigned per tag in the Tag Manager; number keys matched by key position, so the same keys on AZERTY |
-| Stop session | Esc | Opens the Save / Discard / Cancel prompt |
+| Stop session | Esc | Opens the session summary (Commit / Discard); also Back to library for a clip opened from the Explorer |
 | Rescan | Ctrl+R | F5 is a tag shortcut |
 | Marker window (Explorer) | Ctrl+M | |
 | Settings | Ctrl+, | |
@@ -495,7 +497,7 @@ Rules are tested automatically from the first slice; file safety is tested again
 **Manual scenarios.**
 
 - First launch with 0 clips and with 1,000 clips (all three first-scan choices).
-- App killed mid-session, then Resume, Commit and Discard.
+- App killed or closed mid-session, then Resume from the home page, and Stop with Commit and with Discard.
 - Delete to a local disk, a USB drive and a network drive; a file locked by Premiere; a read-only folder.
 - Rename with very long tag lists and deep folders.
 - Unplugged drive at startup.

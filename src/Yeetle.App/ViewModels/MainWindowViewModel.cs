@@ -28,6 +28,9 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     private readonly ClipDurations _durations;
     private readonly UpdateChecker _updates;
     private readonly LoadedSettings _settings;
+    private readonly SettingsService _settingsService;
+    // The update found at startup is still to be asked about (spec §12).
+    private bool _updateToAsk;
     // The last scan's report, so its summary can be written again in another language.
     private ScanReport? _lastScan;
     // First-scan questions, asked one at a time (spec §4). A folder is in _queued from the moment
@@ -49,12 +52,13 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
 
     public MainWindowViewModel(PlayerViewModel player, SessionViewModel session, ExplorerViewModel explorer,
         EditorViewModel editor, ScanScheduler scans, IDialogs dialogs, LoadedSettings settings, FileOperations files,
-        ClipDurations durations, ClipLibrary library, UpdateChecker updates, SettingsService settingsService)
+        ClipDurations durations, ClipLibrary library, UpdateChecker updates, SettingsService settingsService, LibraryLinks links)
     {
         _files = files;
         _durations = durations;
         _settings = settings;
         _updates = updates;
+        _settingsService = settingsService;
         Player = player;
         Session = session;
         Explorer = explorer;
@@ -98,8 +102,13 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
             OnLayoutChanged();
             if (e.PropertyName is nameof(SessionViewModel.IsActive) or nameof(SessionViewModel.NewCount))
             {
+                links.CanFindClips = !Session.IsActive;
                 OnPropertyChanged(nameof(SessionTabText));
+                OnPropertyChanged(nameof(ShowsUpdate));
                 ShowExplorerCommand.NotifyCanExecuteChanged();
+                // An update found during a session is asked about once it ends.
+                if (!Session.IsActive)
+                    _ = AskUpdateAsync();
             }
         };
         editor.PropertyChanged += (_, e) =>
@@ -112,6 +121,10 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         library.Changed += (_, _) => _ = Session.RefreshHomeAsync();
         explorer.OpenRequested += (_, clip) => _ = OpenClipAsync(clip);
         editor.Closed += (_, _) => _ = ShowExplorerAsync();
+        // A paused or ended session goes back to the library (#69 review).
+        session.Left += (_, _) => _ = ShowExplorerPageAsync();
+        // "Find clips with this tag" in the Tag Manager (#69 review).
+        links.FindClipsRequested += (_, tag) => _ = FindClipsAsync(tag);
         _isTheatre = settings.Values.Player.TheatreMode;
         Resources.Loc.Instance.Changed += (_, _) => Relocalize();
     }
@@ -232,7 +245,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     }
 
     // File operations cut short by a crash are checked first (spec §9), then a scan runs (spec §4),
-    // then an interrupted session is offered back (spec §5). The update check runs alongside and
+    // then the home page shows, with a paused session if there is one (spec §5). The update check runs alongside and
     // never delays any of it (spec §12).
     public async Task StartAsync()
     {
@@ -240,7 +253,6 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
             _ = CheckForUpdateAsync();
         await _files.RecoverInterruptedAsync();
         await _scans.RequestAsync(ScanTrigger.Startup);
-        await Session.OfferUnfinishedAsync();
         await Session.RefreshHomeAsync();
     }
 
@@ -254,7 +266,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
 
     // One-click updates (spec §12): the top bar offers the version found at startup.
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasUpdate), nameof(UpdateText), nameof(UpdateTip))]
+    [NotifyPropertyChangedFor(nameof(HasUpdate), nameof(ShowsUpdate), nameof(UpdateText), nameof(UpdateTip))]
     private AvailableUpdate? _update;
 
     [ObservableProperty]
@@ -272,6 +284,9 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
 
     public bool HasUpdate => Update is not null;
 
+    // Updates never arrive during a session: the top bar offers one only outside them.
+    public bool ShowsUpdate => HasUpdate && !Session.IsActive;
+
     public string UpdateText => Update is not { } update
         ? string.Empty
         : IsDownloadingUpdate
@@ -284,7 +299,47 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         ? string.Empty
         : string.Format(UpdateFailed ? Resources.Strings.UpdateFailedTip : Resources.Strings.UpdateTip, update.Version);
 
-    private async Task CheckForUpdateAsync() => Update = await _updates.CheckAsync();
+    // At startup, a version found is asked about at once (spec §12): Yes updates now, Skip this
+    // version never offers it again, Later leaves the top bar button until the next startup.
+    private async Task CheckForUpdateAsync()
+    {
+        Update = await _updates.CheckAtStartupAsync(_settings.Values.General.SkippedUpdateVersion);
+        _updateToAsk = Update is not null;
+        await AskUpdateAsync();
+    }
+
+    // Outside sessions, and after any first-scan question, one dialog at a time.
+    private async Task AskUpdateAsync()
+    {
+        if (!_updateToAsk || _isAsking || Session.IsActive || Update is not { } update)
+            return;
+        _updateToAsk = false;
+        _isAsking = true;
+        UpdateChoice? choice;
+        try
+        {
+            choice = await _dialogs.ChooseAsync(Resources.Strings.UpdatePromptTitle,
+                string.Format(Resources.Strings.UpdatePromptMessage, update.CurrentVersion, update.Version),
+                [
+                    (Resources.Strings.UpdateNow, UpdateChoice.Now),
+                    (Resources.Strings.UpdateSkipVersion, UpdateChoice.SkipVersion),
+                    (Resources.Strings.UpdateLater, UpdateChoice.Later),
+                ]);
+        }
+        finally
+        {
+            _isAsking = false;
+        }
+        if (choice == UpdateChoice.Now)
+            await InstallUpdateAsync();
+        else if (choice == UpdateChoice.SkipVersion)
+        {
+            Update = null;
+            await _settingsService.ChangeAsync(s => s.General.SkippedUpdateVersion = update.Version);
+        }
+        // A first-scan question that came meanwhile.
+        await AskQueuedAsync();
+    }
 
     // Settings' Check now (#20): a version found also shows the update button.
     public async Task<UpdateCheck> CheckForUpdateNowAsync()
@@ -295,12 +350,11 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         return check;
     }
 
-    // A running session is ended first, as when closing; then the update downloads and Yeetle
-    // restarts into it.
+    // Offered outside sessions only; the update downloads and Yeetle restarts into it.
     [RelayCommand(CanExecute = nameof(CanInstallUpdate))]
     private async Task InstallUpdateAsync()
     {
-        if (Update is not { } update || !await Session.ConfirmUpdateAsync())
+        if (Update is not { } update || Session.IsActive)
             return;
         UpdateFailed = false;
         UpdateProgress = 0;
@@ -309,6 +363,8 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
             percent => Dispatcher.UIThread.Post(() => UpdateProgress = percent));
         if (downloaded)
         {
+            // A session started during the download is paused first, as when closing.
+            await Session.ConfirmUpdateAsync();
             // The player lets go of its files before Yeetle closes.
             Player.Stop();
             _updates.RestartIntoUpdate(update);
@@ -346,6 +402,18 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         CurrentPage = Page.Explorer;
         await Editor.Closing;
         await Explorer.LoadAsync();
+    }
+
+    // The library filtered on one tag, in front of the Tag Manager that asked for it.
+    private async Task FindClipsAsync(Domain.Tagging.TagId tag)
+    {
+        if (Session.IsActive)
+            return;
+        var leaving = IsEditorPage ? Editor.LeaveAsync() : Task.CompletedTask;
+        CurrentPage = Page.Explorer;
+        _dialogs.ShowMainWindow();
+        await leaving;
+        await Explorer.ShowTagAsync(tag);
     }
 
     private async Task OpenClipAsync(Domain.Clips.ClipId clip)
@@ -421,5 +489,14 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         {
             _isAsking = false;
         }
+        await AskUpdateAsync();
     }
+}
+
+// The answers to the update question at startup (spec §12).
+public enum UpdateChoice
+{
+    Now,
+    SkipVersion,
+    Later,
 }

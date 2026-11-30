@@ -25,6 +25,9 @@
         <CornerRadius x:Key="SpeedDotRadius">19</CornerRadius>
         <!-- Room left for the bottom controls, so reaching the speed block never opens the Tags panel. -->
         <Thickness x:Key="TagEdgeMargin">0,0,0,180</Thickness>
+        <!-- The opened Tags panel in theatre mode: the dark of the dialogs, opaque. -->
+        <SolidColorBrush x:Key="DrawerBrush" Color="#15171E" />
+        <x:Double x:Key="EdgeArrowOpacity">0.3</x:Double>
     </Window.Resources>
 
     <Window.Styles>
@@ -97,15 +100,26 @@
             <Setter Property="Opacity" Value="0" />
             <Setter Property="IsHitTestVisible" Value="False" />
         </Style>
-        <!-- The sound and speed blocks show one icon; the rest opens while the pointer is on the block,
-             or while one of its lists is open ("pinned"), and closes when it leaves (#93). -->
+        <!-- The sound and speed blocks show one icon; the rest fades in while the pointer is on the
+             block (with a margin and a short grace, see HoverExpander) or one of its lists is open,
+             and fades out after (#93, #69 review). "shown" puts it in the layout, "open" makes it visible. -->
         <Style Selector=":is(Control).more">
             <Setter Property="IsVisible" Value="False" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <!-- As long as HoverExpander.FadeOut, which then takes the parts out of the layout. -->
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                </Transitions>
+            </Setter>
         </Style>
-        <Style Selector="Border.expandable:pointerover :is(Control).more, Border.expandable.pinned :is(Control).more">
+        <Style Selector="Border.expandable.shown :is(Control).more">
             <Setter Property="IsVisible" Value="True" />
         </Style>
-        <Style Selector="Border.expandable:pointerover :is(Control).less, Border.expandable.pinned :is(Control).less">
+        <Style Selector="Border.expandable.open :is(Control).more">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+        <Style Selector="Border.expandable.shown :is(Control).less">
             <Setter Property="IsVisible" Value="False" />
         </Style>
         <!-- The speed dot (#94): a small circle with the speed in use; on hover it opens into a
@@ -116,7 +130,7 @@
             <Setter Property="Height" Value="{StaticResource SpeedDotSize}" />
             <Setter Property="CornerRadius" Value="{StaticResource SpeedDotRadius}" />
         </Style>
-        <Style Selector="Border.speedDot:pointerover">
+        <Style Selector="Border.speedDot.shown">
             <Setter Property="Padding" Value="4,0" />
             <Setter Property="CornerRadius" Value="{StaticResource YtBlockRadius}" />
         </Style>
@@ -143,14 +157,33 @@
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Foreground" Value="White" />
         </Style>
+        <Style Selector="Border.theatreDecision">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="CornerRadius" Value="{StaticResource YtChipRadius}" />
+        </Style>
+        <Style Selector="Border.theatreDecision TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.theatreDecision.kept">
+            <Setter Property="Background" Value="{StaticResource YtKeepBrush}" />
+        </Style>
+        <Style Selector="Border.theatreDecision.yeeted">
+            <Setter Property="Background" Value="{StaticResource YtYeetBrush}" />
+        </Style>
         <Style Selector="Button.tagChip:pointerover">
             <Setter Property="Background" Value="{DynamicResource YtPrimaryBrush}" />
             <Setter Property="Foreground" Value="White" />
         </Style>
-        <!-- The full Tags panel, off to the right until the pointer reaches the edge of the video. -->
+        <!-- The full Tags panel, off to the right until the pointer reaches the edge of the video. It
+             is opaque, so its tags read over any picture (#69 review). -->
         <Style Selector="Border.drawer">
             <Setter Property="RenderTransform" Value="translateX(400px)" />
             <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="Background" Value="{StaticResource DrawerBrush}" />
+            <Setter Property="CornerRadius" Value="{StaticResource YtCardRadius}" />
+            <Setter Property="BoxShadow" Value="-8 0 30 0 #99000000" />
             <Setter Property="Transitions">
                 <Transitions>
                     <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
@@ -161,12 +194,39 @@
             <Setter Property="RenderTransform" Value="none" />
             <Setter Property="IsHitTestVisible" Value="True" />
         </Style>
+        <!-- Either the clip's tags over the picture or the full panel: the tags slide away while the
+             panel is in, and come back after (#69 review). The edge arrow goes with them. -->
+        <Style Selector=":is(Control).besideDrawer">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.18" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Panel.drawerOpen :is(Control).besideDrawer">
+            <Setter Property="RenderTransform" Value="translateX(300px)" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+        </Style>
+        <!-- The arrow at the right edge in theatre mode: a faint, flat chevron pointing left, a hint
+             that the Tags panel is there. -->
+        <Style Selector="Path.edgeArrow">
+            <Setter Property="Stroke" Value="White" />
+            <Setter Property="StrokeThickness" Value="5" />
+            <Setter Property="StrokeLineCap" Value="Round" />
+            <Setter Property="StrokeJoin" Value="Round" />
+            <Setter Property="Opacity" Value="{StaticResource EdgeArrowOpacity}" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+        </Style>
     </Window.Styles>
 
     <Panel>
     <!-- A short flash of the decision colour around the picture on Keep, Yeet and Skip (#69); none
          with Reduce motion. Drawn by the code-behind. -->
     <Border x:Name="Flash" Opacity="0" IsHitTestVisible="False" />
+    <!-- A click anywhere on the picture plays or pauses (#69 review); the controls sit above it. -->
+    <Border x:Name="ClickArea" Background="Transparent" IsVisible="{Binding ShowControls}" />
     <Panel x:Name="Root" Margin="12">
         <!-- Top left: what is playing, and any message. -->
         <Border Classes="block chrome" HorizontalAlignment="Left" VerticalAlignment="Top" MaxWidth="640"
@@ -195,27 +255,9 @@
         <!-- Bottom: the decision, then three small control blocks (sound, playback, speed), then the
              seek bar. Each block is its own tinted card, so most of the picture stays clear (#62). -->
         <StackPanel Classes="chrome" VerticalAlignment="Bottom" Spacing="10">
-            <!-- The decision for this clip: in a session, then for a clip opened from the Explorer,
-                 where the current decision is outlined and there is no Skip (spec §8). A clip whose
-                 file is not on disk only keeps Back to library (#79). -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" IsVisible="{Binding IsEditorPage}">
-                <Button Classes="skip" Content="{res:Tr BackToLibrary}" Command="{Binding Editor.CloseCommand}"
-                        ToolTip.Tip="{res:Tr BackToLibraryTip}" />
-                <Button Classes="yeet" Classes.current="{Binding Editor.IsYeeted}" AutomationProperties.Name="{res:Tr Yeet}"
-                        Command="{Binding Editor.YeetCommand}" IsVisible="{Binding ShowControls}">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <TextBlock Classes="icon" Foreground="White" Text="{StaticResource IconClose}" />
-                            <TextBlock VerticalAlignment="Center" Text="{res:Tr Yeet}" />
-                        </StackPanel>
-                        </Button>
-                <Button Classes="keep" Classes.current="{Binding Editor.IsKept}" AutomationProperties.Name="{res:Tr Keep}"
-                        Command="{Binding Editor.KeepCommand}" ToolTip.Tip="{res:Tr EditorSavedHint}" IsVisible="{Binding ShowControls}">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <TextBlock Classes="icon" Foreground="White" Text="{StaticResource IconCheck}" />
-                            <TextBlock VerticalAlignment="Center" Text="{res:Tr Keep}" />
-                        </StackPanel>
-                        </Button>
-            </StackPanel>
+            <!-- The decision for this clip, in a session. A clip opened from the Explorer has none here:
+                 its decision is the first chip of the Tags panel, and Back to library is in the top
+                 bar (#69 review). -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" IsVisible="{Binding IsSessionPage}">
                 <Button Classes="yeet" Command="{Binding Session.YeetCommand}" AutomationProperties.Name="{res:Tr Yeet}" ToolTip.Tip="{res:Tr YeetTip}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
@@ -324,7 +366,7 @@
                      the left, so the theatre button never moves. -->
                 <Canvas Grid.Column="2">
                 <StackPanel Canvas.Right="0" Canvas.Bottom="0" Orientation="Horizontal" Spacing="8">
-                    <Border Classes="block expandable speedDot" VerticalAlignment="Center" ToolTip.Tip="{res:Tr SpeedBlockTip}">
+                    <Border x:Name="SpeedBlock" Classes="block expandable speedDot" VerticalAlignment="Center" ToolTip.Tip="{res:Tr SpeedBlockTip}">
                         <Panel>
                             <TextBlock Classes="less speedNow" Text="{Binding Player.SpeedLabel}" />
                             <ItemsControl Classes="more" ItemsSource="{Binding Player.Speeds}" VerticalAlignment="Center">
@@ -385,8 +427,17 @@
               IsVisible="{Binding ShowTheatreTags}">
             <Border x:Name="TagEdge" Grid.Column="1" Background="Transparent" />
         </Grid>
-        <ItemsControl ItemsSource="{Binding SideTags.SelectedChips}" HorizontalAlignment="Right" VerticalAlignment="Top"
-                      IsVisible="{Binding ShowTheatreTags}">
+        <!-- The edge arrow: points at where the Tags panel comes from. -->
+        <Path Classes="edgeArrow chrome besideDrawer" Data="M 16,0 L 2,32 L 16,64" HorizontalAlignment="Right"
+              VerticalAlignment="Center" Margin="0,0,6,0" IsVisible="{Binding ShowTheatreTags}" />
+        <StackPanel Classes="besideDrawer" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Top"
+                    IsVisible="{Binding ShowTheatreTags}">
+        <!-- The decision first, in its colour, as in the Tags panel (#69 review). -->
+        <Border Classes="theatreDecision" Classes.kept="{Binding SideTags.IsKept}" Classes.yeeted="{Binding SideTags.IsYeeted}"
+                IsVisible="{Binding SideTags.HasDecision}">
+            <TextBlock FontSize="13" FontWeight="Bold" Foreground="White" Text="{Binding SideTags.DecisionText}" />
+        </Border>
+        <ItemsControl ItemsSource="{Binding SideTags.SelectedChips}" HorizontalAlignment="Right">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <StackPanel Spacing="6" />
@@ -405,6 +456,7 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
+        </StackPanel>
         <Border x:Name="TagDrawer" Classes="drawer" Width="360" HorizontalAlignment="Right"
                 IsVisible="{Binding ShowTheatreTags}">
             <views:TagsPanel DataContext="{Binding SideTags}" />
