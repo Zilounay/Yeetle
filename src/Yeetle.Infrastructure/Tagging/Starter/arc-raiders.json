@@ -1,0 +1,58 @@
+// Starter tags for Arc Raiders. The format is described in README.md beside this file.
+
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Arc Raiders",
+          "boxes": [
+            {
+              "box": "Map",
+              "pick": "one",
+              "tags": ["Dam Battlegrounds", "Buried City", "Spaceport", "The Blue Gate", "Stella Montis", "Riven Tides", "Pendola Pass"]
+            },
+            {
+              "box": "Weapon",
+              "tags": [
+                { "tag": "Assault rifle", "tags": ["Kettle", "Rattler", "Arpeggio", "Tempest", "Bettina"] },
+                { "tag": "Battle rifle", "tags": ["Ferro", "Stiletto", "Renegade", "Aphelion"] },
+                { "tag": "SMG", "tags": ["Stitcher", "Canto", "Bobcat"] },
+                { "tag": "Shotgun", "tags": ["Il Toro", "Vulcano", "Dolabra"] },
+                { "tag": "Pistol", "tags": ["Hairpin", "Burletta", "Venator"] },
+                { "tag": "Hand cannon", "tags": ["Bantam", "Anvil"] },
+                { "tag": "LMG", "tags": ["Torrente"] },
+                { "tag": "Sniper", "tags": ["Osprey", "Jupiter"] },
+                { "tag": "Special", "tags": ["Rascal", "Hullcracker", "Equalizer"] }
+              ]
+            },
+            {
+              "box": "Map condition",
+              "tags": [
+                "Night Raid", "Electromagnetic Storm", "Cold Snap", "Hurricane", "Hidden Bunker", "Locked Gate", "ARC Frigate",
+                "Harvester", "Matriarch", "Close Scrutiny"
+              ]
+            },
+            {
+              "box": "ARC",
+              "tags": [
+                "Queen", "Matriarch", "Bastion", "Bombardier", "Leaper", "Bully", "Rocketeer", "Hornet", "Wasp", "Snitch",
+                "Sentinel", "Pop", "Tick", "Shredder", "Surveyor"
+              ]
+            },
+            {
+              "box": "Moment",
+              "tags": [
+                "Extract", "Free loadout", "Friendly raider", "Betrayal", "Third party", "Giant ARC kill", "Blueprint drop",
+                "Raider down", "Snitch alarm"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

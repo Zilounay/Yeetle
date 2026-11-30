@@ -21,6 +21,8 @@ public sealed class AppSettings
 
     public AppearanceSettings Appearance { get; set; } = new();
 
+    public StarterTagSettings StarterTags { get; set; } = new();
+
     // Action name to the keys that trigger it; see HotkeyDefaults for how keys are written.
     public Dictionary<string, List<string>> Hotkeys { get; set; } = HotkeyDefaults.Create();
 }
@@ -91,6 +93,14 @@ public sealed class GeneralSettings
 
     // The version answered "Skip this version" at startup: it is not offered again (spec §12).
     public string? SkippedUpdateVersion { get; set; }
+}
+
+// The starter games whose tags are imported (spec §6, #104).
+public sealed class StarterTagSettings
+{
+    // Ids of the shipped games the user chose (their file names: "arc-raiders"). Null until chosen
+    // or, for a library made before the choice existed, inferred from it once at start.
+    public List<string>? Games { get; set; }
 }
 
 // The colours of buttons, selected tags, the seek bar and the background glow (spec §11, decided on

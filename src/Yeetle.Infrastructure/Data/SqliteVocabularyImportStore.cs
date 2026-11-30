@@ -7,6 +7,21 @@ namespace Yeetle.Infrastructure.Data;
 // Adds a tags file to the Nodes tree (spec §6), remembering every path it brings in ImportedPaths.
 public sealed class SqliteVocabularyImportStore(SqliteConnectionFactory connections) : IVocabularyImportStore
 {
+    public LibraryGames Games(string gameBox)
+    {
+        using var connection = connections.Open();
+        var isEmpty = !connection.ExecuteScalar<bool>("SELECT EXISTS (SELECT 1 FROM Nodes);");
+        var names = connection.Query<string>(
+            """
+            SELECT tag.Name FROM Nodes tag
+            JOIN Nodes box ON box.Id = tag.ParentId
+            WHERE box.ParentId IS NULL AND box.Kind = @box AND box.Name = @gameBox COLLATE NOCASE
+              AND tag.Kind = @tag AND tag.Retired = 0 AND box.Retired = 0;
+            """,
+            new { gameBox, box = NodeKind.Box.ToString(), tag = NodeKind.Tag.ToString() }).ToList();
+        return new LibraryGames(isEmpty, names);
+    }
+
     public int AddMissing(VocabularyTemplate template)
     {
         using var connection = connections.Open();

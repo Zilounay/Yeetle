@@ -1,0 +1,46 @@
+// Starter tags for Battlefield 6. The format is described in README.md beside this file.
+
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Battlefield 6",
+          "boxes": [
+            {
+              "box": "Map",
+              "pick": "one",
+              "tags": [
+                "Siege of Cairo", "Empire State", "Iberian Offensive", "Liberation Peak", "Operation Firestorm", "Saints Quarter",
+                "Manhattan Bridge", "New Sobek City", "Mirak Valley", "Blackwell Fields", "Eastwood", "Contaminated", "Fort Lyndon"
+              ]
+            },
+            {
+              "box": "Weapon",
+              "tags": [
+                { "tag": "Assault rifle", "tags": ["M433", "B36A4", "SOR-556 Mk2", "AK4D", "TR-7", "KORD 6P67", "NVO-228E", "L85A3"] },
+                { "tag": "Carbine", "tags": ["M4A1", "M277", "AK-205", "M417 A2", "GRT-BC", "QBZ-192", "SG 553R"] },
+                { "tag": "SMG", "tags": ["SGX", "PW5A3", "PW7A2", "UMG-40", "USG-90", "KV9", "SCW-10", "SL9"] },
+                { "tag": "LMG", "tags": ["L110", "DRS-IAR", "M/60", "RPKM", "M123K", "M250", "KTS100 MK8", "M240L"] },
+                { "tag": "DMR", "tags": ["M39 EMR", "LMR 27", "SVK-8.6", "SVDM"] },
+                { "tag": "Sniper", "tags": ["M2010 ESR", "SV-98", "PSR"] },
+                { "tag": "Shotgun", "tags": ["M87A1", "M1014", "18.5KS-K"] },
+                { "tag": "Pistol", "tags": ["P18", "ES 5.7", "M45A1", "M44"] },
+                "Launcher",
+                "Gadget",
+                "Melee"
+              ]
+            },
+            { "box": "Class", "pick": "one", "tags": ["Assault", "Engineer", "Support", "Recon"] },
+            { "box": "Vehicle", "tags": ["Tank", "IFV", "Jet", "Helicopter", "Transport", "Boat"] },
+            { "box": "Mode", "pick": "one", "tags": ["Conquest", "Breakthrough", "Rush", "TDM", "Domination", "REDSEC", "Portal"] },
+            { "box": "Moment", "tags": ["Squad wipe", "Destruction", "Revive", "Streak", "Long shot", "Objective"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

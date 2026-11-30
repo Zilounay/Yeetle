@@ -1,0 +1,52 @@
+// Starter tags for Wardogs. The format is described in README.md beside this file.
+
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Wardogs",
+          "boxes": [
+            { "box": "Map", "pick": "one", "tags": ["Bakurani", "Ozeti", "Zestafona", "Sabatulo", "Jutari"] },
+            {
+              "box": "Weapon",
+              "tags": [
+                { "tag": "Assault rifle", "tags": ["A-91", "AK74", "Bushmaster M17S", "FAL", "Galil", "KH-2002", "M4", "T-21", "TCX-SPR"] },
+                { "tag": "SMG", "tags": ["AMP-9", "MP5", "PP-19 Bizon", "PP-19 Vityaz", "Super-45"] },
+                { "tag": "LMG", "tags": ["Evo-3 Ultra", "M249 SAW", "PKM"] },
+                { "tag": "Marksman rifle", "tags": ["BMR-308", "M14", "SKS", "SVD"] },
+                { "tag": "Sniper", "tags": ["AMR 50", "MK22", "Mosin Nagant", "Scout Rifle TD", "SV98"] },
+                { "tag": "Shotgun", "tags": ["M500", "MP43"] },
+                { "tag": "Pistol", "tags": ["Deagle", "GGX 17", "GGX 18", "Judge", "M1911"] },
+                { "tag": "Launcher", "tags": ["9K333 Verba", "MAAWS", "MGL-40", "RPG-7"] },
+                "Compound Bow",
+                "Fists"
+              ]
+            },
+            {
+              "box": "Vehicle",
+              "tags": [
+                { "tag": "Helicopter", "tags": ["AH-6", "Havoc", "MH-6", "Z20 Lakota"] },
+                { "tag": "Tank", "tags": ["T-72B3", "L2A6"] },
+                { "tag": "Artillery", "tags": ["SPH-2", "Mortar"] },
+                { "tag": "Anti-air", "tags": ["Flakpanzer Gepard"] },
+                { "tag": "Light vehicle", "tags": ["Humvee", "Kodiak", "Wolf-110", "Ural", "Dune Buggy", "Bobcat", "M113"] }
+              ]
+            },
+            { "box": "Faction", "pick": "one", "tags": ["Lonestar", "Valkyra", "Manticore"] },
+            {
+              "box": "Moment",
+              "tags": [
+                "Hot zone", "Drill tower", "Zone win", "Artillery strike", "Forward spawn", "Roadkill", "Heli kill", "Tank kill",
+                "Revive", "Sniper Showdown"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

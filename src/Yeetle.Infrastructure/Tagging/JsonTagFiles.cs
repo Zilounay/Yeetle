@@ -1,3 +1,5 @@
+using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using Yeetle.Application.Tagging;
 using Yeetle.Domain.Tagging;
@@ -5,10 +7,25 @@ using Yeetle.Domain.Tagging;
 namespace Yeetle.Infrastructure.Tagging;
 
 // Tags files in JSON (spec §6), with // notes and trailing commas allowed so people can edit them
-// by hand. The format is described at the top of default-tags.json.
+// by hand. The format is described in Starter/tags-file-header.txt, written at the top of the
+// user's file.
 public sealed class JsonTagFiles(AppPaths paths) : ITagFiles
 {
-    private const string DefaultResource = "Yeetle.Infrastructure.Tagging.default-tags.json";
+    // The embedded starter files (see the .csproj): general.json and one file per game.
+    private const string StarterPrefix = "Yeetle.Infrastructure.Starter.";
+    private const string GeneralFile = "general.json";
+    private const string HeaderFile = "tags-file-header.txt";
+    private const string JsonExtension = ".json";
+
+    // A written file keeps lists of plain tags to about this many characters per line.
+    private const int LineWidth = 110;
+    private const int IndentWidth = 2;
+
+    // Names keep their accents and apostrophes as typed (Bel'Veth), not \u escapes.
+    private static readonly JsonSerializerOptions QuoteOptions = new()
+    {
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+    };
 
     private const string BoxesKey = "boxes";
     private const string BoxKey = "box";
@@ -32,14 +49,24 @@ public sealed class JsonTagFiles(AppPaths paths) : ITagFiles
 
     public string DefaultCopyPath => paths.DefaultTags;
 
-    public VocabularyTemplate LoadDefault() => Parse(DefaultText());
+    public VocabularyTemplate LoadGeneral() => Parse(Resource(StarterPrefix + GeneralFile));
 
-    public VocabularyTemplate LoadUserFile()
+    // In the order of their names, so a game added later needs nothing but its file.
+    public IReadOnlyList<StarterGame> LoadStarterGames() =>
+        typeof(JsonTagFiles).Assembly.GetManifestResourceNames()
+            .Where(n => n.StartsWith(StarterPrefix, StringComparison.Ordinal) && n.EndsWith(JsonExtension, StringComparison.Ordinal))
+            .Select(n => n[StarterPrefix.Length..^JsonExtension.Length])
+            .Where(id => id != Path.GetFileNameWithoutExtension(GeneralFile))
+            .Select(id => new StarterGame(id, Parse(Resource(StarterPrefix + id + JsonExtension))))
+            .OrderBy(g => g.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+    public VocabularyTemplate LoadUserFile(VocabularyTemplate starter)
     {
         if (!File.Exists(paths.Tags))
         {
             Directory.CreateDirectory(paths.Root);
-            File.WriteAllText(paths.Tags, DefaultText());
+            File.WriteAllText(paths.Tags, Format(starter));
         }
         return Parse(File.ReadAllText(paths.Tags));
     }
@@ -47,19 +74,116 @@ public sealed class JsonTagFiles(AppPaths paths) : ITagFiles
     public VocabularyTemplate Load(string path) => Parse(File.ReadAllText(path));
 
     // Only written when it differs, so a start does not touch the disk for nothing.
-    public void WriteDefaultCopy()
+    public void WriteDefaultCopy(VocabularyTemplate starter)
     {
-        var text = DefaultText();
+        var text = Format(starter);
         if (File.Exists(paths.DefaultTags) && File.ReadAllText(paths.DefaultTags) == text)
             return;
         Directory.CreateDirectory(paths.Root);
         File.WriteAllText(paths.DefaultTags, text);
     }
 
-    public static string DefaultText()
+    // A tags file people can read and edit: the notes on the format first, a box or a tag with
+    // boxes per line group, and lists of plain tags on as few lines as fit.
+    public static string Format(VocabularyTemplate template)
     {
-        using var stream = typeof(JsonTagFiles).Assembly.GetManifestResourceStream(DefaultResource)
-            ?? throw new InvalidOperationException($"{DefaultResource} is not embedded.");
+        var text = new StringBuilder(Resource(StarterPrefix + HeaderFile).TrimEnd()).Append("\n\n{\n");
+        text.Append(Indent(1)).Append(Quote(BoxesKey)).Append(": [\n");
+        AppendBoxes(text, template.Boxes, 2);
+        text.Append(Indent(1)).Append("]\n}\n");
+        return text.ToString();
+    }
+
+    private static void AppendBoxes(StringBuilder text, IReadOnlyList<TemplateBox> boxes, int depth)
+    {
+        for (var i = 0; i < boxes.Count; i++)
+        {
+            var box = boxes[i];
+            text.Append(Indent(depth)).Append("{ ").Append(Quote(BoxKey)).Append(": ").Append(Quote(box.Name));
+            if (box.Rule == BoxRule.PickOne)
+                text.Append(", ").Append(Quote(PickKey)).Append(": ").Append(Quote(PickOne));
+            if (box.Required)
+                text.Append(", ").Append(Quote(RequiredKey)).Append(": true");
+            text.Append(", ").Append(Quote(TagsKey)).Append(": ");
+            AppendTags(text, box.Tags, depth);
+            text.Append(" }").Append(i < boxes.Count - 1 ? ",\n" : "\n");
+        }
+    }
+
+    private static void AppendTags(StringBuilder text, IReadOnlyList<TemplateTag> tags, int depth)
+    {
+        if (tags.All(t => t.Boxes.Count == 0))
+        {
+            AppendNames(text, tags.Select(t => t.Name).ToList(), depth);
+            return;
+        }
+        text.Append("[\n");
+        for (var i = 0; i < tags.Count; i++)
+        {
+            var tag = tags[i];
+            text.Append(Indent(depth + 1));
+            if (tag.Boxes.Count == 0)
+                text.Append(Quote(tag.Name));
+            else
+                AppendTagWithBoxes(text, tag, depth + 1);
+            text.Append(i < tags.Count - 1 ? ",\n" : "\n");
+        }
+        text.Append(Indent(depth)).Append(']');
+    }
+
+    // { "tag": "Rifle", "tags": [...], "boxes": [...] }: the tag's unnamed box is its "tags".
+    private static void AppendTagWithBoxes(StringBuilder text, TemplateTag tag, int depth)
+    {
+        text.Append("{ ").Append(Quote(TagKey)).Append(": ").Append(Quote(tag.Name));
+        var direct = tag.Boxes.FirstOrDefault(b => b.Name.Length == 0);
+        if (direct is not null)
+        {
+            text.Append(", ").Append(Quote(TagsKey)).Append(": ");
+            AppendTags(text, direct.Tags, depth);
+        }
+        var named = tag.Boxes.Where(b => b.Name.Length > 0).ToList();
+        if (named.Count > 0)
+        {
+            text.Append(", ").Append(Quote(BoxesKey)).Append(": [\n");
+            AppendBoxes(text, named, depth + 1);
+            text.Append(Indent(depth)).Append(']');
+        }
+        text.Append(" }");
+    }
+
+    // ["A", "B", ...], wrapped onto further lines past LineWidth.
+    private static void AppendNames(StringBuilder text, IReadOnlyList<string> names, int depth)
+    {
+        var quoted = names.Select(Quote).ToList();
+        var oneLine = $"[{string.Join(", ", quoted)}]";
+        if (oneLine.Length <= LineWidth)
+        {
+            text.Append(oneLine);
+            return;
+        }
+        text.Append("[\n");
+        var line = new StringBuilder();
+        for (var i = 0; i < quoted.Count; i++)
+        {
+            var item = quoted[i] + (i < quoted.Count - 1 ? "," : string.Empty);
+            if (line.Length > 0 && line.Length + 1 + item.Length > LineWidth)
+            {
+                text.Append(Indent(depth + 1)).Append(line).Append('\n');
+                line.Clear();
+            }
+            line.Append(line.Length > 0 ? " " : string.Empty).Append(item);
+        }
+        text.Append(Indent(depth + 1)).Append(line).Append('\n').Append(Indent(depth)).Append(']');
+    }
+
+    private static string Indent(int depth) => new(' ', depth * IndentWidth);
+
+    private static string Quote(string value) => JsonSerializer.Serialize(value, QuoteOptions);
+
+    private static string Resource(string name)
+    {
+        using var stream = typeof(JsonTagFiles).Assembly.GetManifestResourceStream(name)
+            ?? throw new InvalidOperationException($"{name} is not embedded.");
         using var reader = new StreamReader(stream);
         return reader.ReadToEnd();
     }

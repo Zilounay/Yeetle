@@ -1,0 +1,47 @@
+// Starter tags for Counter-Strike 2. The format is described in README.md beside this file.
+
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Counter-Strike 2",
+          "boxes": [
+            {
+              "box": "Map",
+              "pick": "one",
+              "required": true,
+              "tags": ["Ancient", "Anubis", "Dust2", "Inferno", "Mirage", "Nuke", "Overpass", "Train", "Vertigo", "Office", "Italy"]
+            },
+            {
+              "box": "Weapon",
+              "tags": [
+                { "tag": "Pistol", "tags": ["Glock-18", "USP-S", "P2000", "P250", "Dual Berettas", "Five-SeveN", "Tec-9", "CZ75-Auto", "Desert Eagle", "R8 Revolver"] },
+                { "tag": "SMG", "tags": ["MAC-10", "MP9", "MP7", "MP5-SD", "UMP-45", "P90", "PP-Bizon"] },
+                { "tag": "Rifle", "tags": ["Galil AR", "FAMAS", "AK-47", "M4A4", "M4A1-S", "SG 553", "AUG"] },
+                { "tag": "Sniper", "tags": ["AWP", "SSG 08", "SCAR-20", "G3SG1"] },
+                { "tag": "Shotgun", "tags": ["Nova", "XM1014", "Sawed-Off", "MAG-7"] },
+                { "tag": "Machine gun", "tags": ["M249", "Negev"] },
+                { "tag": "Utility", "tags": ["HE grenade", "Flashbang", "Smoke", "Molotov", "Decoy"] },
+                "Zeus x27",
+                "Knife"
+              ]
+            },
+            { "box": "Side", "pick": "one", "tags": ["T", "CT"] },
+            { "box": "Mode", "pick": "one", "tags": ["Premier", "Competitive", "Wingman", "Deathmatch", "Casual", "FACEIT"] },
+            {
+              "box": "Moment",
+              "tags": [
+                "Ace", "4K", "Ninja defuse", "Wallbang", "Collateral", "No-scope", "Jumpshot", "One-tap", "Flick",
+                "Eco win", "Pistol round", "Flash assist", "Team kill", "Boost"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

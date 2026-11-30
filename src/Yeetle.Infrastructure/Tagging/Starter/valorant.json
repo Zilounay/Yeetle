@@ -1,0 +1,52 @@
+// Starter tags for Valorant. The format is described in README.md beside this file.
+
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Valorant",
+          "boxes": [
+            {
+              "box": "Map",
+              "pick": "one",
+              "required": true,
+              "tags": ["Abyss", "Ascent", "Bind", "Breeze", "Corrode", "Fracture", "Haven", "Icebox", "Lotus", "Pearl", "Split", "Sunset"]
+            },
+            {
+              "box": "Agent",
+              "pick": "one",
+              "tags": [
+                "Astra", "Breach", "Brimstone", "Chamber", "Clove", "Cypher", "Deadlock", "Fade", "Gekko", "Harbor",
+                "Iso", "Jett", "KAY/O", "Killjoy", "Neon", "Omen", "Phoenix", "Raze", "Reyna", "Sage",
+                "Skye", "Sova", "Tejo", "Veto", "Viper", "Vyse", "Waylay", "Yoru"
+              ]
+            },
+            {
+              "box": "Weapon",
+              "tags": [
+                { "tag": "Sidearm", "tags": ["Classic", "Shorty", "Frenzy", "Ghost", "Bandit", "Sheriff"] },
+                { "tag": "SMG", "tags": ["Stinger", "Spectre"] },
+                { "tag": "Shotgun", "tags": ["Bucky", "Judge"] },
+                { "tag": "Rifle", "tags": ["Bulldog", "Guardian", "Phantom", "Vandal"] },
+                { "tag": "Sniper", "tags": ["Marshal", "Outlaw", "Operator"] },
+                { "tag": "Machine gun", "tags": ["Ares", "Odin"] },
+                "Ability kill",
+                "Knife"
+              ]
+            },
+            { "box": "Side", "pick": "one", "tags": ["Attack", "Defense"] },
+            { "box": "Mode", "pick": "one", "tags": ["Competitive", "Unrated", "Swiftplay", "Spike Rush", "Deathmatch", "Team Deathmatch"] },
+            {
+              "box": "Moment",
+              "tags": ["Ace", "Ninja defuse", "Thrifty", "Flawless", "Wallbang", "One-tap", "Ult play", "Lineup"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

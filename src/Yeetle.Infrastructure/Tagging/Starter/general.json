@@ -1,0 +1,25 @@
+// The general boxes, offered whatever the games: the format is described in README.md beside this file.
+
+{
+  "boxes": [
+    {
+      // Moments that fit any game.
+      "box": "Moment",
+      "tags": [
+        "Win", "Lose", "Greed", "Bait", "Juke", "Smart", "Funny", "Teamplay",
+        { "tag": "Clutch", "tags": ["1v1", "1v2", "1v3", "1v4", "1v5"] },
+        "Comeback", "Throw", "Outplay", "Fail", "Lucky", "Unlucky", "Close", "Multikill", "Headshot", "Long Range",
+        "Rage", "Tilt", "Cute", "Toxic", "Bug", "Educational", "Montage material", "Short material"
+      ]
+    },
+    {
+      "box": "Context",
+      "tags": ["Solo", "Duo", "Squad", "With viewers", "Tournament", "Ranked", "First time", "Record"]
+    },
+    {
+      // Add your friends and guests here, or in the Tag Manager.
+      "box": "People",
+      "tags": []
+    }
+  ]
+}
