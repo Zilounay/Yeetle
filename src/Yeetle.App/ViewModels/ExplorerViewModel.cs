@@ -112,9 +112,10 @@ public sealed partial class TagFilterItem(string label, TagId? tag, BoxId? box, 
     [ObservableProperty]
     private bool _isChecked;
 
-    // Box titles start open, so opening a tag shows its boxes with their tags; tags start folded.
+    // Everything starts folded (#134): with nothing ticked the tree is a short list of boxes. A
+    // ticked tag opens what holds it (ExplorerViewModel.OpenToChecked).
     [ObservableProperty]
-    private bool _isExpanded = tag is null;
+    private bool _isExpanded;
 
     // How many clips of the library carry the tag, shown smaller and greyer after its name. In
     // Sessions mode, how many clips of the session picked carry it (#69 review).
@@ -556,7 +557,7 @@ public sealed partial class ExplorerViewModel : ViewModelBase
         var old = AllTagFilters().ToList();
         var checkedTags = old.Where(f => f.IsChecked).Select(f => f.Tag).OfType<TagId>().ToHashSet();
         var openTags = old.Where(f => f is { IsTag: true, IsExpanded: true }).Select(f => f.Tag).OfType<TagId>().ToHashSet();
-        var closedBoxes = old.Where(f => f is { IsHeader: true, IsExpanded: false }).Select(f => f.Box).OfType<BoxId>().ToHashSet();
+        var openBoxes = old.Where(f => f is { IsHeader: true, IsExpanded: true }).Select(f => f.Box).OfType<BoxId>().ToHashSet();
         foreach (var filter in old)
             filter.PropertyChanged -= OnTagFilterChanged;
         foreach (var filter in roots.SelectMany(r => r.SelfAndBelow()))
@@ -568,7 +569,7 @@ public sealed partial class ExplorerViewModel : ViewModelBase
             }
             else if (filter.Box is { } box)
             {
-                filter.IsExpanded = !closedBoxes.Contains(box);
+                filter.IsExpanded = openBoxes.Contains(box);
             }
             filter.PropertyChanged += OnTagFilterChanged;
         }
@@ -719,15 +720,23 @@ public sealed partial class ExplorerViewModel : ViewModelBase
         _loading = false;
         await LoadAsync();
         _loading = true;
-        var above = _catalog.Vocabulary.InManagerOrder.Contains(tag) ? _catalog.Vocabulary.AncestorsOf(tag).ToHashSet() : [];
         foreach (var filter in AllTagFilters())
-        {
             filter.IsChecked = filter.Tag == tag;
-            if (filter.Tag is { } t && above.Contains(t))
-                filter.IsExpanded = true;
-        }
+        foreach (var root in TagFilters)
+            OpenToChecked(root);
         _loading = false;
         Apply();
+    }
+
+    // Opens every box and tag that holds a ticked tag, so it shows (#134). Whether this node holds one.
+    private static bool OpenToChecked(TagFilterItem node)
+    {
+        var holds = false;
+        foreach (var child in node.Children)
+            holds |= OpenToChecked(child) || child.IsChecked;
+        if (holds)
+            node.IsExpanded = true;
+        return holds;
     }
 
     // The defaults chosen in Settings, which also forget the last filters used (#20).

@@ -1241,47 +1241,11 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Hidden.
-        /// </summary>
-        public static string FolderHidden {
-            get {
-                return ResourceManager.GetString("FolderHidden", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Offline.
-        /// </summary>
-        public static string FolderOffline {
-            get {
-                return ResourceManager.GetString("FolderOffline", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Folders….
         /// </summary>
         public static string Folders {
             get {
                 return ResourceManager.GetString("Folders", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Not scanned.
-        /// </summary>
-        public static string FolderScanStopped {
-            get {
-                return ResourceManager.GetString("FolderScanStopped", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Hide its clips.
-        /// </summary>
-        public static string HideClips {
-            get {
-                return ResourceManager.GetString("HideClips", resourceCulture);
             }
         }
         
@@ -2087,29 +2051,11 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Remove….
+        ///   Looks up a localized string similar to Remove folder.
         /// </summary>
         public static string RemoveFolder {
             get {
                 return ResourceManager.GetString("RemoveFolder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} has {1} clips in Yeetle. What should happen to them? The files on disk are never touched..
-        /// </summary>
-        public static string RemoveFolderMessage {
-            get {
-                return ResourceManager.GetString("RemoveFolderMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Remove a source folder.
-        /// </summary>
-        public static string RemoveFolderTitle {
-            get {
-                return ResourceManager.GetString("RemoveFolderTitle", resourceCulture);
             }
         }
         
@@ -2425,15 +2371,6 @@ namespace Yeetle.App.Resources {
         public static string RestoreResultsTitle {
             get {
                 return ResourceManager.GetString("RestoreResultsTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Scan again.
-        /// </summary>
-        public static string ResumeScanning {
-            get {
-                return ResourceManager.GetString("ResumeScanning", resourceCulture);
             }
         }
         
@@ -2920,15 +2857,6 @@ namespace Yeetle.App.Resources {
         public static string StillRecordingOne {
             get {
                 return ResourceManager.GetString("StillRecordingOne", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Keep them visible, stop scanning.
-        /// </summary>
-        public static string StopScanningKeepClips {
-            get {
-                return ResourceManager.GetString("StopScanningKeepClips", resourceCulture);
             }
         }
         

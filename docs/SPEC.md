@@ -65,9 +65,9 @@ A clip carries two independent states that are never merged into one: where the 
 | --- | --- |
 | New | Never decided. Appears in sessions. Skipping keeps a clip New. |
 | Kept | Wanted. Default view of the Explorer. |
-| Yeeted | Unwanted. Hidden from the default Explorer view; file untouched unless the user deletes it. Can be set back to Kept from the Explorer. |
+| Yeeted | Unwanted. Shown in the Explorer by default like every decision (#134), and hidden by unticking it in the Decision filter; file untouched unless the user deletes it. Can be set back to Kept from the Explorer. |
 
-A removed source folder is a third, separate thing: its clips can be hidden (folder marked Removed) or kept visible with scanning stopped. That is a property of the folder, never a clip decision.
+A removed source folder is a third, separate thing: its clips are hidden (folder marked Hidden), keeping their decisions, tags and markers in case the folder is added again (#135). That is a property of the folder, never a clip decision.
 
 ## 4. Library and scanning
 
@@ -91,7 +91,7 @@ Yeetle reads the user's folders and records what it finds; it never writes to th
 
 **First scan with an existing backlog.** When the first scan of a folder finds clips, Yeetle asks: review all of them, mark them all Kept (straight to the library), or review only clips recorded after a chosen date (the rest become Kept).
 
-**Removing a source folder.** No clips: removed silently. With clips: Hide its clips / Keep them visible but stop scanning / Cancel. Files are never touched.
+**Removing a source folder (simplified in #135).** The Source folders window lists each folder with its path, Include subfolders and Remove folder; Rescan is in Settings > Library, not in the window. Remove folder acts at once, without a question: the folder leaves the list and its clips leave the library. A folder without clips is deleted; one with clips is only hidden, so adding the same folder again brings its clips back with their decisions, tags and markers, without the first-scan question. Files are never touched.
 
 ## 5. Review sessions
 
@@ -231,7 +231,7 @@ The Explorer is the second half of Yeetle: a virtual library of every clip in th
 
 **View.** A list, newest recording first. Each row shows the shortened name, its decision as a coloured pill (Kept green, Yeeted red, New purple; in a past session Skipped grey) and file-state badge (Missing yellow), recording date, duration and tags (#69 review). Sorting by date, duration or name. The list is virtualized. A thumbnail grid is a later feature (section 2).
 
-**Layout (decided in #9).** The top bar holds the tabs (Session shows how many clips are New), a search box over filenames and marker labels, Rescan and Settings. A filter column on the left lists the tag boxes as a folding tree of checkboxes, like folders in Windows Explorer: what is under a tag is folded into it until opened, and each tag shows how many clips of the library carry it, smaller and greyer than its name (#83); then Decision, File state and Incomplete. The main area has a selection toolbar (count, Show in folder, Set Kept, Set Yeeted, Markers, Rename by tags, Restore names, Wipe data, Delete), the Name / Recording date / Duration / Tags table (Missing or Offline clips dimmed with a state badge), and a footer with the match count and a drag-out hint. The marker window is a small window with the text block and a Copy all button.
+**Layout (decided in #9).** The top bar holds the tabs (Session shows how many clips are New), a search box over filenames and marker labels, Rescan and Settings. A filter column on the left lists the tag boxes as a folding tree of checkboxes, like folders in Windows Explorer: what is under a tag is folded into it until opened; the whole tree starts folded, and a ticked tag opens what holds it (#134). Each tag shows how many clips of the library carry it, smaller and greyer than its name (#83); then Decision, File state and Incomplete. The main area has a selection toolbar (count, Show in folder, Set Kept, Set Yeeted, Markers, Rename by tags, Restore names, Wipe data, Delete), the Name / Recording date / Duration / Tags table (Missing or Offline clips dimmed with a state badge), and a footer with the match count and a drag-out hint. The marker window is a small window with the text block and a Copy all button.
 
 **Filters.** Tag filters (same box = OR, different boxes = AND, a parent tag matches clips tagged with its children). A decision filter: Kept by default, plus New, Yeeted. A file-state filter: Missing, Offline, Deleted, Needs attention. A text search over filenames and marker labels. An "incomplete" filter lists clips with an empty required box.
 
@@ -312,11 +312,11 @@ Settings are reachable at any time, including during a session; anything configu
 
 | Area | Settings |
 | --- | --- |
-| Library | Source folders (add, remove, include subfolders), supported extensions, Rescan |
+| Library | Source folders (a window: add, remove, include subfolders), supported extensions, Rescan |
 | Hotkeys | Every action's keys (add with "+ Key" then the key, remove with ×), tag hotkeys listed (set in the Tag Manager), rejects duplicates (one key = one action), restore defaults |
 | Player | Default speed, default volume, seek steps (default 5 s, and 30 s with Ctrl), volume step (default 5), theatre mode, background preparation of neighbouring clips (on/off, for low-memory PCs) |
 | Review | Sticky tags on/off, marker offset (default 1 s before the key press) |
-| Library view | Default decision and file-state filters of the Explorer; once filters are changed in the Explorer, the last ones used are remembered instead, and changing the defaults (or Clear filters) brings them back |
+| Library view | Default decision and file-state filters of the Explorer (every decision ticked by default, #134); once filters are changed in the Explorer, the last ones used are remembered instead, and changing the defaults (or Clear filters) brings them back |
 | Data | Backup counts per pool, open the data folder, restore a backup: a safety backup of the current database is taken, then Yeetle restarts and puts the chosen one in place before opening it (the replaced files are kept); not during a session |
 | Privacy | Usage statistics on/off |
 | Appearance | Colour theme (Suki blue by default, Neon violet, Ember; Keep stays green, Yeet red and Skip grey in every theme), animated background (on by default), reduce motion (no drifting background, press motion or decision flash); all apply at once (#69) |
