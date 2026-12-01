@@ -892,9 +892,6 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="SettingsLibrary" xml:space="preserve">
     <value>Bibliothèque</value>
   </data>
-  <data name="SettingsTags" xml:space="preserve">
-    <value>Tags</value>
-  </data>
   <data name="SettingsHotkeys" xml:space="preserve">
     <value>Raccourcis</value>
   </data>
@@ -913,9 +910,6 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="SettingsGeneral" xml:space="preserve">
     <value>Général</value>
   </data>
-  <data name="SettingsFileHint" xml:space="preserve">
-    <value>Enregistré dès que vous changez quelque chose, dans {0}.</value>
-  </data>
   <data name="SourceFoldersButton" xml:space="preserve">
     <value>Dossiers sources…</value>
   </data>
@@ -927,9 +921,6 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   </data>
   <data name="ExtensionsEmpty" xml:space="preserve">
     <value>Gardez au moins un type de fichier, sinon aucun clip ne serait trouvé.</value>
-  </data>
-  <data name="TagsSectionHint" xml:space="preserve">
-    <value>Les boîtes, les tags, leurs couleurs et raccourcis se modifient dans le gestionnaire de tags.</value>
   </data>
   <data name="DefaultSpeedLabel" xml:space="preserve">
     <value>Vitesse par défaut</value>
@@ -1140,9 +1131,6 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   </data>
   <data name="LanguageLabel" xml:space="preserve">
     <value>Langue</value>
-  </data>
-  <data name="LanguageHint" xml:space="preserve">
-    <value>S'applique tout de suite, sans redémarrer.</value>
   </data>
   <data name="LanguageEnglish" xml:space="preserve">
     <value>English</value>

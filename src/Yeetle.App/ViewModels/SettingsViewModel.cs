@@ -17,7 +17,6 @@ namespace Yeetle.App.ViewModels;
 public enum SettingsSection
 {
     Library,
-    Tags,
     Hotkeys,
     Player,
     Review,
@@ -56,7 +55,7 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
     private bool _filling;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsLibrary), nameof(IsTags), nameof(IsHotkeys), nameof(IsPlayer), nameof(IsReview),
+    [NotifyPropertyChangedFor(nameof(IsLibrary), nameof(IsHotkeys), nameof(IsPlayer), nameof(IsReview),
         nameof(IsLibraryView), nameof(IsData), nameof(IsAppearance), nameof(IsGeneral))]
     private SettingsSectionItem _selectedSection;
 
@@ -207,7 +206,6 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
     public IReadOnlyList<ColourThemeOption> ColourThemes { get; }
 
     public bool IsLibrary => SelectedSection.Section == SettingsSection.Library;
-    public bool IsTags => SelectedSection.Section == SettingsSection.Tags;
     public bool IsHotkeys => SelectedSection.Section == SettingsSection.Hotkeys;
     public bool IsPlayer => SelectedSection.Section == SettingsSection.Player;
     public bool IsReview => SelectedSection.Section == SettingsSection.Review;
@@ -222,8 +220,6 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
     public string Version => string.Format(Strings.VersionFormat,
         typeof(SettingsViewModel).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
             .Split('+')[0] ?? string.Empty);
-
-    public string SettingsFile => string.Format(Strings.SettingsFileHint, _settings.Location);
 
     // Called when the window opens, and when the Data section is shown, so the list is current.
     public async Task LoadBackupsAsync()
@@ -257,7 +253,6 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
         OnPropertyChanged(nameof(IsEnglish));
         OnPropertyChanged(nameof(IsFrench));
         OnPropertyChanged(nameof(Version));
-        OnPropertyChanged(nameof(SettingsFile));
         UpdateResult = string.Empty;
         Hotkeys.Relocalize();
         Speeds.ToList().ForEach(s => s.Relocalize());
@@ -270,7 +265,6 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
     private static IReadOnlyList<SettingsSectionItem> MakeSections() =>
     [
         new(SettingsSection.Library, Strings.SettingsLibrary),
-        new(SettingsSection.Tags, Strings.SettingsTags),
         new(SettingsSection.Hotkeys, Strings.SettingsHotkeys),
         new(SettingsSection.Player, Strings.SettingsPlayer),
         new(SettingsSection.Review, Strings.SettingsReview),
@@ -294,9 +288,6 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
 
     [RelayCommand]
     private Task RescanAsync() => _scans.RequestAsync(ScanTrigger.Rescan);
-
-    [RelayCommand]
-    private void OpenTagManager() => _dialogs.ShowTagManager();
 
     [RelayCommand]
     private void OpenDataFolder() => _shell.OpenWithDefaultApp(_dataFolder);

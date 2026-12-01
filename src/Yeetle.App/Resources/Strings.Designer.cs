@@ -1457,15 +1457,6 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Applies at once, no restart needed..
-        /// </summary>
-        public static string LanguageHint {
-            get {
-                return ResourceManager.GetString("LanguageHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Language.
         /// </summary>
         public static string LanguageLabel {
@@ -2591,15 +2582,6 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Saved as soon as you change something, in {0}..
-        /// </summary>
-        public static string SettingsFileHint {
-            get {
-                return ResourceManager.GetString("SettingsFileHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to General.
         /// </summary>
         public static string SettingsGeneral {
@@ -2668,15 +2650,6 @@ namespace Yeetle.App.Resources {
         public static string SettingsReview {
             get {
                 return ResourceManager.GetString("SettingsReview", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Tags.
-        /// </summary>
-        public static string SettingsTags {
-            get {
-                return ResourceManager.GetString("SettingsTags", resourceCulture);
             }
         }
         
@@ -3028,15 +3001,6 @@ namespace Yeetle.App.Resources {
         public static string TagsChangedTip {
             get {
                 return ResourceManager.GetString("TagsChangedTip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Boxes, tags, their colours and hotkeys are edited in the Tag Manager..
-        /// </summary>
-        public static string TagsSectionHint {
-            get {
-                return ResourceManager.GetString("TagsSectionHint", resourceCulture);
             }
         }
         
