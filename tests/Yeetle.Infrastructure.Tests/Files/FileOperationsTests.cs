@@ -163,9 +163,9 @@ public class FileOperationsTests : IDisposable
         Assert.Equal([("Done", null), ("Failed", "Interrupted")], Log());
     }
 
-    private sealed class NotRecording : IRecorderCheck
+    private sealed class NotRecording : ILiveCheck
     {
-        public bool IsRecorderRunning() => false;
+        public bool IsLive() => false;
     }
 
     // Deletes without the Recycle Bin, so tests leave nothing in it.

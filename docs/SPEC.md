@@ -85,7 +85,9 @@ Yeetle reads the user's folders and records what it finds; it never writes to th
 
 **Duration.** Read with LibVLC, which already ships for playback, in the background after the scan so the scan itself stays fast.
 
-**Files still being written.** A file modified less than 10 seconds ago, or found while OBS is running, is not imported in that scan; Yeetle shows a notice ("1 file looks like it is still recording") and picks it up on a later scan.
+**Files still being written.** A file modified less than 10 seconds ago is not imported in that scan; Yeetle shows a notice ("1 file looks like it is still recording") and picks it up on a later scan. OBS may stay open.
+
+**While live (#141).** While the user is live streaming, scanning pauses, so the stream never shares the disk with Yeetle. Live is read every 5 seconds from OBS's own log of the run (`%APPDATA%\obs-studio\logs`, the newest file: a "==== Streaming Start" line after the last "==== Streaming Stop"); local and read-only, no network. A red Live badge in the top bar glows and pulses slowly (held still with Reduce motion) and says "Scanning disabled while live"; when the stream ends, a scan runs. Settings › Library › "Scan while live" (off by default) lets scanning go on during the stream, so the clips are ready when it ends; the badge then says "Scanning while live". Pre-tagging during the stream is planned on top of it (docs/IDEAS.md).
 
 **Missing and offline.** If a source folder itself is unreachable, it is marked Offline and its clips are left as they are. Only files missing from a reachable folder become Missing. Yeetle never tries to find them; the user can wipe the record or restore the file.
 
@@ -97,7 +99,7 @@ Yeetle reads the user's folders and records what it finds; it never writes to th
 
 A session runs through every New clip, oldest recording first, one clip at a time; it can be stopped at any moment and resumed another day.
 
-**First start (#107).** At the very first start (no source folder yet), a setup window opens over the home page, one step at a time with progress dots and Back: Welcome with the English / Français choice; "Where are your clips?", listing the folders capture apps record to (see Finding recording folders), pre-ticked, plus "Add another folder" (one folder at least); "What do you play?", one card per shipped game (none picked: only the general boxes); "Here are your tags", a preview of the boxes the chosen games bring; "We found N clips", the first-scan question asked once for every folder of the setup; then Start, which opens the first session, or "You're set" when there is nothing to review (and a line when clips wait for OBS to close). The step reached is saved, so closing the window or the app reopens the setup there; folders already added stay added. A library that had folders before the setup existed never sees it. Until the setup has picked games, a new library gets no game tags.
+**First start (#107).** At the very first start (no source folder yet), a setup window opens over the home page, one step at a time with progress dots and Back: Welcome with the English / Français choice; "Where are your clips?", listing the folders capture apps record to (see Finding recording folders), pre-ticked, plus "Add another folder" (one folder at least); "What do you play?", one card per shipped game (none picked: only the general boxes); "Here are your tags", a preview of the boxes the chosen games bring; "We found N clips", the first-scan question asked once for every folder of the setup; then Start, which opens the first session, or "You're set" when there is nothing to review (and a line when the user is live, see While live). The step reached is saved, so closing the window or the app reopens the setup there; folders already added stay added. A library that had folders before the setup existed never sees it. Until the setup has picked games, a new library gets no game tags.
 
 **Finding recording folders (#106).** Read-only, off the UI thread, each source within a time limit. OBS Studio: every profile's basic.ini (Simple output: FilePath; Advanced: RecFilePath; unset: the Videos folder). Defaults for the others: Streamlabs (Documents\Streamlabs\Recordings), NVIDIA ShadowPlay (Videos\NVIDIA, with subfolders), AMD ReLive (Videos\Radeon ReLive, with subfolders), Medal (Videos\Medal and C:\Medal, with subfolders), Xbox Game Bar (Videos\Captures), Outplayed / Overwolf (Videos\Overwolf), XSplit (Videos\XSplit), Bandicam (Documents\Bandicam). Videos and Documents are Windows' real folders, wherever they were moved. A folder is suggested only if it holds at least one video the scanner takes; the same folder from several apps is one suggestion naming them all, and a folder inside one scanned with its subfolders joins it.
 
@@ -318,7 +320,7 @@ Settings are reachable at any time, including during a session; anything configu
 
 | Area | Settings |
 | --- | --- |
-| Library | Source folders (a window: add, remove, include subfolders), supported extensions, Rescan |
+| Library | Source folders (a window: add, remove, include subfolders), supported extensions, Rescan, scan while live (off by default, #141) |
 | Hotkeys | Every action's keys (add with "+ Key" then the key, remove with ×), tag hotkeys listed (set in the Tag Manager), rejects duplicates (one key = one action), restore defaults |
 | Player | Default speed, default volume, seek steps (default 5 s, and 30 s with Ctrl), volume step (default 5), theatre mode, background preparation of neighbouring clips (on/off, for low-memory PCs) |
 | Review | Sticky tags on/off, marker offset (default 1 s before the key press) |

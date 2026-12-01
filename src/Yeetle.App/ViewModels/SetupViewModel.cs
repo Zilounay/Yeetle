@@ -128,7 +128,7 @@ public sealed partial class SetupViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(NextText))]
     private bool _hasNewClips;
 
-    // Clips not imported yet because OBS is running (spec §4): said on the last step.
+    // Clips not looked for yet because the user is live (#141): said on the last step.
     [ObservableProperty]
     private string _recorderNotice = string.Empty;
 
@@ -327,9 +327,7 @@ public sealed partial class SetupViewModel : ViewModelBase
         report ??= await _scans.RequestAsync(ScanTrigger.Rescan);
         _scan = null;
         _pending = report?.PendingFirstScans ?? [];
-        RecorderNotice = report is { StillRecording: > 0 } still && _pending.Count == 0
-            ? string.Format(Strings.SetupWaitingForRecorder, still.StillRecording)
-            : string.Empty;
+        RecorderNotice = report is { PausedWhileLive: true } ? Strings.SetupWaitingForRecorder : string.Empty;
         HasClipsToAsk = _pending.Count > 0;
         if (!HasClipsToAsk)
             return false;

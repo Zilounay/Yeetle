@@ -1358,7 +1358,7 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
     <value>Come back after your next stream: your new clips will be waiting on the home page.</value>
   </data>
   <data name="SetupWaitingForRecorder" xml:space="preserve">
-    <value>{0} clips are waiting: Yeetle brings them in once OBS is closed.</value>
+    <value>You're live: Yeetle brings your clips in once the stream ends.</value>
   </data>
   <data name="IntroKeep" xml:space="preserve">
     <value>Like this one? Keep it · {0}</value>
@@ -1413,5 +1413,26 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   </data>
   <data name="ReplayIntroButton" xml:space="preserve">
     <value>Replay</value>
+  </data>
+  <data name="LiveBadge" xml:space="preserve">
+    <value>LIVE</value>
+  </data>
+  <data name="LiveScanPaused" xml:space="preserve">
+    <value>Scanning disabled while live</value>
+  </data>
+  <data name="LiveScanning" xml:space="preserve">
+    <value>Scanning while live</value>
+  </data>
+  <data name="LiveScanPausedTip" xml:space="preserve">
+    <value>You are streaming: Yeetle leaves your disk alone and scans once the stream ends. Settings › Library can allow scanning while live.</value>
+  </data>
+  <data name="LiveScanningTip" xml:space="preserve">
+    <value>You are streaming, and Yeetle keeps bringing your clips in, so they are ready when the stream ends.</value>
+  </data>
+  <data name="ScanWhileLiveLabel" xml:space="preserve">
+    <value>Scan while live</value>
+  </data>
+  <data name="ScanWhileLiveHint" xml:space="preserve">
+    <value>Off: Yeetle waits for your stream (OBS) to end before looking for new clips. On: clips come in during the stream, ready when it ends.</value>
   </data>
 </root>

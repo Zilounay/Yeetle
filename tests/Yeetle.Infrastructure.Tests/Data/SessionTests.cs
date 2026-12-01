@@ -240,8 +240,8 @@ public class SessionTests : IDisposable
     [Fact]
     public async Task No_session_starts_without_new_clips() => Assert.Null(await Service().StartAsync());
 
-    private sealed class NotRecording : IRecorderCheck
+    private sealed class NotRecording : ILiveCheck
     {
-        public bool IsRecorderRunning() => false;
+        public bool IsLive() => false;
     }
 }

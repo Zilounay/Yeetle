@@ -1358,7 +1358,7 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
     <value>Revenez après votre prochain stream : vos nouveaux clips vous attendront sur l'accueil.</value>
   </data>
   <data name="SetupWaitingForRecorder" xml:space="preserve">
-    <value>{0} clips attendent : Yeetle les importe dès qu'OBS est fermé.</value>
+    <value>Vous êtes en live : Yeetle importe vos clips dès la fin du stream.</value>
   </data>
   <data name="IntroKeep" xml:space="preserve">
     <value>Il vous plaît ? Gardez-le · {0}</value>
@@ -1413,5 +1413,26 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   </data>
   <data name="ReplayIntroButton" xml:space="preserve">
     <value>Revoir</value>
+  </data>
+  <data name="LiveBadge" xml:space="preserve">
+    <value>LIVE</value>
+  </data>
+  <data name="LiveScanPaused" xml:space="preserve">
+    <value>Scan désactivé pendant le live</value>
+  </data>
+  <data name="LiveScanning" xml:space="preserve">
+    <value>Scan actif pendant le live</value>
+  </data>
+  <data name="LiveScanPausedTip" xml:space="preserve">
+    <value>Vous êtes en live : Yeetle laisse votre disque tranquille et scanne à la fin du stream. Paramètres › Bibliothèque permet de scanner pendant le live.</value>
+  </data>
+  <data name="LiveScanningTip" xml:space="preserve">
+    <value>Vous êtes en live, et Yeetle continue d'importer vos clips, prêts à la fin du stream.</value>
+  </data>
+  <data name="ScanWhileLiveLabel" xml:space="preserve">
+    <value>Scanner pendant le live</value>
+  </data>
+  <data name="ScanWhileLiveHint" xml:space="preserve">
+    <value>Désactivé : Yeetle attend la fin de votre stream (OBS) pour chercher les nouveaux clips. Activé : les clips arrivent pendant le stream, prêts à la fin.</value>
   </data>
 </root>

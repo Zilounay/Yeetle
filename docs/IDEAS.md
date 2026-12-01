@@ -25,6 +25,6 @@ Add new entries at the end of their section, one line each, with the date and wh
 
 - **Smaller installer.** The first package is about 110 MB (self-contained .NET, Avalonia, and every LibVLC plugin). Leaving out LibVLC plugins Yeetle never uses (streaming, visualisations, subtitles renderers…) and trimming could cut it a lot. (2026-11-27, while building #22)
 
-## Scanning
+## Live
 
-- **OBS open blocks every import.** Spec §4 skips any file found while OBS is running, so a streamer who keeps OBS open between streams never gets new clips in, and the first-start setup finds nothing to review. Only the newest file (or files modified in the last minutes) is likely still recording; the rest could be imported. To decide with ZiL. (2026-12-01, while testing #107)
+- **Pre-tag while live.** With "Scan while live" on (#141), clips come in during the stream; Yeetle could also pre-tag them then (game from the window title or the folder, AI later), with all the time in the world since nobody is looking at Yeetle. Other streaming apps (Streamlabs, XSplit) are not detected as live yet: only OBS's log is read. (2026-12-01, ZiL)

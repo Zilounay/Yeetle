@@ -35,8 +35,9 @@ public interface IClipFiles
     IReadOnlyList<DiskFile> List(string folder, bool includeSubfolders, IReadOnlyCollection<string> extensions);
 }
 
-// OBS writes the file it records; while it runs, new files may not be finished.
-public interface IRecorderCheck
+// Whether the user is live streaming right now (#141): scanning pauses then, unless Settings allow
+// it, so a stream never shares the disk with Yeetle.
+public interface ILiveCheck
 {
-    bool IsRecorderRunning();
+    bool IsLive();
 }

@@ -4086,7 +4086,7 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} clips are waiting: Yeetle brings them in once OBS is closed..
+        ///   Looks up a localized string similar to You're live: Yeetle brings your clips in once the stream ends..
         /// </summary>
         public static string SetupWaitingForRecorder {
             get {
@@ -4253,6 +4253,69 @@ namespace Yeetle.App.Resources {
         public static string ReplayIntroButton {
             get {
                 return ResourceManager.GetString("ReplayIntroButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to LIVE.
+        /// </summary>
+        public static string LiveBadge {
+            get {
+                return ResourceManager.GetString("LiveBadge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scanning disabled while live.
+        /// </summary>
+        public static string LiveScanPaused {
+            get {
+                return ResourceManager.GetString("LiveScanPaused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scanning while live.
+        /// </summary>
+        public static string LiveScanning {
+            get {
+                return ResourceManager.GetString("LiveScanning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You are streaming: Yeetle leaves your disk alone and scans once the stream ends. Settings › Library can allow scanning while live..
+        /// </summary>
+        public static string LiveScanPausedTip {
+            get {
+                return ResourceManager.GetString("LiveScanPausedTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You are streaming, and Yeetle keeps bringing your clips in, so they are ready when the stream ends..
+        /// </summary>
+        public static string LiveScanningTip {
+            get {
+                return ResourceManager.GetString("LiveScanningTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scan while live.
+        /// </summary>
+        public static string ScanWhileLiveLabel {
+            get {
+                return ResourceManager.GetString("ScanWhileLiveLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Off: Yeetle waits for your stream (OBS) to end before looking for new clips. On: clips come in during the stream, ready when it ends..
+        /// </summary>
+        public static string ScanWhileLiveHint {
+            get {
+                return ResourceManager.GetString("ScanWhileLiveHint", resourceCulture);
             }
         }
     }

@@ -45,6 +45,41 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     private bool _inSetup;
     private readonly SourceFolders _folders;
 
+    // How often the Live badge looks at OBS: reading its log takes a few milliseconds.
+    private static readonly TimeSpan LiveCheckInterval = TimeSpan.FromSeconds(5);
+    private readonly ILiveCheck _live;
+    private readonly DispatcherTimer _liveTimer;
+    private bool _checkingLive;
+
+    // The user is live streaming (#141): the badge shows, and scanning waits unless allowed.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(LiveText), nameof(LiveTip))]
+    private bool _isLive;
+
+    public string LiveText => _settings.Values.Library.ScanWhileLive ? Resources.Strings.LiveScanning : Resources.Strings.LiveScanPaused;
+
+    public string LiveTip => _settings.Values.Library.ScanWhileLive ? Resources.Strings.LiveScanningTip : Resources.Strings.LiveScanPausedTip;
+
+    private async Task CheckLiveAsync()
+    {
+        if (_checkingLive)
+            return;
+        _checkingLive = true;
+        try
+        {
+            var live = await Task.Run(_live.IsLive);
+            var ended = IsLive && !live;
+            IsLive = live;
+            // The stream is over: what came in meanwhile is scanned now.
+            if (ended)
+                await _scans.RequestAsync(ScanTrigger.Rescan);
+        }
+        finally
+        {
+            _checkingLive = false;
+        }
+    }
+
     // What the last scan found, e.g. files still recording.
     [ObservableProperty]
     private string _scanSummary = string.Empty;
@@ -57,9 +92,14 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     public MainWindowViewModel(PlayerViewModel player, SessionViewModel session, ExplorerViewModel explorer,
         EditorViewModel editor, ScanScheduler scans, IDialogs dialogs, LoadedSettings settings, FileOperations files,
         ClipDurations durations, ClipLibrary library, UpdateChecker updates, SettingsService settingsService, LibraryLinks links,
-        SourceFolders folders)
+        SourceFolders folders, ILiveCheck live)
     {
         _folders = folders;
+        _live = live;
+        // Whether the user is live streaming, looked at every few seconds off the UI thread (#141).
+        _liveTimer = new DispatcherTimer { Interval = LiveCheckInterval };
+        _liveTimer.Tick += (_, _) => _ = CheckLiveAsync();
+        _liveTimer.Start();
         _files = files;
         _durations = durations;
         _settings = settings;
@@ -95,7 +135,12 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         _knownActions = _sessionActions.Keys.Concat(_editorActions.Keys).Concat(_explorerActions.Keys).ToHashSet();
         _hotkeys = new HotkeyMap(settings.Values.Hotkeys, _knownActions);
         // Keys changed in Settings work at once (#20).
-        settingsService.Changed += (_, _) => Hotkeys = new HotkeyMap(settings.Values.Hotkeys, _knownActions);
+        settingsService.Changed += (_, _) =>
+        {
+            Hotkeys = new HotkeyMap(settings.Values.Hotkeys, _knownActions);
+            OnPropertyChanged(nameof(LiveText));
+            OnPropertyChanged(nameof(LiveTip));
+        };
         var problems = _hotkeys.Problems.Prepend(settings.Problem).OfType<string>().ToList();
         if (problems.Count > 0)
             player.ShowSettingsProblem(settings.Location, problems);
@@ -141,6 +186,8 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         if (_lastScan is { } report)
             ScanSummary = ScanNotice.Describe(report);
         Player.Relocalize();
+        OnPropertyChanged(nameof(LiveText));
+        OnPropertyChanged(nameof(LiveTip));
         Session.Relocalize();
         Explorer.Relocalize();
         Editor.Relocalize();

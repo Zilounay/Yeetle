@@ -53,6 +53,10 @@ public sealed class PlayerSettings
 public sealed class LibrarySettings
 {
     public List<string> VideoExtensions { get; set; } = [.. VideoFileTypes.DefaultExtensions];
+
+    // Scan while live streaming (#141): off by default, so a stream never shares the disk with Yeetle.
+    // On, clips come in during the stream and are ready when it ends.
+    public bool ScanWhileLive { get; set; }
 }
 
 // Defaults from spec §11.
