@@ -4093,5 +4093,167 @@ namespace Yeetle.App.Resources {
                 return ResourceManager.GetString("SetupWaitingForRecorder", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Like this one? Keep it · {0}.
+        /// </summary>
+        public static string IntroKeep {
+            get {
+                return ResourceManager.GetString("IntroKeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not worth it? Yeet it · {0}.
+        /// </summary>
+        public static string IntroYeet {
+            get {
+                return ResourceManager.GetString("IntroYeet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tag what's in the clip: click a tag, or press its key..
+        /// </summary>
+        public static string IntroTag {
+            get {
+                return ResourceManager.GetString("IntroTag", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your tags carried over to this clip. Remove what doesn't fit..
+        /// </summary>
+        public static string IntroCarriedTags {
+            get {
+                return ResourceManager.GetString("IntroCarriedTags", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click a clip here to go back to it..
+        /// </summary>
+        public static string IntroTimeline {
+            get {
+                return ResourceManager.GetString("IntroTimeline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop whenever you like. Nothing is saved until you commit..
+        /// </summary>
+        public static string IntroStop {
+            get {
+                return ResourceManager.GetString("IntroStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Commit to save your decisions..
+        /// </summary>
+        public static string IntroCommit {
+            get {
+                return ResourceManager.GetString("IntroCommit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You're set. Your kept clips are in the Explorer..
+        /// </summary>
+        public static string IntroHome {
+            get {
+                return ResourceManager.GetString("IntroHome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter your clips by tag here..
+        /// </summary>
+        public static string IntroFilters {
+            get {
+                return ResourceManager.GetString("IntroFilters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to See your past sessions here..
+        /// </summary>
+        public static string IntroSessions {
+            get {
+                return ResourceManager.GetString("IntroSessions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Got it.
+        /// </summary>
+        public static string IntroGotIt {
+            get {
+                return ResourceManager.GetString("IntroGotIt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip intro.
+        /// </summary>
+        public static string IntroSkip {
+            get {
+                return ResourceManager.GetString("IntroSkip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip the intro? You can replay it from Settings..
+        /// </summary>
+        public static string IntroSkipConfirm {
+            get {
+                return ResourceManager.GetString("IntroSkipConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip.
+        /// </summary>
+        public static string IntroSkipYes {
+            get {
+                return ResourceManager.GetString("IntroSkipYes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep going.
+        /// </summary>
+        public static string IntroSkipNo {
+            get {
+                return ResourceManager.GetString("IntroSkipNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replay the intro.
+        /// </summary>
+        public static string ReplayIntroLabel {
+            get {
+                return ResourceManager.GetString("ReplayIntroLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The tips of the first session show again..
+        /// </summary>
+        public static string ReplayIntroHint {
+            get {
+                return ResourceManager.GetString("ReplayIntroHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replay.
+        /// </summary>
+        public static string ReplayIntroButton {
+            get {
+                return ResourceManager.GetString("ReplayIntroButton", resourceCulture);
+            }
+        }
     }
 }

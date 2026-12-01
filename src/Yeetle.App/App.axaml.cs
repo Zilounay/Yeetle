@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
+using Yeetle.App.Services;
 using Yeetle.App.Theming;
 using Yeetle.App.ViewModels;
 using Yeetle.App.Views;
@@ -78,6 +79,8 @@ public partial class App : Avalonia.Application
         var import = await Task.Run(() => services.TagFiles.ImportAtStart(games));
         if (import.Inferred)
             await settings.ChangeAsync(s => s.StarterTags.Games = [.. import.ChosenGames]);
+        // The intro tips resume where they were left (#108).
+        IntroTips.Instance.Attach(settings);
         var viewModel = services.CreateMainViewModel();
         var window = new MainWindow { DataContext = viewModel };
         desktop.MainWindow = window;

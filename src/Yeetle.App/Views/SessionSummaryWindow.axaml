@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Yeetle.App.ViewModels"
         xmlns:res="using:Yeetle.App.Resources"
+        xmlns:controls="using:Yeetle.App.Controls"
         x:Class="Yeetle.App.Views.SessionSummaryWindow"
         x:DataType="vm:SessionSummaryViewModel"
         Title="{res:Tr SessionSummaryTitle}"
@@ -36,6 +37,7 @@
         </DataTemplate>
     </Window.DataTemplates>
 
+    <Panel>
     <DockPanel Margin="28">
         <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,20">
             <TextBlock Classes="h1" Text="{res:Tr SessionSummaryTitle}" />
@@ -72,7 +74,7 @@
         <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10" Margin="0,20,0,0">
             <Button x:Name="BackButton" Classes="link" Content="{res:Tr BackToSession}" IsCancel="True" />
             <Button x:Name="DiscardButton" Grid.Column="2" Classes="ghost large" Content="{res:Tr DiscardSession}" />
-            <Button x:Name="CommitButton" Grid.Column="3" Classes="primary large" Content="{Binding CommitLabel}" IsDefault="True" />
+            <Button x:Name="CommitButton" controls:Spotlight.Target="commit" Grid.Column="3" Classes="primary large" Content="{Binding CommitLabel}" IsDefault="True" />
         </Grid>
 
         <ScrollViewer>
@@ -92,4 +94,7 @@
             </StackPanel>
         </ScrollViewer>
     </DockPanel>
+    <!-- The Commit tip of the first session (#109). -->
+    <controls:SpotlightLayer />
+    </Panel>
 </Window>

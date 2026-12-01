@@ -7,6 +7,7 @@ using Yeetle.App.Input;
 using Yeetle.App.Services;
 using Yeetle.Application.Files;
 using Yeetle.Application.Library;
+using Yeetle.Application.Onboarding;
 using Yeetle.Application.Settings;
 using Yeetle.Application.Updates;
 
@@ -478,6 +479,11 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
                      nameof(ShowSessionNotice), nameof(SideTags), nameof(SideMarkers), nameof(HasInfo),
                  })
             OnPropertyChanged(name);
+        IntroTips.Instance.SetPlace(IsExplorerPage ? IntroPlace.Explorer
+            : Session.IsSummaryOpen ? IntroPlace.Summary
+            : IsSessionPage && Session.IsActive ? IntroPlace.Session
+            : ShowHome ? IntroPlace.Home
+            : IntroPlace.None);
     }
 
     [RelayCommand]

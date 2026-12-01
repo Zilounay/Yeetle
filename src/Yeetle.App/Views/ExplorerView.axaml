@@ -4,6 +4,7 @@
              xmlns:res="using:Yeetle.App.Resources"
              xmlns:library="using:Yeetle.Domain.Library"
              xmlns:views="using:Yeetle.App.Views"
+             xmlns:controls="using:Yeetle.App.Controls"
              x:Class="Yeetle.App.Views.ExplorerView"
              x:DataType="vm:ExplorerViewModel">
     <!-- Layout decided in #9 (spec §8), look from ZiL's canvas (#69): filters on the left; search,
@@ -112,7 +113,7 @@
 
     <Grid ColumnDefinitions="300,*" ColumnSpacing="20" Margin="24,20,24,24">
         <!-- Filters (spec §8). -->
-        <Border Classes="glass" Padding="14">
+        <Border Classes="glass" Padding="14" controls:Spotlight.Target="filters">
             <DockPanel>
                 <!-- Clips | Sessions (#72): the library as it is now, or what each past session decided. -->
                 <Border DockPanel.Dock="Top" Classes="segmented sunken" Margin="0,0,0,14" ToolTip.Tip="{res:Tr ExplorerModeTip}">
@@ -124,7 +125,7 @@
                                 <TextBlock VerticalAlignment="Center" Text="{res:Tr ExplorerModeClips}" />
                             </StackPanel>
                         </Button>
-                        <Button Classes="segment" Classes.chosen="{Binding IsSessionsMode}" HorizontalAlignment="Stretch" AutomationProperties.Name="{res:Tr ExplorerModeSessions}"
+                        <Button Classes="segment" Classes.chosen="{Binding IsSessionsMode}" controls:Spotlight.Target="sessions" HorizontalAlignment="Stretch" AutomationProperties.Name="{res:Tr ExplorerModeSessions}"
                                 HorizontalContentAlignment="Center" Command="{Binding ShowSessionsCommand}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <TextBlock Classes="icon" FontSize="14" Text="{StaticResource IconHistory}" />

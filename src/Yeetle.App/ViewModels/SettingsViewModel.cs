@@ -286,6 +286,10 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
     [RelayCommand]
     private Task OpenSourceFoldersAsync() => _dialogs.ShowSourceFoldersAsync();
 
+    // The intro tips start again from the first (#108).
+    [RelayCommand]
+    private void ReplayIntro() => IntroTips.Instance.Replay();
+
     [RelayCommand]
     private Task RescanAsync() => _scans.RequestAsync(ScanTrigger.Rescan);
 

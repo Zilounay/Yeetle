@@ -1360,4 +1360,58 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="SetupWaitingForRecorder" xml:space="preserve">
     <value>{0} clips attendent : Yeetle les importe dès qu'OBS est fermé.</value>
   </data>
+  <data name="IntroKeep" xml:space="preserve">
+    <value>Il vous plaît ? Gardez-le · {0}</value>
+  </data>
+  <data name="IntroYeet" xml:space="preserve">
+    <value>Pas terrible ? Yeetez-le · {0}</value>
+  </data>
+  <data name="IntroTag" xml:space="preserve">
+    <value>Taguez ce qu'il y a dans le clip : cliquez un tag, ou appuyez sur sa touche.</value>
+  </data>
+  <data name="IntroCarriedTags" xml:space="preserve">
+    <value>Vos tags ont suivi sur ce clip. Retirez ce qui ne colle pas.</value>
+  </data>
+  <data name="IntroTimeline" xml:space="preserve">
+    <value>Cliquez un clip ici pour y revenir.</value>
+  </data>
+  <data name="IntroStop" xml:space="preserve">
+    <value>Arrêtez quand vous voulez. Rien n'est enregistré avant de valider.</value>
+  </data>
+  <data name="IntroCommit" xml:space="preserve">
+    <value>Validez pour enregistrer vos décisions.</value>
+  </data>
+  <data name="IntroHome" xml:space="preserve">
+    <value>C'est parti. Vos clips gardés sont dans l'Explorateur.</value>
+  </data>
+  <data name="IntroFilters" xml:space="preserve">
+    <value>Filtrez vos clips par tag ici.</value>
+  </data>
+  <data name="IntroSessions" xml:space="preserve">
+    <value>Retrouvez vos sessions passées ici.</value>
+  </data>
+  <data name="IntroGotIt" xml:space="preserve">
+    <value>Compris</value>
+  </data>
+  <data name="IntroSkip" xml:space="preserve">
+    <value>Passer l'intro</value>
+  </data>
+  <data name="IntroSkipConfirm" xml:space="preserve">
+    <value>Passer l'intro ? Vous pourrez la revoir depuis les Paramètres.</value>
+  </data>
+  <data name="IntroSkipYes" xml:space="preserve">
+    <value>Passer</value>
+  </data>
+  <data name="IntroSkipNo" xml:space="preserve">
+    <value>Continuer</value>
+  </data>
+  <data name="ReplayIntroLabel" xml:space="preserve">
+    <value>Revoir l'intro</value>
+  </data>
+  <data name="ReplayIntroHint" xml:space="preserve">
+    <value>Les astuces de la première session s'affichent à nouveau.</value>
+  </data>
+  <data name="ReplayIntroButton" xml:space="preserve">
+    <value>Revoir</value>
+  </data>
 </root>
