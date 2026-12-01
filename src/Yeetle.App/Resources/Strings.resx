@@ -225,6 +225,12 @@ Close any program that may be using it, then start Yeetle again.</value>
   <data name="HomeNoNewClips" xml:space="preserve">
     <value>No new clips to review. Add a source folder, or record some!</value>
   </data>
+  <data name="HomeNoSources" xml:space="preserve">
+    <value>Add source clips to start</value>
+  </data>
+  <data name="AddSources" xml:space="preserve">
+    <value>Add source(s)…</value>
+  </data>
   <data name="StartSession" xml:space="preserve">
     <value>Start session</value>
   </data>

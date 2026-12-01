@@ -1295,6 +1295,24 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add source clips to start.
+        /// </summary>
+        public static string HomeNoSources {
+            get {
+                return ResourceManager.GetString("HomeNoSources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add source(s)….
+        /// </summary>
+        public static string AddSources {
+            get {
+                return ResourceManager.GetString("AddSources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No new clips to review. Add a source folder, or record some!.
         /// </summary>
         public static string HomeNoNewClips {
