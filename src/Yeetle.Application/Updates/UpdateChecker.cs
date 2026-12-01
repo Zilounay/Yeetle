@@ -24,6 +24,11 @@ public sealed class UpdateChecker(IAppUpdates updates, ILog log)
     public async Task<AvailableUpdate?> CheckAsync(CancellationToken cancellation = default) =>
         (await CheckNowAsync(cancellation)).Update;
 
+    // The check at startup: a version the user chose to skip is not offered again (spec §12).
+    public async Task<AvailableUpdate?> CheckAtStartupAsync(string? skippedVersion,
+        CancellationToken cancellation = default) =>
+        await CheckAsync(cancellation) is { } update && update.Version != skippedVersion ? update : null;
+
     public async Task<UpdateCheck> CheckNowAsync(CancellationToken cancellation = default)
     {
         if (!updates.IsInstalled)

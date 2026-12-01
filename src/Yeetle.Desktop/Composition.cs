@@ -88,6 +88,7 @@ internal static class Composition
             // One each for the session and the clip editor.
             .AddTransient<TagPanelViewModel>()
             .AddTransient<MarkersPanelViewModel>()
+            .AddSingleton<LibraryLinks>()
             .AddSingleton<ExplorerViewModel>()
             .AddSingleton<EditorViewModel>()
             .AddSingleton<SessionViewModel>()

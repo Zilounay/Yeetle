@@ -28,7 +28,7 @@ public sealed class SqliteTagStore(SqliteConnectionFactory connections) : ITagSt
     {
         using var connection = connections.Open();
         var nodes = connection.Query<NodeRow>(
-            "SELECT Id, Kind, ParentId, Name, Colour, Hotkey, Rule, Required, Retired FROM Nodes ORDER BY SortOrder, Id;").ToList();
+            "SELECT Id, Kind, ParentId, Name, Colour, Hotkey, Rule, Required, Retired, FileName FROM Nodes ORDER BY SortOrder, Id;").ToList();
         var active = nodes.Where(n => !n.Retired).ToList();
         var boxes = active.Where(n => n.Kind == BoxKind).Select(n => new Box(new BoxId(n.Id), n.Name,
             Enum.TryParse<BoxRule>(n.Rule, out var rule) ? rule : BoxRule.PickMany, n.Required,
@@ -39,6 +39,7 @@ public sealed class SqliteTagStore(SqliteConnectionFactory connections) : ITagSt
             tags.Select(n => new Tag(new TagId(n.Id), n.Name, new BoxId(n.ParentId ?? 0))), retired);
         var hotkeys = tags.Where(n => !string.IsNullOrWhiteSpace(n.Hotkey)).ToDictionary(n => new TagId(n.Id), n => n.Hotkey!);
         var colours = tags.Where(n => !string.IsNullOrWhiteSpace(n.Colour)).ToDictionary(n => new TagId(n.Id), n => n.Colour!);
+        var fileNames = tags.Where(n => !string.IsNullOrWhiteSpace(n.FileName)).ToDictionary(n => new TagId(n.Id), n => n.FileName!);
         var usage = connection.Query<(long TagId, int Count, string LastUsed)>(
                 "SELECT ct.TagId, COUNT(*), MAX(c.RecordedAt) FROM ClipTags ct JOIN Clips c ON c.Id = ct.ClipId GROUP BY ct.TagId;")
             .ToList();
@@ -53,6 +54,7 @@ public sealed class SqliteTagStore(SqliteConnectionFactory connections) : ITagSt
         {
             Colours = colours,
             LastUsed = lastUsed,
+            FileNames = fileNames,
         };
     }
 
@@ -101,9 +103,42 @@ public sealed class SqliteTagStore(SqliteConnectionFactory connections) : ITagSt
 
     public int CountClipsInBox(BoxId box) => CountClips(box.Value);
 
-    public void DeleteTag(TagId tag) => Retire(tag.Value);
+    public RetiredNodes DeleteTag(TagId tag) => Retire(tag.Value);
 
-    public void DeleteBox(BoxId box) => Retire(box.Value);
+    public RetiredNodes DeleteBox(BoxId box) => Retire(box.Value);
+
+    public NodeState Read(long id)
+    {
+        using var connection = connections.Open();
+        var node = connection.QuerySingle<NodeRow>(
+            "SELECT Id, Kind, ParentId, Name, Colour, Hotkey, Rule, Required, Retired, FileName FROM Nodes WHERE Id = @id;", new { id });
+        BoxRule? rule = node.Kind == BoxKind ? Enum.TryParse<BoxRule>(node.Rule, out var parsed) ? parsed : BoxRule.PickMany : null;
+        return new NodeState(node.Name, rule, node.Required, node.Colour, node.Hotkey, node.FileName);
+    }
+
+    public void SetFileName(TagId tag, string? fileName)
+    {
+        using var connection = connections.Open();
+        connection.Execute("UPDATE Nodes SET FileName = @fileName WHERE Id = @id;",
+            new { id = tag.Value, fileName = string.IsNullOrWhiteSpace(fileName) ? null : fileName.Trim() });
+    }
+
+    // A hotkey taken by another tag since the delete stays with that tag.
+    public void Restore(RetiredNodes nodes)
+    {
+        using var connection = connections.Open();
+        using var transaction = connection.BeginTransaction();
+        foreach (var node in nodes.Nodes)
+        {
+            connection.Execute(
+                """
+                UPDATE Nodes SET Retired = 0,
+                       Hotkey = CASE WHEN EXISTS (SELECT 1 FROM Nodes o WHERE o.Hotkey = @hotkey) THEN NULL ELSE @hotkey END
+                WHERE Id = @id;
+                """, new { id = node.Id, hotkey = node.Hotkey }, transaction);
+        }
+        transaction.Commit();
+    }
 
     // A new box or tag goes last among its siblings.
     private long Add(string kind, long? parentId, string name, string? rule)
@@ -157,10 +192,19 @@ public sealed class SqliteTagStore(SqliteConnectionFactory connections) : ITagSt
 
     // Retires the node and everything below it (spec §6): they leave the Tag Manager and free their
     // hotkeys, while clips keep them. The rows stay, so an id is never given to a new tag.
-    private void Retire(long id)
+    // Only the nodes still live are retired and returned, so undoing it never brings back something
+    // deleted earlier on its own.
+    private RetiredNodes Retire(long id)
     {
         using var connection = connections.Open();
-        connection.Execute(Below + " UPDATE Nodes SET Retired = 1, Hotkey = NULL WHERE Id IN (SELECT Id FROM Below);", new { id });
+        using var transaction = connection.BeginTransaction();
+        var retired = connection.Query<(long Id, string? Hotkey)>(
+                Below + " SELECT Id, Hotkey FROM Nodes WHERE Id IN (SELECT Id FROM Below) AND Retired = 0;", new { id }, transaction)
+            .Select(n => new RetiredNode(n.Id, n.Hotkey))
+            .ToList();
+        connection.Execute("UPDATE Nodes SET Retired = 1, Hotkey = NULL WHERE Id = @id;", retired.Select(n => new { id = n.Id }), transaction);
+        transaction.Commit();
+        return new RetiredNodes(retired);
     }
 
     private sealed class NodeRow
@@ -174,5 +218,6 @@ public sealed class SqliteTagStore(SqliteConnectionFactory connections) : ITagSt
         public string? Rule { get; init; }
         public bool Required { get; init; }
         public bool Retired { get; init; }
+        public string? FileName { get; init; }
     }
 }

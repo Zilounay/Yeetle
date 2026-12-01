@@ -14,6 +14,13 @@ public sealed record TagCatalog(
 
     // The recording date of the latest clip carrying each tag; unused tags are left out.
     public IReadOnlyDictionary<TagId, DateTime> LastUsed { get; init; } = new Dictionary<TagId, DateTime>();
+
+    // What a tag writes in renamed filenames, when the user gave it one (#69 review); tags that
+    // write their name are left out.
+    public IReadOnlyDictionary<TagId, string> FileNames { get; init; } = new Dictionary<TagId, string>();
+
+    // A tag's part of a renamed filename.
+    public string FileNameOf(TagId tag) => Domain.Files.FileNameBuilder.FormOf(Vocabulary.Tag(tag).Name, FileNames.GetValueOrDefault(tag));
 }
 
 public sealed record Chip(TagId Tag, string Name, string? Hotkey, bool IsSelected, bool IsCarriedOver);

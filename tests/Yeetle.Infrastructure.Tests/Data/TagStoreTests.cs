@@ -146,4 +146,72 @@ public class TagStoreTests : IDisposable
     [Fact]
     public void An_empty_library_has_an_empty_vocabulary() =>
         Assert.Empty(new SqliteTagStore(_data.Connections).LoadCatalog().Vocabulary.InManagerOrder);
+
+    [Fact]
+    public void A_deleted_tag_comes_back_with_everything_below_it_and_its_hotkey()
+    {
+        var store = new SqliteTagStore(_data.Connections);
+        var game = store.AddBox(null, "Game", BoxRule.PickOne);
+        var cs = store.AddTag(game, "Counter-Strike 2");
+        var map = store.AddBox(cs, "Map", BoxRule.PickOne);
+        var dust = store.AddTag(map, "Dust2");
+        store.SetHotkey(cs, "F1");
+
+        var retired = store.DeleteTag(cs);
+        Assert.Empty(store.LoadCatalog().Vocabulary.InManagerOrder);
+        store.Restore(retired);
+
+        var catalog = store.LoadCatalog();
+        Assert.Equal([cs, dust], catalog.Vocabulary.InManagerOrder);
+        Assert.Equal("F1", catalog.Hotkeys[cs]);
+    }
+
+    [Fact]
+    public void Undoing_a_delete_leaves_a_tag_deleted_before_it_deleted()
+    {
+        var store = new SqliteTagStore(_data.Connections);
+        var game = store.AddBox(null, "Game", BoxRule.PickOne);
+        var cs = store.AddTag(game, "Counter-Strike 2");
+        var weapon = store.AddBox(cs, "Weapon", BoxRule.PickMany);
+        var m4 = store.AddTag(weapon, "M4");
+        var awp = store.AddTag(weapon, "AWP");
+        store.DeleteTag(awp);
+
+        store.Restore(store.DeleteTag(cs));
+
+        Assert.Equal([cs, m4], store.LoadCatalog().Vocabulary.InManagerOrder);
+    }
+
+    [Fact]
+    public void A_hotkey_taken_meanwhile_stays_with_the_other_tag()
+    {
+        var store = new SqliteTagStore(_data.Connections);
+        var game = store.AddBox(null, "Game", BoxRule.PickOne);
+        var cs = store.AddTag(game, "Counter-Strike 2");
+        var dota = store.AddTag(game, "Dota 2");
+        store.SetHotkey(cs, "F1");
+        var retired = store.DeleteTag(cs);
+        store.SetHotkey(dota, "F1");
+
+        store.Restore(retired);
+
+        var catalog = store.LoadCatalog();
+        Assert.False(catalog.Hotkeys.ContainsKey(cs));
+        Assert.Equal("F1", catalog.Hotkeys[dota]);
+    }
+
+    [Fact]
+    public void A_tag_keeps_its_own_file_name()
+    {
+        var store = new SqliteTagStore(_data.Connections);
+        var game = store.AddBox(null, "Game", BoxRule.PickOne);
+        var wardogs = store.AddTag(game, "Wardogs");
+
+        store.SetFileName(wardogs, " WD ");
+        Assert.Equal("WD", store.LoadCatalog().FileNameOf(wardogs));
+        Assert.Equal("WD", store.Read(wardogs.Value).FileName);
+
+        store.SetFileName(wardogs, null);
+        Assert.Equal("Wardogs", store.LoadCatalog().FileNameOf(wardogs));
+    }
 }

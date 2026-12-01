@@ -23,7 +23,9 @@ public sealed class VelopackUpdates : IAppUpdates
     {
         cancellation.ThrowIfCancellationRequested();
         _found = await _manager.CheckForUpdatesAsync();
-        return _found is { } found ? new AvailableUpdate(found.TargetFullRelease.Version.ToString()) : null;
+        return _found is { } found ? new AvailableUpdate(found.TargetFullRelease.Version.ToString(),
+                _manager.CurrentVersion?.ToString() ?? string.Empty)
+            : null;
     }
 
     public Task DownloadAsync(AvailableUpdate update, Action<int> progress, CancellationToken cancellation = default) =>

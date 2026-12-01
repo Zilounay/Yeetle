@@ -1,4 +1,8 @@
 using Avalonia;
+using Avalonia.Animation;
+using Avalonia.Animation.Easings;
+using Avalonia.Media;
+using Avalonia.Styling;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -6,7 +10,9 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Yeetle.App.Input;
 using Yeetle.App.Services;
+using Yeetle.App.Theming;
 using Yeetle.App.ViewModels;
+using Yeetle.Domain.Clips;
 
 namespace Yeetle.App.Views;
 
@@ -36,15 +42,35 @@ public partial class VideoOverlayWindow : Window
         _idleTimer.Tick += (_, _) => GoIdle();
         PointerMoved += (_, _) => WakeUp();
         PointerEntered += (_, _) => WakeUp();
-        // Theatre mode (#95): the right edge slides the Tags panel in; leaving it slides it away.
-        TagEdge.PointerEntered += (_, _) => TagDrawer.Classes.Set(OpenClass, true);
-        TagDrawer.PointerExited += (_, _) => TagDrawer.Classes.Set(OpenClass, false);
+        // The sound and speed blocks open on hover, and stay open near them for a moment (#69 review).
+        _sound = new HoverExpander(this, SoundBlock);
+        _ = new HoverExpander(this, SpeedBlock);
+        // Theatre mode (#95): the right edge slides the Tags panel in; leaving it slides it away, and
+        // the clip's tags over the picture make room for it meanwhile.
+        _drawer = new HoverExpander(this, TagDrawer, trigger: TagEdge);
+        _drawer.OpenChanged += (_, open) => Root.Classes.Set(DrawerOpenClass, open);
         // A list opened from the sound block is a window of its own: the block stays open meanwhile.
         foreach (var list in new[] { AudioTracks, AudioDevices })
         {
             list.DropDownOpened += (_, _) => SetPinned(true);
             list.DropDownClosed += (_, _) => SetPinned(false);
         }
+        // A click on the picture plays or pauses (#69 review).
+        ClickArea.PointerPressed += OnPictureClicked;
+        DataContextChanged += (_, _) => FollowDecisions();
+    }
+
+    private readonly HoverExpander _sound;
+    private readonly HoverExpander _drawer;
+
+    private void OnPictureClicked(object? sender, PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(ClickArea).Properties.IsLeftButtonPressed
+            || DataContext is not MainWindowViewModel { Player.TogglePauseCommand: var toggle } || !toggle.CanExecute(null))
+            return;
+        e.Handled = true;
+        toggle.Execute(null);
+        WakeUp();
     }
 
     // How long the mouse may rest over the video before the controls fade out (#93).
@@ -81,17 +107,61 @@ public partial class VideoOverlayWindow : Window
     private void SetPinned(bool open)
     {
         _listOpen = open;
-        SoundBlock.Classes.Set(PinnedClass, open);
+        _sound.SetPinned(open);
         if (!open)
             WakeUp();
+    }
+
+    // The flash on Keep, Yeet and Skip (#69): the colour of the decision around the picture, gone in
+    // about half a second. Nothing with Reduce motion.
+    private static readonly TimeSpan FlashTime = TimeSpan.FromMilliseconds(560);
+    private const double FlashPeak = 0.18;
+    private static readonly BoxShadows KeepFlash = BoxShadows.Parse("inset 0 0 0 4 #2FBF71, inset 0 0 120 0 #8C2FBF71");
+    private static readonly BoxShadows YeetFlash = BoxShadows.Parse("inset 0 0 0 4 #EF5B5B, inset 0 0 120 0 #8CEF5B5B");
+    private static readonly BoxShadows SkipFlash = BoxShadows.Parse("inset 0 0 0 4 #8A8FA0, inset 0 0 100 0 #668A8FA0");
+    private SessionViewModel? _session;
+    private CancellationTokenSource? _flashing;
+
+    private void FollowDecisions()
+    {
+        if (_session is not null)
+            _session.Decided -= OnDecided;
+        _session = (DataContext as MainWindowViewModel)?.Session;
+        if (_session is not null)
+            _session.Decided += OnDecided;
+    }
+
+    private void OnDecided(object? sender, Decision decision)
+    {
+        if (Appearance.Instance.ReduceMotion)
+            return;
+        _flashing?.Cancel();
+        _flashing = new CancellationTokenSource();
+        Flash.BoxShadow = decision switch
+        {
+            Decision.Kept => KeepFlash,
+            Decision.Yeeted => YeetFlash,
+            _ => SkipFlash,
+        };
+        var animation = new Animation
+        {
+            Duration = FlashTime,
+            Easing = new CubicEaseOut(),
+            Children =
+            {
+                new KeyFrame { Cue = new Cue(0), Setters = { new Setter(OpacityProperty, 0d) } },
+                new KeyFrame { Cue = new Cue(FlashPeak), Setters = { new Setter(OpacityProperty, 1d) } },
+                new KeyFrame { Cue = new Cue(1), Setters = { new Setter(OpacityProperty, 0d) } },
+            },
+        };
+        _ = animation.RunAsync(Flash, _flashing.Token);
     }
 
     private bool IsScrubbing() => DataContext is MainWindowViewModel { Player.IsScrubbing: true };
 
     private const string IdleClass = "idle";
     private const string ChromeClass = "chrome";
-    private const string PinnedClass = "pinned";
-    private const string OpenClass = "open";
+    private const string DrawerOpenClass = "drawerOpen";
 
     // Shows the overlay over the area and keeps it there as the owner moves or resizes.
     public void Follow(Window owner, Control area)

@@ -9,6 +9,7 @@ using Yeetle.App.Resources;
 using Yeetle.App.Services;
 using Yeetle.Application.Sessions;
 using Yeetle.Application.Settings;
+using Yeetle.Domain.Clips;
 using Yeetle.Domain.Tagging;
 
 namespace Yeetle.App.ViewModels;
@@ -90,6 +91,34 @@ public sealed partial class TagPanelViewModel : ViewModelBase
     [ObservableProperty]
     private IReadOnlyList<ChipViewModel> _selectedChips = [];
 
+    // The clip's decision, shown as the first chip in its colour when it is Kept or Yeeted: a clip
+    // opened from the Explorer, or one gone back to in a session (#69 review).
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasDecision), nameof(IsKept), nameof(IsYeeted), nameof(DecisionText))]
+    private Decision _decision;
+
+    public bool HasDecision => Decision != Decision.New;
+    public bool IsKept => Decision == Decision.Kept;
+    public bool IsYeeted => Decision == Decision.Yeeted;
+    public string DecisionText => Decision == Decision.Yeeted ? Strings.DecisionYeeted : Strings.BadgeKept;
+
+    // Set by a clip opened from the Explorer: a click on the decision chip turns Kept into Yeeted and
+    // back. A session has no such click: Keep and Yeet are its buttons.
+    public Action? SwitchDecision
+    {
+        get;
+        set
+        {
+            field = value;
+            OnPropertyChanged(nameof(CanSwitchDecision));
+        }
+    }
+
+    public bool CanSwitchDecision => SwitchDecision is not null;
+
+    [RelayCommand]
+    private void ClickDecision() => SwitchDecision?.Invoke();
+
     // Set when Keep was refused because a visible required box is empty; cleared by any change.
     private bool _showRequiredWarning;
 
@@ -146,8 +175,10 @@ public sealed partial class TagPanelViewModel : ViewModelBase
             Groups.Clear();
             _groupsCatalog = null;
             SelectedChips = [];
+            Decision = Decision.New;
             return;
         }
+        Decision = review.Decision;
         var catalog = _session.Catalog;
         // Another catalog (Tag Manager changes) may bring other names, colours or hotkeys.
         if (!ReferenceEquals(catalog, _groupsCatalog))

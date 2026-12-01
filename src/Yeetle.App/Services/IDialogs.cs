@@ -23,6 +23,12 @@ public interface IDialogs
     // Its own window, reachable at any time, even during a session (#20).
     void ShowSettings();
 
+    // Brings the main window forward, e.g. after the Tag Manager asked for the library.
+    void ShowMainWindow();
+
+    // The system file dialog for a tags file, opening in folder; null when cancelled.
+    Task<string?> PickTagFileAsync(string title, string folder);
+
     // The read-only summary (spec §5); null goes back to the session.
     Task<SummaryChoice?> ShowSessionSummaryAsync(SessionSummary summary);
 

@@ -90,4 +90,12 @@ public class FileNameBuilderTests
 
         Assert.Null(Build(["Dust2"], folder).FileName);
     }
+
+    [Theory]
+    [InlineData("Wardogs", "WD", "WD")]
+    [InlineData("Light Vehicle", null, "LightVehicle")]
+    [InlineData("Light Vehicle", "  ", "LightVehicle")]
+    [InlineData("Wardogs", "W:D-1", "WD1")]
+    public void A_tag_uses_its_own_file_name_when_it_has_one(string name, string? fileName, string expected) =>
+        Assert.Equal(expected, FileNameBuilder.FormOf(name, fileName));
 }

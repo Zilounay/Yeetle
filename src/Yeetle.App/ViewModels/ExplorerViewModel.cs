@@ -15,69 +15,72 @@ using Yeetle.Domain.Tagging;
 
 namespace Yeetle.App.ViewModels;
 
+// A decision as a coloured pill (#69 review): Kept green, Yeeted red, New purple, Skipped grey.
+public sealed record DecisionPill(string Text, Decision Decision, bool Skipped = false)
+{
+    public bool IsKept => Decision == Decision.Kept;
+    public bool IsYeeted => Decision == Decision.Yeeted;
+    public bool IsNew => Decision == Decision.New && !Skipped;
+    public bool IsSkipped => Skipped;
+
+    // The decision a clip has now.
+    public static DecisionPill Now(Decision decision) => decision switch
+    {
+        Decision.Kept => new DecisionPill(Strings.BadgeKept, decision),
+        Decision.Yeeted => new DecisionPill(Strings.DecisionYeeted, decision),
+        _ => new DecisionPill(Strings.DecisionNew, decision),
+    };
+
+    // The decision a past session took: New there means skipped.
+    public static DecisionPill Then(Decision decision) =>
+        decision == Decision.New ? new DecisionPill(Strings.BadgeSkipped, decision, Skipped: true) : Now(decision);
+}
+
 // One row of the clip list: name, recording date, duration and tags; Missing, Offline and Deleted
-// clips are dimmed with a badge (spec §8, layout from #9). In the sessions history (#72) the date
-// is when the clip was reviewed and the badge the decision taken then, with what changed since.
+// clips are dimmed with a badge (spec §8, layout from #9). Each row shows its decision in its
+// colour. In the sessions history (#72) the date is when the clip was reviewed and the pill the
+// decision taken then; a clip decided otherwise since shows "~Skipped~ → Yeeted" (#69 review).
 public sealed class ExplorerRowViewModel
 {
     public ExplorerRowViewModel(LibraryClip clip, string tags)
-        : this(clip, tags, string.Format(Strings.ClipDateFormat, clip.RecordedAt), clip.Decision switch
-        {
-            Decision.New => Strings.DecisionNew,
-            Decision.Yeeted => Strings.DecisionYeeted,
-            _ => string.Empty,
-        })
+        : this(clip, tags, string.Format(Strings.ClipDateFormat, clip.RecordedAt), DecisionPill.Now(clip.Decision))
     {
     }
 
-    private ExplorerRowViewModel(LibraryClip clip, string tags, string date, string decisionBadge)
+    private ExplorerRowViewModel(LibraryClip clip, string tags, string date, DecisionPill decision)
     {
         Clip = clip;
         Tags = tags;
         Date = date;
-        DecisionBadge = decisionBadge;
-        IsYeeted = clip.Decision == Decision.Yeeted;
+        Decision = decision;
     }
 
     // A clip of a past session: the time it was reviewed (with the day when the session ran past
-    // midnight or was resumed later), the decision taken then, always shown, and what changed since.
+    // midnight or was resumed later), the decision taken then, and what it became since.
     public static ExplorerRowViewModel ForSession(SessionRow row, string tags, DateTime sessionStart)
     {
         var reviewed = row.Review.ReviewedAt is { } at
             ? string.Format(at.Date == sessionStart.Date ? Strings.ReviewedTimeFormat : Strings.ReviewedDayTimeFormat, at)
             : Strings.UnknownTime;
-        var then = row.Review.Decision switch
+        return new ExplorerRowViewModel(row.Clip, tags, reviewed, DecisionPill.Then(row.Review.Decision))
         {
-            Decision.Kept => Strings.BadgeKept,
-            Decision.Yeeted => Strings.DecisionYeeted,
-            _ => Strings.BadgeSkipped,
-        };
-        return new ExplorerRowViewModel(row.Clip, tags, reviewed, then)
-        {
-            IsYeeted = row.Review.Decision == Decision.Yeeted,
-            IsKept = row.Review.Decision == Decision.Kept,
-            DecisionNow = row.DecisionChanged ? string.Format(Strings.DecisionNow, NowWord(row.Clip.Decision)) : string.Empty,
+            DecisionNow = row.DecisionChanged ? DecisionPill.Now(row.Clip.Decision) : null,
             TagsChanged = row.TagsChanged,
         };
     }
-
-    private static string NowWord(Decision decision) => decision switch
-    {
-        Decision.Kept => Strings.BadgeKept,
-        Decision.Yeeted => Strings.DecisionYeeted,
-        _ => Strings.DecisionNew,
-    };
 
     public LibraryClip Clip { get; }
     public string Name => Clip.FileName;
     public string Date { get; }
     public string Duration => Clip.Duration is { } duration ? TimeFormat.Clip(duration) : Strings.UnknownDuration;
     public string Tags { get; }
-    // What a past session's clip became since: "now Kept" (#72).
-    public string DecisionNow { get; private init; } = string.Empty;
-    public bool HasDecisionNow => DecisionNow.Length > 0;
+    // The decision: the clip's own, or in a past session the one taken then, struck through when
+    // the clip was decided otherwise since.
+    public DecisionPill Decision { get; }
+    // What a past session's clip became since (#72).
+    public DecisionPill? DecisionNow { get; private init; }
+    public bool HasDecisionNow => DecisionNow is not null;
     public bool TagsChanged { get; private init; }
-    public bool IsKept { get; private init; }
     public string StateBadge => Clip.State switch
     {
         FileState.Missing => Strings.StateMissing,
@@ -88,10 +91,6 @@ public sealed class ExplorerRowViewModel
     };
     public bool HasStateBadge => StateBadge.Length > 0;
     public bool IsDimmed => Clip.State != FileState.Present;
-    // Shown when New or Yeeted clips are listed, so they stand out from Kept ones.
-    public string DecisionBadge { get; }
-    public bool HasDecisionBadge => DecisionBadge.Length > 0;
-    public bool IsYeeted { get; private init; }
 }
 
 // A committed session in the Explorer's Sessions mode (#72): when it started, how long it took and
@@ -117,15 +116,25 @@ public sealed partial class TagFilterItem(string label, TagId? tag, BoxId? box, 
     [ObservableProperty]
     private bool _isExpanded = tag is null;
 
-    // How many clips of the library carry the tag, shown smaller and greyer after its name.
+    // How many clips of the library carry the tag, shown smaller and greyer after its name. In
+    // Sessions mode, how many clips of the session picked carry it (#69 review).
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CountText), nameof(HasCount))]
     private int _count;
+
+    // Sessions mode only shows the tags of the session picked, and the boxes holding them.
+    [ObservableProperty]
+    private bool _isShown = true;
 
     public string Label { get; } = label;
     public TagId? Tag { get; } = tag;
     public BoxId? Box { get; } = box;
     public IReadOnlyList<TagFilterItem> Children { get; } = children;
+
+    // What the tree shows under it: in Sessions mode only what the session carries, so a tag
+    // with nothing shown below it has no ▸ to open.
+    [ObservableProperty]
+    private IReadOnlyList<TagFilterItem> _shownChildren = children;
     public bool IsTag => Tag is not null;
     public bool IsHeader => Tag is null;
     public bool HasCount => Count > 0;
@@ -292,7 +301,7 @@ public sealed partial class ExplorerViewModel : ViewModelBase
 
     public bool ShowEmpty => IsLoaded && IsEmpty && !ShowPickASession;
 
-    public bool HasTagFilters => AllTagFilters().Any(f => f.IsTag);
+    public bool HasTagFilters => AllTagFilters().Any(f => f is { IsTag: true, IsShown: true });
 
     public string NameHeader => Strings.ColumnName + Arrow(LibrarySort.Name);
     public string DateHeader => (IsSessionsMode ? Strings.ColumnReviewed : Strings.ColumnRecorded) + Arrow(LibrarySort.RecordedAt);
@@ -330,7 +339,6 @@ public sealed partial class ExplorerViewModel : ViewModelBase
             FillPastSessions();
             FillTagFilters(catalog);
             _catalog = catalog;
-            CountTags();
             Apply();
             IsLoaded = true;
         }
@@ -583,12 +591,33 @@ public sealed partial class ExplorerViewModel : ViewModelBase
         }
     }
 
-    // How many clips of the library carry each tag.
+    // How many clips carry each tag: of the library in Clips mode; of the session picked in Sessions
+    // mode, where tags on none of its clips are hidden, and boxes left with none (#69 review). The
+    // tags counted are the clips' current ones, as the table shows.
     private void CountTags()
     {
-        var counts = _all.SelectMany(c => c.Tags).CountBy(t => t).ToDictionary();
-        foreach (var filter in AllTagFilters())
+        var sessionMode = IsSessionsMode;
+        var clips = sessionMode
+            ? SelectedSession?.Session.Clips.Select(c => _byId.GetValueOrDefault(c.Clip)).OfType<LibraryClip>() ?? []
+            : _all;
+        var counts = clips.SelectMany(c => c.Tags).CountBy(t => t).ToDictionary();
+        foreach (var root in TagFilters)
+            Count(root);
+        OnPropertyChanged(nameof(HasTagFilters));
+
+        bool Count(TagFilterItem filter)
+        {
+            var below = false;
+            foreach (var child in filter.Children)
+                below |= Count(child);
             filter.Count = filter.Tag is { } tag ? counts.GetValueOrDefault(tag) : 0;
+            filter.IsShown = !sessionMode || filter.Count > 0 || below;
+            // Replaced only when it changes, so the tree keeps its items as they are.
+            var shown = filter.Children.Where(c => c.IsShown).ToList();
+            if (!shown.SequenceEqual(filter.ShownChildren))
+                filter.ShownChildren = shown.Count == filter.Children.Count ? filter.Children : shown;
+            return filter.IsShown;
+        }
     }
 
     private IEnumerable<TagFilterItem> AllTagFilters() => TagFilters.SelectMany(f => f.SelfAndBelow());
@@ -619,6 +648,7 @@ public sealed partial class ExplorerViewModel : ViewModelBase
 
     private void Apply()
     {
+        CountTags();
         if (IsSessionsMode)
             ApplySession();
         else
@@ -645,7 +675,8 @@ public sealed partial class ExplorerViewModel : ViewModelBase
             decisions.Add(Decision.Yeeted);
         if (ShowSessionSkipped)
             decisions.Add(Decision.New);
-        var tags = AllTagFilters().Where(f => f.IsChecked).Select(f => f.Tag).OfType<TagId>().ToList();
+        // A tag ticked in Clips mode but on none of this session's clips is hidden here: it does not filter.
+        var tags = AllTagFilters().Where(f => f is { IsChecked: true, IsShown: true }).Select(f => f.Tag).OfType<TagId>().ToList();
         var vocabulary = _catalog.Vocabulary;
         var shown = SessionQuery.Apply(session, _byId, decisions, tags, SearchText, vocabulary, SessionSort, SessionDescending);
         Rows = shown.Select(row => ExplorerRowViewModel.ForSession(row,
@@ -676,6 +707,27 @@ public sealed partial class ExplorerViewModel : ViewModelBase
         OnPropertyChanged(nameof(NameHeader));
         OnPropertyChanged(nameof(DateHeader));
         OnPropertyChanged(nameof(DurationHeader));
+    }
+
+    // "Find clips with this tag" from the Tag Manager (#69 review): the whole library, filtered on
+    // that tag alone, with the tree opened down to it.
+    public async Task ShowTagAsync(TagId tag)
+    {
+        _loading = true;
+        IsSessionsMode = false;
+        SearchText = string.Empty;
+        _loading = false;
+        await LoadAsync();
+        _loading = true;
+        var above = _catalog.Vocabulary.InManagerOrder.Contains(tag) ? _catalog.Vocabulary.AncestorsOf(tag).ToHashSet() : [];
+        foreach (var filter in AllTagFilters())
+        {
+            filter.IsChecked = filter.Tag == tag;
+            if (filter.Tag is { } t && above.Contains(t))
+                filter.IsExpanded = true;
+        }
+        _loading = false;
+        Apply();
     }
 
     // The defaults chosen in Settings, which also forget the last filters used (#20).

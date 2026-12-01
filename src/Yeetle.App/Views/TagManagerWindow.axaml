@@ -2,192 +2,357 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Yeetle.App.ViewModels"
         xmlns:res="using:Yeetle.App.Resources"
+        xmlns:controls="using:Yeetle.App.Controls"
         x:Class="Yeetle.App.Views.TagManagerWindow"
         x:DataType="vm:TagManagerViewModel"
         Title="{res:Tr TagManagerTitle}"
         Width="1120" Height="740" MinWidth="760" MinHeight="420"
         WindowStartupLocation="CenterOwner"
         RequestedThemeVariant="Dark">
-    <!-- Layout decided in #9 (spec §6): nested box cards on the left, the selection on the right. -->
+    <!-- Layout decided in #9 (spec §6), look from ZiL's canvas (#69): nested box cards on the left; the
+         search and the selection on the right. -->
     <Window.Resources>
-        <SolidColorBrush x:Key="PageBrush" Color="#0E1013" />
-        <SolidColorBrush x:Key="PanelBrush" Color="#15181D" />
-        <SolidColorBrush x:Key="LineBrush" Color="#23272E" />
-        <SolidColorBrush x:Key="ChipBrush" Color="#1C2026" />
-        <SolidColorBrush x:Key="ChipLineBrush" Color="#3A414B" />
-        <SolidColorBrush x:Key="SelectedBrush" Color="#2F6FD6" />
-        <SolidColorBrush x:Key="KeyBrush" Color="#24FFFFFF" />
-        <SolidColorBrush x:Key="DangerBrush" Color="#C62828" />
-        <SolidColorBrush x:Key="NoticeBrush" Color="#1A2F6FD6" />
-        <SolidColorBrush x:Key="WarningTextBrush" Color="#FF9A92" />
-        <x:Double x:Key="SecondaryTextOpacity">0.7</x:Double>
+        <SolidColorBrush x:Key="NoticeBrush" Color="#1F0A59F7" />
         <x:Double x:Key="DotSize">10</x:Double>
-        <x:Double x:Key="SwatchSize">22</x:Double>
-        <!-- Boxes under a tag are indented below it. -->
-        <Thickness x:Key="NestedIndent">24,0,0,0</Thickness>
+        <x:Double x:Key="SwatchSize">30</x:Double>
+        <!-- The delete badge of a chip: a small red circle with a white cross, as on phone icons. -->
+        <x:Double x:Key="BadgeSize">18</x:Double>
+        <CornerRadius x:Key="BadgeRadius">9</CornerRadius>
+        <!-- Half the badge hangs off the chip's corner. -->
+        <Thickness x:Key="BadgeOffset">0,-7,1,0</Thickness>
+        <!-- A card cut in rows (#78): its top row has the top corners, its bottom row the bottom ones
+             (YtCardRadius), then the 14 px gap before the next card. The bottom row's edge is the
+             card's padding (16) and its border (1). -->
+        <CornerRadius x:Key="CardTopRadius">20,20,0,0</CornerRadius>
+        <CornerRadius x:Key="CardBottomRadius">0,0,20,20</CornerRadius>
+        <x:Double x:Key="CardBottomEdgeHeight">17</x:Double>
+        <x:Double x:Key="CardBottomRowHeight">31</x:Double>
+        <!-- The sides of a card around a row: its background and its left and right edges. -->
+        <DataTemplate x:Key="CardShellTemplate" x:DataType="vm:CardShell">
+            <Border Classes="shell" Margin="{Binding Margin}" Classes.selected="{Binding Card.IsSelected}" />
+        </DataTemplate>
     </Window.Resources>
 
     <Window.Styles>
         <Style Selector="Border.card">
-            <Setter Property="Background" Value="{StaticResource PanelBrush}" />
-            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
-            <Setter Property="BorderThickness" Value="2" />
-            <Setter Property="CornerRadius" Value="12" />
-            <Setter Property="Padding" Value="14,12" />
-            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="Background" Value="{StaticResource YtCardBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource YtCardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{StaticResource YtCardRadius}" />
+            <Setter Property="Padding" Value="18,16" />
+            <Setter Property="Margin" Value="0,0,0,14" />
         </Style>
         <Style Selector="Border.card.selected">
-            <Setter Property="BorderBrush" Value="{StaticResource SelectedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource YtRowSelectedBorderBrush}" />
         </Style>
-        <Style Selector="Button.chip">
-            <Setter Property="Height" Value="32" />
-            <Setter Property="Padding" Value="10,0" />
-            <Setter Property="CornerRadius" Value="16" />
-            <Setter Property="Background" Value="{StaticResource ChipBrush}" />
-            <Setter Property="BorderBrush" Value="{StaticResource ChipLineBrush}" />
+        <!-- The rows of a card (#78), drawn to look like Border.card. -->
+        <Style Selector="Border.cardTop, Border.cardBottom, Border.shell">
+            <Setter Property="Background" Value="{StaticResource YtCardBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource YtCardBorderBrush}" />
+        </Style>
+        <Style Selector="Border.cardTop">
+            <Setter Property="BorderThickness" Value="1,1,1,0" />
+            <Setter Property="CornerRadius" Value="{StaticResource CardTopRadius}" />
+            <Setter Property="Padding" Value="18,16,18,0" />
+        </Style>
+        <!-- The cards under it follow, after the gap the nested list had below the chips. -->
+        <Style Selector="Border.cardTop.open">
+            <Setter Property="Padding" Value="18,16,18,10" />
+        </Style>
+        <Style Selector="Border.cardBottom">
+            <Setter Property="BorderThickness" Value="1,0,1,1" />
+            <Setter Property="CornerRadius" Value="{StaticResource CardBottomRadius}" />
+            <Setter Property="Height" Value="{StaticResource CardBottomEdgeHeight}" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+        <Style Selector="Border.shell">
+            <Setter Property="BorderThickness" Value="1,0,1,0" />
+        </Style>
+        <Style Selector="Border.cardTop.selected, Border.cardBottom.selected, Border.shell.selected">
+            <Setter Property="BorderBrush" Value="{DynamicResource YtRowSelectedBorderBrush}" />
+        </Style>
+        <!-- The chips are LightButtons (#78): a search for one letter can show hundreds of them, so
+             they skip SukiUI's Button styles and take only these, which copy the theme's chip look. -->
+        <Style Selector="controls|LightButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="RootBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="controls|LightButton:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.97)" />
+        </Style>
+        <Style Selector="controls|LightButton.chip">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="12,0,10,0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="CornerRadius" Value="{StaticResource YtChipRadius}" />
+            <Setter Property="Background" Value="{StaticResource YtControlBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource YtCardBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Margin" Value="0,0,6,6" />
+            <Setter Property="Foreground" Value="#D6D9E2" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
-        <Style Selector="Button.chip.selected /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="BorderBrush" Value="{StaticResource SelectedBrush}" />
-            <Setter Property="BorderThickness" Value="2" />
+        <Style Selector="controls|LightButton.chip:pointerover">
+            <Setter Property="Background" Value="{StaticResource YtControlHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource YtControlBorderBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource YtTextBrush}" />
         </Style>
-        <Style Selector="Button.plain">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Padding" Value="4,2" />
-        </Style>
-        <Style Selector="Button.danger /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="{StaticResource DangerBrush}" />
+        <Style Selector="controls|LightButton.chip.selected">
+            <Setter Property="Background" Value="{DynamicResource YtChipSelectedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource YtChipSelectedBorderBrush}" />
             <Setter Property="Foreground" Value="White" />
         </Style>
-        <Style Selector="Border.key">
-            <Setter Property="Background" Value="{StaticResource KeyBrush}" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="CornerRadius" Value="4" />
-            <Setter Property="Padding" Value="5,1" />
+        <!-- Each chip sits in a host that also holds its delete badge, shown on hover. -->
+        <Style Selector="Panel.chipHost">
+            <Setter Property="Margin" Value="0,0,8,8" />
+        </Style>
+        <Style Selector="controls|LightButton.deleteBadge">
+            <Setter Property="IsVisible" Value="False" />
+            <Setter Property="Width" Value="{StaticResource BadgeSize}" />
+            <Setter Property="Height" Value="{StaticResource BadgeSize}" />
+            <Setter Property="CornerRadius" Value="{StaticResource BadgeRadius}" />
+            <Setter Property="Background" Value="{StaticResource YtYeetBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="{StaticResource BadgeOffset}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="controls|LightButton.deleteBadge:pointerover">
+            <Setter Property="Background" Value="{StaticResource YtYeetBarBrush}" />
+        </Style>
+        <Style Selector="Panel.chipHost:pointerover controls|LightButton.deleteBadge">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <!-- A tag the search found: in the light theme colour, apart from those shown around it. -->
+        <Style Selector="controls|LightButton.chip.match TextBlock.name">
+            <Setter Property="Foreground" Value="{DynamicResource YtPrimaryLightBrush}" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <!-- The box title: a click selects the box. -->
+        <Style Selector="Button.plain">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="4,2" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+        <Style Selector="Button.plain:pointerover">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource YtTextBrush}" />
+        </Style>
+        <Style Selector="Button.plain:pointerover /template/ Border#RootBorder">
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <!-- The "+" chip ending a box's tags: as tall as a chip, a plain plus in the theme colour. -->
+        <Style Selector="Button.addTag">
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0,0,8,8" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{StaticResource YtControlBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource YtPrimaryLightBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
         </Style>
         <Style Selector="TextBlock.caption">
             <Setter Property="FontSize" Value="12" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Opacity" Value="{StaticResource SecondaryTextOpacity}" />
-            <Setter Property="Margin" Value="0,8,0,0" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{StaticResource YtTextMutedBrush}" />
+            <Setter Property="Margin" Value="0,10,0,0" />
         </Style>
     </Window.Styles>
 
     <Window.DataTemplates>
-        <!-- A box card. Its tags with boxes below them repeat this template, nested. -->
-        <DataTemplate DataType="vm:BoxCardViewModel" x:DataType="vm:BoxCardViewModel">
-            <Border Classes="card" Classes.selected="{Binding IsSelected}">
-                <StackPanel Spacing="10">
-                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
-                        <Button Classes="plain" Command="{Binding Select}" HorizontalAlignment="Left"
-                                ToolTip.Tip="{res:Tr SelectBoxTip}">
-                            <TextBlock FontSize="15" FontWeight="SemiBold" Text="{Binding Title}" TextWrapping="Wrap" />
-                        </Button>
-                        <!-- An unnamed box is always pick many and never required (spec §6). -->
-                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding IsPickOne}" VerticalAlignment="Center" IsVisible="{Binding IsNamed}"
-                                      OnContent="{res:Tr RulePickOne}"
-                                      OffContent="{res:Tr RulePickMany}" />
-                        <CheckBox Grid.Column="2" IsChecked="{Binding IsRequired}" VerticalAlignment="Center" IsVisible="{Binding IsNamed}"
-                                  Content="{res:Tr Required}" ToolTip.Tip="{res:Tr RequiredTip}" />
-                    </Grid>
-                    <WrapPanel>
-                        <ItemsControl ItemsSource="{Binding Tags}">
+        <!-- The cards as rows of one virtualized list (#78): a card's top row, the rows of the cards
+             nested in it, then its bottom row. Each row first draws the sides of the cards around it. -->
+        <DataTemplate DataType="vm:CardTopRow" x:DataType="vm:CardTopRow">
+            <Panel>
+                <ItemsControl ItemsSource="{Binding Around}" ItemTemplate="{StaticResource CardShellTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <Panel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+                <Border Classes="cardTop" Margin="{Binding Margin}" Classes.selected="{Binding Card.IsSelected}"
+                        Classes.open="{Binding Card.HasOpenBoxes}">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+                            <Button Classes="plain" Command="{Binding Card.Select}" HorizontalAlignment="Left"
+                                    ToolTip.Tip="{res:Tr SelectBoxTip}">
+                                <TextBlock FontSize="16" FontWeight="Bold" Text="{Binding Card.Title}" TextWrapping="Wrap" />
+                            </Button>
+                            <!-- An unnamed box is always pick many and never required (spec §6). Two plain
+                                 checkboxes: unticked Exclusive means pick many (#69 review). -->
+                            <CheckBox Grid.Column="1" IsChecked="{Binding Card.IsPickOne}" VerticalAlignment="Center" IsVisible="{Binding Card.IsNamed}"
+                                      Content="{res:Tr ExclusiveLabel}" ToolTip.Tip="{res:Tr ExclusiveTip}" />
+                            <CheckBox Grid.Column="2" IsChecked="{Binding Card.IsRequired}" VerticalAlignment="Center" IsVisible="{Binding Card.IsNamed}"
+                                      Content="{res:Tr Required}" ToolTip.Tip="{res:Tr RequiredTip}" />
+                        </Grid>
+                        <!-- The chips, then "+" right after the last one, where the next tag goes. -->
+                        <ItemsControl ItemsSource="{Binding Card.Items}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
                                     <WrapPanel />
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate x:DataType="vm:TagNodeViewModel">
-                                    <Button Classes="chip" Classes.selected="{Binding IsSelected}" Command="{Binding Select}"
-                                            AutomationProperties.Name="{Binding Name}">
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <Ellipse Width="{StaticResource DotSize}" Height="{StaticResource DotSize}"
-                                                     Fill="{Binding ColourBrush}" IsVisible="{Binding HasColour}"
-                                                     VerticalAlignment="Center" />
-                                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
-                                            <Border Classes="key" IsVisible="{Binding HasHotkey}" VerticalAlignment="Center">
-                                                <TextBlock FontSize="11" Text="{Binding Hotkey}" />
-                                            </Border>
-                                            <!-- Boxes under this tag: a click opens them below the card (#81). -->
-                                            <TextBlock Text="{Binding ExpandGlyph}" IsVisible="{Binding HasBoxes}" VerticalAlignment="Center"
-                                                       Opacity="{StaticResource SecondaryTextOpacity}" />
-                                        </StackPanel>
+                            <ItemsControl.DataTemplates>
+                                <DataTemplate DataType="vm:TagNodeViewModel" x:DataType="vm:TagNodeViewModel">
+                                    <Panel Classes="chipHost">
+                                        <controls:LightButton Classes="chip" Classes.selected="{Binding IsSelected}" Classes.match="{Binding IsMatch}"
+                                                              Command="{Binding Select}" AutomationProperties.Name="{Binding Name}">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <Ellipse Width="{StaticResource DotSize}" Height="{StaticResource DotSize}"
+                                                         Fill="{Binding ColourBrush}" IsVisible="{Binding HasColour}"
+                                                         VerticalAlignment="Center" />
+                                                <TextBlock Classes="name" Text="{Binding Name}" VerticalAlignment="Center" />
+                                                <Border Classes="key" IsVisible="{Binding HasHotkey}" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Hotkey}" />
+                                                </Border>
+                                                <!-- Boxes under this tag: a click opens them below the card (#81). -->
+                                                <TextBlock Text="{Binding ExpandGlyph}" IsVisible="{Binding HasBoxes}" VerticalAlignment="Center"
+                                                           Classes="secondary" />
+                                            </StackPanel>
+                                        </controls:LightButton>
+                                        <controls:LightButton Classes="deleteBadge" Command="{Binding Delete}" ToolTip.Tip="{res:Tr DeleteTagBadgeTip}"
+                                                              AutomationProperties.Name="{res:Tr Delete}">
+                                            <TextBlock Classes="icon" FontSize="9" LineHeight="10" Foreground="White" Text="{StaticResource IconClose}" />
+                                        </controls:LightButton>
+                                    </Panel>
+                                </DataTemplate>
+                                <DataTemplate DataType="vm:AddTagSlot" x:DataType="vm:AddTagSlot">
+                                    <Button Classes="ghost addTag" Command="{Binding Add}" ToolTip.Tip="{res:Tr AddTagTip}"
+                                            AutomationProperties.Name="{res:Tr AddTagTip}">
+                                        <TextBlock Classes="icon" FontSize="14" Foreground="{DynamicResource YtPrimaryLightBrush}" Text="{StaticResource IconAdd}" />
                                     </Button>
                                 </DataTemplate>
-                            </ItemsControl.ItemTemplate>
+                            </ItemsControl.DataTemplates>
                         </ItemsControl>
-                        <Button Height="32" Content="{res:Tr AddTag}" Command="{Binding AddTag}" />
-                    </WrapPanel>
-                    <!-- The boxes under the selected tag (or above the selection), nested (#81). -->
-                    <ItemsControl ItemsSource="{Binding OpenBoxes}" Margin="{StaticResource NestedIndent}"
-                                  IsVisible="{Binding HasOpenBoxes}" />
-                </StackPanel>
-            </Border>
+                    </StackPanel>
+                </Border>
+            </Panel>
+        </DataTemplate>
+        <!-- A card's bottom edge, then the gap before the next card, inside the cards around it. -->
+        <DataTemplate DataType="vm:CardBottomRow" x:DataType="vm:CardBottomRow">
+            <Panel Height="{StaticResource CardBottomRowHeight}">
+                <ItemsControl ItemsSource="{Binding Around}" ItemTemplate="{StaticResource CardShellTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <Panel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+                <Border Classes="cardBottom" Margin="{Binding Margin}" Classes.selected="{Binding Card.IsSelected}" />
+            </Panel>
+        </DataTemplate>
+        <DataTemplate DataType="vm:AddBoxRow" x:DataType="vm:AddBoxRow">
+            <Button Classes="primary" Content="{res:Tr AddTopLevelBox}" Command="{Binding Add}" />
         </DataTemplate>
     </Window.DataTemplates>
 
-    <Grid ColumnDefinitions="*,360" Background="{StaticResource PageBrush}">
-        <DockPanel Margin="20,20,10,20">
+    <Panel>
+    <controls:GlowBackground />
+    <Grid ColumnDefinitions="*,400" ColumnSpacing="20" Margin="24">
+        <DockPanel>
             <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,14">
-                <TextBlock FontSize="20" FontWeight="Bold" Text="{res:Tr TagManagerTitle}" />
-                <TextBlock Text="{res:Tr TagManagerHint}" TextWrapping="Wrap"
-                           Opacity="{StaticResource SecondaryTextOpacity}" />
-                <!-- The user's tags file, editable outside Yeetle (spec §6). -->
-                <WrapPanel Margin="0,6,0,0" ItemSpacing="8" LineSpacing="6">
-                    <Button Content="{res:Tr OpenTagFile}" Command="{Binding OpenTagFileCommand}"
-                            ToolTip.Tip="{res:Tr TagFileHint}" />
-                    <Button Content="{res:Tr ImportTagFile}" Command="{Binding ImportTagFileCommand}"
-                            ToolTip.Tip="{res:Tr TagFileHint}" />
-                </WrapPanel>
-                <TextBlock Text="{Binding TagFileMessage}" TextWrapping="Wrap"
-                           IsVisible="{Binding TagFileMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Border Classes="logo">
+                        <TextBlock Classes="icon" Foreground="White" Text="{StaticResource IconTag}" />
+                    </Border>
+                    <TextBlock FontSize="20" FontWeight="Bold" VerticalAlignment="Center" Text="{res:Tr TagManagerTitle}" />
+                </StackPanel>
+                <!-- The tags files, editable outside Yeetle (spec §6): picked in the folder where
+                     tags.json and default-tags.json sit. -->
+                <!-- The message sits beside the buttons, so the cards below never move when it shows. -->
+                <Grid Margin="0,10,0,0" ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Classes="ghost small" Content="{res:Tr OpenTagFile}" Command="{Binding OpenTagFileCommand}"
+                                ToolTip.Tip="{res:Tr TagFileHint}" />
+                        <Button Classes="ghost small" Content="{res:Tr ImportTagFile}" Command="{Binding ImportTagFileCommand}"
+                                ToolTip.Tip="{res:Tr TagFileHint}" />
+                        <Button Classes="ghost small" Content="{res:Tr ResetTags}" Command="{Binding ResetTagsCommand}"
+                                ToolTip.Tip="{res:Tr ResetTagsTip}" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding TagFileMessage}" TextWrapping="Wrap" Classes="hint"
+                               VerticalAlignment="Center" />
+                </Grid>
             </StackPanel>
             <!-- Text typed in the session's tag box that matched nothing (spec §6). -->
-            <Border DockPanel.Dock="Top" Background="{StaticResource NoticeBrush}" CornerRadius="8" Padding="12,8"
+            <Border DockPanel.Dock="Top" Background="{StaticResource NoticeBrush}" CornerRadius="{StaticResource YtBlockRadius}" Padding="14,10"
                     Margin="0,0,0,12" IsVisible="{Binding HasPendingName}">
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                     <TextBlock Text="{Binding PendingNameHint}" TextWrapping="Wrap" VerticalAlignment="Center" />
-                    <Button Grid.Column="1" Content="{res:Tr Cancel}" Command="{Binding CancelPendingNameCommand}" />
+                    <Button Grid.Column="1" Classes="ghost small" Content="{res:Tr Cancel}" Command="{Binding CancelPendingNameCommand}" />
                 </Grid>
             </Border>
-            <ScrollViewer>
-                <StackPanel>
-                    <TextBlock Text="{res:Tr NoTagsInManager}" TextWrapping="Wrap" Margin="0,0,0,12"
-                               IsVisible="{Binding IsEmpty}" Opacity="{StaticResource SecondaryTextOpacity}" />
-                    <!-- Placeholder cards until the tags are read (#78). -->
-                    <StackPanel Spacing="12" IsVisible="{Binding !IsLoaded}">
-                        <Border Classes="card">
-                            <StackPanel Spacing="12">
-                                <Border Classes="skeleton" Width="140" Height="16" />
-                                <Border Classes="skeleton" Width="420" Height="24" />
-                            </StackPanel>
-                        </Border>
-                        <Border Classes="card">
-                            <StackPanel Spacing="12">
-                                <Border Classes="skeleton" Width="110" Height="16" />
-                                <Border Classes="skeleton" Width="300" Height="24" />
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
-                    <ItemsControl ItemsSource="{Binding Boxes}" />
-                    <Button Content="{res:Tr AddTopLevelBox}" Command="{Binding AddTopLevelBoxCommand}"
-                            IsVisible="{Binding IsLoaded}" />
+            <StackPanel DockPanel.Dock="Top">
+                <TextBlock Text="{res:Tr NoTagsInManager}" TextWrapping="Wrap" Margin="0,0,0,12"
+                           IsVisible="{Binding IsEmpty}" Classes="hint" />
+                <TextBlock Text="{res:Tr NoTagMatchInManager}" TextWrapping="Wrap" Margin="0,0,0,12"
+                           IsVisible="{Binding HasNoMatch}" Classes="hint" />
+                <!-- Placeholder cards until the tags are read (#78). -->
+                <StackPanel Spacing="12" IsVisible="{Binding !IsLoaded}">
+                    <Border Classes="card">
+                        <StackPanel Spacing="12">
+                            <Border Classes="skeleton" Width="140" Height="16" />
+                            <Border Classes="skeleton" Width="420" Height="24" />
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="card">
+                        <StackPanel Spacing="12">
+                            <Border Classes="skeleton" Width="110" Height="16" />
+                            <Border Classes="skeleton" Width="300" Height="24" />
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
-            </ScrollViewer>
+            </StackPanel>
+            <!-- Virtualized (#78): only the rows on screen are made. -->
+            <ItemsControl x:Name="CardList" ItemsSource="{Binding Rows}">
+                <ItemsControl.Template>
+                    <ControlTemplate>
+                        <ScrollViewer Name="PART_ScrollViewer" HorizontalScrollBarVisibility="Disabled">
+                            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                        </ScrollViewer>
+                    </ControlTemplate>
+                </ItemsControl.Template>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
         </DockPanel>
 
-        <!-- The selected tag or box. -->
-        <Border Grid.Column="1" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}"
-                BorderThickness="1,0,0,0" Padding="18">
+        <!-- The search over tags, then the selected tag or box. -->
+        <Border Grid.Column="1" Classes="glass" Padding="22" VerticalAlignment="Top">
             <ScrollViewer>
                 <StackPanel Spacing="6">
-                    <TextBlock Text="{res:Tr SelectSomething}" TextWrapping="Wrap"
-                               Opacity="{StaticResource SecondaryTextOpacity}" IsVisible="{Binding !HasSelection}" />
+                    <!-- A tag found shows with everything below it and the tags above it (#69 review). -->
+                    <Border Classes="segmented" Padding="12,0" Height="40" CornerRadius="12" Margin="0,0,0,8">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Classes="icon" FontSize="14" Margin="0,0,10,0"
+                                       Foreground="{StaticResource YtTextSecondaryBrush}" Text="{StaticResource IconSearch}" />
+                            <TextBox x:Name="SearchBox" Classes="bare" Text="{Binding SearchText}" PlaceholderText="{res:Tr TagSearchPlaceholder}"
+                                     VerticalAlignment="Center" AutomationProperties.Name="{res:Tr TagSearchPlaceholder}" />
+                        </DockPanel>
+                    </Border>
                     <StackPanel Spacing="6" IsVisible="{Binding HasSelection}">
-                        <TextBlock Text="{Binding SelectedPath}" TextWrapping="Wrap" Opacity="{StaticResource SecondaryTextOpacity}" />
+                        <TextBlock Classes="muted" Text="{Binding SelectedPath}" TextWrapping="Wrap" />
                         <TextBlock Classes="caption" Text="{res:Tr NameLabel}" IsVisible="{Binding CanRename}" />
+                        <!-- Saved as it is typed (#69 review). -->
                         <TextBox x:Name="NameBox" Text="{Binding EditName}" IsVisible="{Binding CanRename}" />
 
                         <StackPanel Spacing="6" IsVisible="{Binding HasTagSelected}">
@@ -204,7 +369,7 @@
                                                 Command="{Binding $parent[Window].((vm:TagManagerViewModel)DataContext).SetColourCommand}"
                                                 CommandParameter="{Binding}">
                                             <Panel Width="{StaticResource SwatchSize}" Height="{StaticResource SwatchSize}">
-                                                <Ellipse Fill="{Binding Brush}" Stroke="{StaticResource ChipLineBrush}" StrokeThickness="1" />
+                                                <Ellipse Fill="{Binding Brush}" Stroke="{StaticResource YtControlBorderBrush}" StrokeThickness="1" />
                                                 <TextBlock Text="×" HorizontalAlignment="Center" VerticalAlignment="Center"
                                                            IsVisible="{Binding Brush, Converter={x:Static ObjectConverters.IsNull}}" />
                                             </Panel>
@@ -215,45 +380,53 @@
 
                             <TextBlock Classes="caption" Text="{res:Tr HotkeyLabel}" />
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Border Classes="key" VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding SelectedHotkey}" />
+                                <Border Classes="key" VerticalAlignment="Center" Padding="10,3">
+                                    <TextBlock FontSize="15" Text="{Binding SelectedHotkey}" />
                                 </Border>
-                                <Button Content="{res:Tr ChangeHotkey}" Command="{Binding StartHotkeyCaptureCommand}" />
-                                <Button Content="{res:Tr RemoveHotkey}" Command="{Binding ClearHotkeyCommand}" />
+                                <Button Classes="ghost small" Content="{res:Tr ChangeHotkey}" Command="{Binding StartHotkeyCaptureCommand}" />
+                                <Button Classes="ghost small" Content="{res:Tr RemoveHotkey}" Command="{Binding ClearHotkeyCommand}" />
                             </StackPanel>
                             <TextBlock Text="{res:Tr PressAKey}" TextWrapping="Wrap" FontWeight="SemiBold"
                                        IsVisible="{Binding IsCapturingHotkey}" />
 
-                            <TextBlock Classes="caption" Text="{res:Tr UsageLabel}" />
-                            <TextBlock Text="{Binding ClipCountText}" />
-                            <TextBlock Classes="caption" Text="{res:Tr FileNameFormLabel}" />
-                            <TextBlock FontFamily="Consolas,monospace" Text="{Binding FileNameForm}" TextWrapping="Wrap" />
+                            <!-- The library filtered on this tag (#69 review). -->
+                            <Button Classes="ghost small" HorizontalAlignment="Left" Margin="0,10,0,0" Command="{Binding FindClipsCommand}"
+                                    ToolTip.Tip="{Binding FindClipsTip}" ToolTip.ShowOnDisabled="True">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Classes="icon" FontSize="13" Text="{StaticResource IconSearch}" />
+                                    <TextBlock VerticalAlignment="Center" Text="{res:Tr FindClipsWithTag}" />
+                                </StackPanel>
+                            </Button>
+                            <!-- What the tag writes in renamed filenames, e.g. WD for Wardogs (#69 review). -->
+                            <TextBlock Classes="caption" Text="{res:Tr RenameFilesTo}" />
+                            <TextBox x:Name="FileNameBox" Text="{Binding FileNameText}" PlaceholderText="{Binding FileNameDefault}"
+                                     ToolTip.Tip="{res:Tr RenameFilesToTip}" />
 
                             <TextBlock Classes="caption" Text="{res:Tr BelowThisTag}" />
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Button Content="{res:Tr AddBoxUnder}" Command="{Binding AddBoxUnderSelectedCommand}"
+                                <Button Classes="ghost small" Content="{res:Tr AddBoxUnder}" Command="{Binding AddBoxUnderSelectedCommand}"
                                         ToolTip.Tip="{res:Tr AddBoxUnderTip}" />
-                                <Button Content="{res:Tr AddTagUnder}" Command="{Binding AddTagUnderSelectedCommand}"
+                                <Button Classes="ghost small" Content="{res:Tr AddTagUnder}" Command="{Binding AddTagUnderSelectedCommand}"
                                         ToolTip.Tip="{res:Tr AddTagUnderTip}" />
                             </StackPanel>
                         </StackPanel>
 
                         <TextBlock Classes="caption" Text="{res:Tr OrderLabel}" />
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button Content="{res:Tr MoveUp}" Command="{Binding MoveUpCommand}" />
-                            <Button Content="{res:Tr MoveDown}" Command="{Binding MoveDownCommand}" />
+                            <Button Classes="ghost small" Content="{res:Tr MoveUp}" Command="{Binding MoveUpCommand}" />
+                            <Button Classes="ghost small" Content="{res:Tr MoveDown}" Command="{Binding MoveDownCommand}" />
                         </StackPanel>
-                        <TextBlock Text="{res:Tr OrderHint}" TextWrapping="Wrap" FontSize="12"
-                                   Opacity="{StaticResource SecondaryTextOpacity}" />
+                        <TextBlock Classes="hint" FontSize="12" Text="{res:Tr OrderHint}" />
 
-                        <Button Classes="danger" Margin="0,16,0,0" Content="{res:Tr Delete}"
+                        <Button Classes="danger" HorizontalAlignment="Left" Margin="0,16,0,0" Content="{res:Tr Delete}"
                                 Command="{Binding DeleteSelectedCommand}" />
                     </StackPanel>
                     <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Margin="0,12,0,0"
-                               Foreground="{StaticResource WarningTextBrush}"
+                               Foreground="{StaticResource YtDangerTextBrush}"
                                IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                 </StackPanel>
             </ScrollViewer>
         </Border>
     </Grid>
+    </Panel>
 </Window>

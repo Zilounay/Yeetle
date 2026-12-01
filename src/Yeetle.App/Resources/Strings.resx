@@ -232,7 +232,7 @@ Close any program that may be using it, then start Yeetle again.</value>
     <value>Stop session</value>
   </data>
   <data name="StopSessionTip" xml:space="preserve">
-    <value>End the session (Esc)</value>
+    <value>End the session (Esc): the summary, then save or discard it, then the library.</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>Back</value>
@@ -270,27 +270,6 @@ Close any program that may be using it, then start Yeetle again.</value>
   <data name="DiscardSession" xml:space="preserve">
     <value>Discard</value>
   </data>
-  <data name="CloseDuringSessionTitle" xml:space="preserve">
-    <value>A session is running</value>
-  </data>
-  <data name="CloseDuringSessionMessage" xml:space="preserve">
-    <value>{0} kept, {1} yeeted, {2} skipped so far. Save these decisions before leaving?</value>
-  </data>
-  <data name="SaveAndLeave" xml:space="preserve">
-    <value>Save and leave</value>
-  </data>
-  <data name="DiscardAndLeave" xml:space="preserve">
-    <value>Discard and leave</value>
-  </data>
-  <data name="InterruptedTitle" xml:space="preserve">
-    <value>Unfinished session</value>
-  </data>
-  <data name="InterruptedMessage" xml:space="preserve">
-    <value>A session started on {0:g} was not finished ({1} clips decided). What should happen to it?</value>
-  </data>
-  <data name="Resume" xml:space="preserve">
-    <value>Resume</value>
-  </data>
   <data name="Commit" xml:space="preserve">
     <value>Commit</value>
   </data>
@@ -322,7 +301,7 @@ Close any program that may be using it, then start Yeetle again.</value>
     <value>Tag name…</value>
   </data>
   <data name="RulePickOne" xml:space="preserve">
-    <value>pick one</value>
+    <value>exclusive</value>
   </data>
   <data name="RulePickMany" xml:space="preserve">
     <value>pick many</value>
@@ -351,17 +330,11 @@ Close any program that may be using it, then start Yeetle again.</value>
   <data name="TagManagerTitle" xml:space="preserve">
     <value>Tag Manager</value>
   </data>
-  <data name="TagManagerHint" xml:space="preserve">
-    <value>Boxes hold tags and carry the rules. Changes are saved at once and also apply to a running session. The order here is the order used in renamed filenames.</value>
-  </data>
   <data name="NoTagsInManager" xml:space="preserve">
-    <value>No tags yet. Start with a box, for example "Game" (pick one) or "Moments" (pick many).</value>
+    <value>No tags yet. Start with a box, for example "Game" (exclusive) or "Moments" (pick many).</value>
   </data>
   <data name="AddTopLevelBox" xml:space="preserve">
     <value>+ New top-level box</value>
-  </data>
-  <data name="AddTag" xml:space="preserve">
-    <value>+ Tag</value>
   </data>
   <data name="DirectlyUnderTag" xml:space="preserve">
     <value>Directly under {0}</value>
@@ -377,9 +350,6 @@ Close any program that may be using it, then start Yeetle again.</value>
   </data>
   <data name="PendingTagHint" xml:space="preserve">
     <value>"{0}" is not a tag yet. Press + Tag in the box it belongs to.</value>
-  </data>
-  <data name="SelectSomething" xml:space="preserve">
-    <value>Select a tag or a box to edit it.</value>
   </data>
   <data name="NameLabel" xml:space="preserve">
     <value>Name</value>
@@ -413,15 +383,6 @@ Close any program that may be using it, then start Yeetle again.</value>
   </data>
   <data name="HotkeyTaken" xml:space="preserve">
     <value>{0} is already used by another tag.</value>
-  </data>
-  <data name="UsageLabel" xml:space="preserve">
-    <value>Used on</value>
-  </data>
-  <data name="TagClipCount" xml:space="preserve">
-    <value>{0} clip(s)</value>
-  </data>
-  <data name="FileNameFormLabel" xml:space="preserve">
-    <value>In renamed filenames</value>
   </data>
   <data name="BelowThisTag" xml:space="preserve">
     <value>Below this tag</value>
@@ -697,9 +658,6 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="EditorSaveFailed" xml:space="preserve">
     <value>The last change could not be saved: {0}</value>
   </data>
-  <data name="EditorSavedHint" xml:space="preserve">
-    <value>Changes are saved at once. Ctrl+Z undoes them.</value>
-  </data>
   <data name="BackToLibrary" xml:space="preserve">
     <value>Back to library</value>
   </data>
@@ -848,10 +806,10 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
     <value>Open tags file</value>
   </data>
   <data name="ImportTagFile" xml:space="preserve">
-    <value>Add tags from file</value>
+    <value>Add tags...</value>
   </data>
   <data name="TagFileHint" xml:space="preserve">
-    <value>Your tags are also kept in a file you can edit with any text editor (tags.json). Yeetle adds what is new in it at every start, or now with Add tags from file. It never removes or renames anything: do that here.</value>
+    <value>Your tags are also kept in a file you can edit with any text editor (tags.json). Yeetle adds what is new in it at every start. Add tags... adds what is new in a file you pick; it never removes or renames anything: do that here.</value>
   </data>
   <data name="TagFileAdded" xml:space="preserve">
     <value>{0} tags added from the tags file.</value>
@@ -883,14 +841,20 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="UpdateFailedTip" xml:space="preserve">
     <value>Yeetle {0} could not be downloaded. Check the connection and click to try again.</value>
   </data>
-  <data name="UpdateDuringSessionMessage" xml:space="preserve">
-    <value>{0} kept, {1} yeeted, {2} skipped so far. Save these decisions before updating? Yeetle restarts with the new version.</value>
+  <data name="UpdatePromptTitle" xml:space="preserve">
+    <value>Update found</value>
   </data>
-  <data name="SaveAndUpdate" xml:space="preserve">
-    <value>Save and update</value>
+  <data name="UpdatePromptMessage" xml:space="preserve">
+    <value>Update from {0} to {1} was found. Would you like to update now?</value>
   </data>
-  <data name="DiscardAndUpdate" xml:space="preserve">
-    <value>Discard and update</value>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="UpdateSkipVersion" xml:space="preserve">
+    <value>Skip this version</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Later</value>
   </data>
   <data name="TagFilterCount" xml:space="preserve">
     <value>({0})</value>
@@ -927,9 +891,6 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   </data>
   <data name="ReviewedDayTimeFormat" xml:space="preserve">
     <value>{0:g}</value>
-  </data>
-  <data name="DecisionNow" xml:space="preserve">
-    <value>now {0}</value>
   </data>
   <data name="DecisionNowTip" xml:space="preserve">
     <value>Decided otherwise since this session. The badge shows what was decided then.</value>
@@ -1215,5 +1176,140 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   </data>
   <data name="SpeedBlockTip" xml:space="preserve">
     <value>Speed</value>
+  </data>
+  <data name="SettingsAppearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="AppearanceIntro" xml:space="preserve">
+    <value>Colours apply at once. Keep stays green, Yeet red and Skip grey in every theme.</value>
+  </data>
+  <data name="ColourThemeLabel" xml:space="preserve">
+    <value>Colour theme</value>
+  </data>
+  <data name="ColourThemeHint" xml:space="preserve">
+    <value>The colour of buttons, selected tags, the seek bar and the background glow.</value>
+  </data>
+  <data name="ThemeSukiBlue" xml:space="preserve">
+    <value>Suki blue</value>
+  </data>
+  <data name="ThemeSukiBlueNote" xml:space="preserve">
+    <value>Default. SukiUI's own blue, warm yellow markers.</value>
+  </data>
+  <data name="ThemeNeonViolet" xml:space="preserve">
+    <value>Neon violet</value>
+  </data>
+  <data name="ThemeNeonVioletNote" xml:space="preserve">
+    <value>Violet with cyan markers. The most gamer.</value>
+  </data>
+  <data name="ThemeEmber" xml:space="preserve">
+    <value>Ember</value>
+  </data>
+  <data name="ThemeEmberNote" xml:space="preserve">
+    <value>Amber on warm dark, blue markers.</value>
+  </data>
+  <data name="AnimatedBackgroundLabel" xml:space="preserve">
+    <value>Animated background</value>
+  </data>
+  <data name="AnimatedBackgroundHint" xml:space="preserve">
+    <value>The slow-moving glow behind the app. Turn off to save graphics power.</value>
+  </data>
+  <data name="ReduceMotionLabel" xml:space="preserve">
+    <value>Reduce motion</value>
+  </data>
+  <data name="ReduceMotionHint" xml:space="preserve">
+    <value>Shorter, gentler transitions and no flashes on Keep or Yeet.</value>
+  </data>
+  <data name="CountKept" xml:space="preserve">
+    <value>{0} kept</value>
+  </data>
+  <data name="CountYeeted" xml:space="preserve">
+    <value>{0} yeeted</value>
+  </data>
+  <data name="CountSkipped" xml:space="preserve">
+    <value>{0} skipped</value>
+  </data>
+  <data name="HomeReady" xml:space="preserve">
+    <value>Ready to review</value>
+  </data>
+  <data name="PauseSession" xml:space="preserve">
+    <value>Pause session</value>
+  </data>
+  <data name="PauseSessionTip" xml:space="preserve">
+    <value>Leave the session for now and pick it up later where you left it; nothing is lost. Closing Yeetle does the same.</value>
+  </data>
+  <data name="ResumeSession" xml:space="preserve">
+    <value>Resume session</value>
+  </data>
+  <data name="HomePaused" xml:space="preserve">
+    <value>A session is paused: {0} of {1} clips decided.</value>
+  </data>
+  <data name="SwitchDecisionTip" xml:space="preserve">
+    <value>Click to switch between Kept and Yeeted (Enter keeps, Del yeets).</value>
+  </data>
+  <data name="TagFileType" xml:space="preserve">
+    <value>Tags files</value>
+  </data>
+  <data name="PickTagFileTitle" xml:space="preserve">
+    <value>Choose a tags file</value>
+  </data>
+  <data name="ResetTags" xml:space="preserve">
+    <value>Reset tags...</value>
+  </data>
+  <data name="ResetTagsTip" xml:space="preserve">
+    <value>Makes your tags exactly those of a tags file, such as default-tags.json (the tags Yeetle ships with). Asks first and takes a backup.</value>
+  </data>
+  <data name="ResetTagsTitle" xml:space="preserve">
+    <value>Reset the tags to this file?</value>
+  </data>
+  <data name="ResetTagsMessage" xml:space="preserve">
+    <value>Your tags will become exactly those of {0}: boxes and tags it does not have are deleted (clips that carry them keep them as deleted tags), deleted ones it has come back, and names, order and rules follow the file. A backup is taken first. Ctrl+Z cannot undo this.</value>
+  </data>
+  <data name="ResetTagsConfirm" xml:space="preserve">
+    <value>Reset tags</value>
+  </data>
+  <data name="TagFileReset" xml:space="preserve">
+    <value>Tags reset: {0} tags added, {1} boxes and tags deleted.</value>
+  </data>
+  <data name="TagChangeUndone" xml:space="preserve">
+    <value>Last change undone.</value>
+  </data>
+  <data name="NothingToUndo" xml:space="preserve">
+    <value>Nothing left to undo (Ctrl+Z takes back the last {0} changes).</value>
+  </data>
+  <data name="TagDeletedUndoHint" xml:space="preserve">
+    <value>"{0}" deleted. Ctrl+Z brings it back.</value>
+  </data>
+  <data name="DeleteWithChildrenMessage" xml:space="preserve">
+    <value>This will delete "{0}" and all the tags below it. Clips that carry them ({1}) keep them as deleted tags. Are you sure?</value>
+  </data>
+  <data name="FindClipsWithTag" xml:space="preserve">
+    <value>Find clips with this tag</value>
+  </data>
+  <data name="FindClipsTip" xml:space="preserve">
+    <value>Opens the library filtered on this tag ({0} clips). Not during a session.</value>
+  </data>
+  <data name="ExclusiveLabel" xml:space="preserve">
+    <value>Exclusive</value>
+  </data>
+  <data name="ExclusiveTip" xml:space="preserve">
+    <value>A clip gets at most one tag of this box: picking another one swaps it. Unticked, any number.</value>
+  </data>
+  <data name="DeleteTagBadgeTip" xml:space="preserve">
+    <value>Delete this tag (Ctrl+Z brings it back)</value>
+  </data>
+  <data name="AddTagTip" xml:space="preserve">
+    <value>Add a tag to this box</value>
+  </data>
+  <data name="NoTagMatchInManager" xml:space="preserve">
+    <value>No tag matches the search.</value>
+  </data>
+  <data name="TagSearchPlaceholder" xml:space="preserve">
+    <value>Search tags</value>
+  </data>
+  <data name="RenameFilesTo" xml:space="preserve">
+    <value>Rename files to:</value>
+  </data>
+  <data name="RenameFilesToTip" xml:space="preserve">
+    <value>What this tag writes in renamed filenames, e.g. WD for Wardogs. Empty writes its name.</value>
   </data>
 </root>

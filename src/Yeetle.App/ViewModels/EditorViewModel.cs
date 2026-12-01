@@ -38,12 +38,6 @@ public sealed partial class EditorViewModel : ViewModelBase
     private string _clipDate = string.Empty;
 
     [ObservableProperty]
-    private bool _isKept;
-
-    [ObservableProperty]
-    private bool _isYeeted;
-
-    [ObservableProperty]
     private string _notice = string.Empty;
 
     public EditorViewModel(ClipLibrary library, ClipNavigator navigator, PlayerViewModel player, TagManager tagManager,
@@ -95,6 +89,8 @@ public sealed partial class EditorViewModel : ViewModelBase
         editor.SaveFailed += OnSaveFailed;
         var present = editor.Clip.State == FileState.Present;
         Tags.Attach(present ? editor : null);
+        // The decision is the first chip of the Tags panel; a click switches it (#69 review).
+        Tags.SwitchDecision = present ? SwitchDecision : null;
         Markers.Attach(present ? editor : null);
         ClipName = editor.Clip.FileName;
         ClipDate = string.Format(Strings.ClipDateFormat, editor.Clip.RecordedAt);
@@ -124,6 +120,10 @@ public sealed partial class EditorViewModel : ViewModelBase
     [RelayCommand(CanExecute = nameof(IsFilePresent))]
     private void Yeet() => _editor?.SetDecision(Decision.Yeeted);
 
+    // Kept becomes Yeeted, anything else Kept.
+    private void SwitchDecision() =>
+        _editor?.SetDecision(_editor.CurrentReview.Decision == Decision.Kept ? Decision.Yeeted : Decision.Kept);
+
     [RelayCommand(CanExecute = nameof(IsFilePresent))]
     private void Undo() => _editor?.Undo();
 
@@ -145,6 +145,7 @@ public sealed partial class EditorViewModel : ViewModelBase
         IsFilePresent = false;
         editor.Changed -= OnChanged;
         editor.SaveFailed -= OnSaveFailed;
+        Tags.SwitchDecision = null;
         Tags.Attach(null);
         Markers.Attach(null);
         return Closing = FinishClosingAsync(Closing, editor);
@@ -174,8 +175,6 @@ public sealed partial class EditorViewModel : ViewModelBase
     {
         if (_editor is not { } editor)
             return;
-        IsKept = editor.CurrentReview.Decision == Decision.Kept;
-        IsYeeted = editor.CurrentReview.Decision == Decision.Yeeted;
         Tags.ClearRequiredWarning();
         Tags.Refresh();
         Markers.Refresh();
