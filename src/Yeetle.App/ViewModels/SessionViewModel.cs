@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using Yeetle.App.Resources;
 using Yeetle.App.Services;
 using Yeetle.Application.Files;
+using Yeetle.Application.Library;
 using Yeetle.Application.Playback;
 using Yeetle.Application.Sessions;
 using Yeetle.Application.Settings;
@@ -28,6 +29,7 @@ public sealed partial class SessionViewModel : ViewModelBase
     private readonly IDialogs _dialogs;
     private readonly TagManager _tagManager;
     private readonly FileOperations _files;
+    private readonly SourceFolders _folders;
     private ActiveSession? _session;
     private int _stripCentre;
 
@@ -90,8 +92,10 @@ public sealed partial class SessionViewModel : ViewModelBase
     private string _notice = string.Empty;
 
     public SessionViewModel(SessionService sessions, ClipNavigator navigator, PlayerViewModel player, IDialogs dialogs,
-        TagPanelViewModel tags, MarkersPanelViewModel markers, TagManager tagManager, FileOperations files)
+        TagPanelViewModel tags, MarkersPanelViewModel markers, TagManager tagManager, FileOperations files,
+        SourceFolders folders)
     {
+        _folders = folders;
         Markers = markers;
         _files = files;
         _tagManager = tagManager;
@@ -155,12 +159,15 @@ public sealed partial class SessionViewModel : ViewModelBase
         if (IsActive)
             return;
         var paused = _sessions.FindUnfinishedAsync();
+        var folders = _folders.ListAsync();
         NewCount = await _sessions.CountNewAsync();
         Paused = await paused;
+        HasSources = (await folders).Count > 0;
         if (IsActive)
             return;
         HomeText = Paused is { } session
             ? string.Format(Strings.HomePaused, session.Decided, session.Snapshot.Clips.Count)
+            : !HasSources ? Strings.HomeNoSources
             : NewCount > 0 ? string.Format(Strings.HomeNewClips, NewCount) : Strings.HomeNoNewClips;
         IsHomeLoaded = true;
     }
@@ -172,11 +179,20 @@ public sealed partial class SessionViewModel : ViewModelBase
     // A session paused (#69 review): Pause, closing the app or a crash leave it in the journal, and
     // Start picks it up where it was left.
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsPaused), nameof(StartText))]
+    [NotifyPropertyChangedFor(nameof(IsPaused), nameof(StartText), nameof(NeedsSources))]
     [NotifyCanExecuteChangedFor(nameof(StartCommand))]
     private UnfinishedSession? _paused;
 
     public bool IsPaused => Paused is not null;
+
+    // No source folder yet (#131): the home asks for one, and its button opens the Source folders
+    // window, the same as the button in Settings. True until the first count says otherwise, so a
+    // library with folders never flashes "Add source(s)…" at start.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NeedsSources))]
+    private bool _hasSources = true;
+
+    public bool NeedsSources => !HasSources && !IsPaused;
 
     public string StartText => IsPaused ? Strings.ResumeSession : Strings.StartSession;
 
@@ -211,6 +227,15 @@ public sealed partial class SessionViewModel : ViewModelBase
     }
 
     private bool CanStart() => !IsActive && (NewCount > 0 || IsPaused);
+
+    // The home's button while there is no source folder (#131): a shortcut to Settings' Source
+    // folders window. Adding a folder starts a scan, whose end refreshes the home again.
+    [RelayCommand]
+    private async Task AddSourcesAsync()
+    {
+        await _dialogs.ShowSourceFoldersAsync();
+        await RefreshHomeAsync();
+    }
 
     // Leaves the session as it is, to come back to it later; everything is in the journal already.
     [RelayCommand(CanExecute = nameof(IsActive))]

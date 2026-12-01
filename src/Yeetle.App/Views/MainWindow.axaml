@@ -217,8 +217,16 @@
                         <Border Classes="skeleton" Width="420" Height="36" Margin="0,4" IsVisible="{Binding !Session.IsHomeLoaded}" />
                     </StackPanel>
                     <!-- Resume when a session is paused (#69 review). Nothing goes below it. -->
+                    <!-- No source folder yet (#131): the same big button opens the Source folders window. -->
+                    <Button Classes="primary start" HorizontalAlignment="Left" Command="{Binding Session.AddSourcesCommand}"
+                            AutomationProperties.Name="{res:Tr AddSources}" IsVisible="{Binding Session.NeedsSources}">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBlock Classes="icon" Foreground="White" Text="{StaticResource IconFolder}" />
+                            <TextBlock VerticalAlignment="Center" Text="{res:Tr AddSources}" />
+                        </StackPanel>
+                    </Button>
                     <Button Classes="primary start" HorizontalAlignment="Left" Command="{Binding Session.StartCommand}"
-                            AutomationProperties.Name="{Binding Session.StartText}">
+                            AutomationProperties.Name="{Binding Session.StartText}" IsVisible="{Binding !Session.NeedsSources}">
                         <StackPanel Orientation="Horizontal" Spacing="12">
                             <TextBlock Classes="icon" Foreground="White" Text="{StaticResource IconPlay}" />
                             <TextBlock VerticalAlignment="Center" Text="{Binding Session.StartText}" />
