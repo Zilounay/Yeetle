@@ -916,9 +916,6 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="SettingsLibrary" xml:space="preserve">
     <value>Library</value>
   </data>
-  <data name="SettingsTags" xml:space="preserve">
-    <value>Tags</value>
-  </data>
   <data name="SettingsHotkeys" xml:space="preserve">
     <value>Hotkeys</value>
   </data>
@@ -937,9 +934,6 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="SettingsGeneral" xml:space="preserve">
     <value>General</value>
   </data>
-  <data name="SettingsFileHint" xml:space="preserve">
-    <value>Saved as soon as you change something, in {0}.</value>
-  </data>
   <data name="SourceFoldersButton" xml:space="preserve">
     <value>Source folders…</value>
   </data>
@@ -951,9 +945,6 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   </data>
   <data name="ExtensionsEmpty" xml:space="preserve">
     <value>Keep at least one file type, or no clip would be found.</value>
-  </data>
-  <data name="TagsSectionHint" xml:space="preserve">
-    <value>Boxes, tags, their colours and hotkeys are edited in the Tag Manager.</value>
   </data>
   <data name="DefaultSpeedLabel" xml:space="preserve">
     <value>Default speed</value>
@@ -1164,9 +1155,6 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   </data>
   <data name="LanguageLabel" xml:space="preserve">
     <value>Language</value>
-  </data>
-  <data name="LanguageHint" xml:space="preserve">
-    <value>Applies at once, no restart needed.</value>
   </data>
   <data name="LanguageEnglish" xml:space="preserve">
     <value>English</value>

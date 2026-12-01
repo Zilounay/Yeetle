@@ -313,7 +313,6 @@ Settings are reachable at any time, including during a session; anything configu
 | Area | Settings |
 | --- | --- |
 | Library | Source folders (add, remove, include subfolders), supported extensions, Rescan |
-| Tags | Opens the Tag Manager |
 | Hotkeys | Every action's keys (add with "+ Key" then the key, remove with ×), tag hotkeys listed (set in the Tag Manager), rejects duplicates (one key = one action), restore defaults |
 | Player | Default speed, default volume, seek steps (default 5 s, and 30 s with Ctrl), volume step (default 5), theatre mode, background preparation of neighbouring clips (on/off, for low-memory PCs) |
 | Review | Sticky tags on/off, marker offset (default 1 s before the key press) |

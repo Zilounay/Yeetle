@@ -91,15 +91,6 @@
                             </StackPanel>
                         </Border>
 
-                        <!-- Tags -->
-                        <Border Classes="glass" Padding="22" IsVisible="{Binding IsTags}">
-                            <StackPanel Spacing="12">
-                                <TextBlock Classes="hint" Text="{res:Tr TagsSectionHint}" />
-                                <Button Classes="primary" HorizontalAlignment="Left" Content="{res:Tr TagManagerTitle}"
-                                        Command="{Binding OpenTagManagerCommand}" />
-                            </StackPanel>
-                        </Border>
-
                         <!-- Hotkeys (spec §14): one key, one action; tag keys are set in the Tag Manager. -->
                         <StackPanel Spacing="20" IsVisible="{Binding IsHotkeys}">
                             <Border Classes="glass" Padding="22">
@@ -360,7 +351,6 @@
                                 <Grid Classes="setting" ColumnDefinitions="*,Auto">
                                     <StackPanel Spacing="2">
                                         <TextBlock Classes="h3" Text="{res:Tr LanguageLabel}" />
-                                        <TextBlock Classes="hint" Text="{res:Tr LanguageHint}" />
                                     </StackPanel>
                                     <!-- Language names stay in their own language, so anyone can find theirs. -->
                                     <Border Grid.Column="1" Classes="segmented" VerticalAlignment="Center">
@@ -390,8 +380,6 @@
                                 </Grid>
                             </StackPanel>
                         </Border>
-
-                        <TextBlock Classes="muted" TextWrapping="Wrap" Text="{Binding SettingsFile}" />
                     </StackPanel>
                 </ScrollViewer>
             </Grid>
