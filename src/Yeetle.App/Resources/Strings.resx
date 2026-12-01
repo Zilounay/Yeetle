@@ -1282,4 +1282,25 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="RenameFilesToTip" xml:space="preserve">
     <value>What this tag writes in renamed filenames, e.g. WD for Wardogs. Empty writes its name.</value>
   </data>
+  <data name="LiveBadge" xml:space="preserve">
+    <value>LIVE</value>
+  </data>
+  <data name="LiveScanPaused" xml:space="preserve">
+    <value>Scanning disabled while live</value>
+  </data>
+  <data name="LiveScanning" xml:space="preserve">
+    <value>Scanning while live</value>
+  </data>
+  <data name="LiveScanPausedTip" xml:space="preserve">
+    <value>You are streaming: Yeetle leaves your disk alone and scans once the stream ends. Settings › Library can allow scanning while live.</value>
+  </data>
+  <data name="LiveScanningTip" xml:space="preserve">
+    <value>You are streaming, and Yeetle keeps bringing your clips in, so they are ready when the stream ends.</value>
+  </data>
+  <data name="ScanWhileLiveLabel" xml:space="preserve">
+    <value>Scan while live</value>
+  </data>
+  <data name="ScanWhileLiveHint" xml:space="preserve">
+    <value>Off: Yeetle waits for your stream (OBS) to end before looking for new clips. On: clips come in during the stream, ready when it ends.</value>
+  </data>
 </root>

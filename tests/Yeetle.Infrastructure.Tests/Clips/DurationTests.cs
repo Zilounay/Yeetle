@@ -94,8 +94,8 @@ public class DurationTests : IDisposable
         }
     }
 
-    private sealed class NotRecording : IRecorderCheck
+    private sealed class NotRecording : ILiveCheck
     {
-        public bool IsRecorderRunning() => false;
+        public bool IsLive() => false;
     }
 }

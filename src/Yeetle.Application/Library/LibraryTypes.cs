@@ -57,11 +57,17 @@ public sealed record ScanReport(
 {
     public static ScanReport Empty { get; } = new(0, [], 0, 0, [], []);
 
+    // Nothing was scanned: the user is live streaming (#141).
+    public bool PausedWhileLive { get; init; }
+
     public ScanReport Plus(ScanReport other) => new(
         Added + other.Added,
         [.. Changed, .. other.Changed],
         Missing + other.Missing,
         StillRecording + other.StillRecording,
         [.. Offline, .. other.Offline],
-        [.. PendingFirstScans, .. other.PendingFirstScans]);
+        [.. PendingFirstScans, .. other.PendingFirstScans])
+    {
+        PausedWhileLive = PausedWhileLive || other.PausedWhileLive,
+    };
 }

@@ -85,7 +85,9 @@ Yeetle reads the user's folders and records what it finds; it never writes to th
 
 **Duration.** Read with LibVLC, which already ships for playback, in the background after the scan so the scan itself stays fast.
 
-**Files still being written.** A file modified less than 10 seconds ago, or found while OBS is running, is not imported in that scan; Yeetle shows a notice ("1 file looks like it is still recording") and picks it up on a later scan.
+**Files still being written.** A file modified less than 10 seconds ago is not imported in that scan; Yeetle shows a notice ("1 file looks like it is still recording") and picks it up on a later scan. OBS may stay open.
+
+**While live (#141).** While the user is live streaming, scanning pauses, so the stream never shares the disk with Yeetle. Live is read every 5 seconds from OBS's own log of the run (`%APPDATA%\obs-studio\logs`, the newest file: a "==== Streaming Start" line after the last "==== Streaming Stop"); local and read-only, no network. A red Live badge in the top bar glows and pulses slowly (held still with Reduce motion) and says "Scanning disabled while live"; when the stream ends, a scan runs. Settings › Library › "Scan while live" (off by default) lets scanning go on during the stream, so the clips are ready when it ends; the badge then says "Scanning while live". Pre-tagging during the stream is planned on top of it (docs/IDEAS.md).
 
 **Missing and offline.** If a source folder itself is unreachable, it is marked Offline and its clips are left as they are. Only files missing from a reachable folder become Missing. Yeetle never tries to find them; the user can wipe the record or restore the file.
 
@@ -312,7 +314,7 @@ Settings are reachable at any time, including during a session; anything configu
 
 | Area | Settings |
 | --- | --- |
-| Library | Source folders (a window: add, remove, include subfolders), supported extensions, Rescan |
+| Library | Source folders (a window: add, remove, include subfolders), supported extensions, Rescan, scan while live (off by default, #141) |
 | Hotkeys | Every action's keys (add with "+ Key" then the key, remove with ×), tag hotkeys listed (set in the Tag Manager), rejects duplicates (one key = one action), restore defaults |
 | Player | Default speed, default volume, seek steps (default 5 s, and 30 s with Ctrl), volume step (default 5), theatre mode, background preparation of neighbouring clips (on/off, for low-memory PCs) |
 | Review | Sticky tags on/off, marker offset (default 1 s before the key press) |

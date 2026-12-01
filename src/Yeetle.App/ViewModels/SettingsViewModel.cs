@@ -88,6 +88,10 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     private bool _prepareNeighbours;
 
+    // Library: scan while live streaming (#141).
+    [ObservableProperty]
+    private bool _scanWhileLive;
+
     // Review
     [ObservableProperty]
     private bool _stickyTags;
@@ -345,6 +349,7 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
         StartInTheatreMode = values.Player.TheatreMode;
         PrepareNeighbours = values.Player.PrepareNeighbours;
         StickyTags = values.Review.StickyTags;
+        ScanWhileLive = values.Library.ScanWhileLive;
         MarkerOffsetSeconds = (decimal)values.Review.MarkerOffsetSeconds;
         var view = values.LibraryView;
         (DefaultKept, DefaultNew, DefaultYeeted) = (view.DefaultDecisions.Contains(Decision.Kept),
@@ -390,6 +395,9 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
                 break;
             case nameof(PrepareNeighbours):
                 _ = _settings.ChangeAsync(s => s.Player.PrepareNeighbours = PrepareNeighbours);
+                break;
+            case nameof(ScanWhileLive):
+                _ = _settings.ChangeAsync(s => s.Library.ScanWhileLive = ScanWhileLive);
                 break;
             case nameof(StickyTags):
                 _ = _settings.ChangeAsync(s => s.Review.StickyTags = StickyTags);
