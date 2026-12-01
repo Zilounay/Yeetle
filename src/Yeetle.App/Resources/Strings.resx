@@ -136,7 +136,7 @@ Close any program that may be using it, then start Yeetle again.</value>
     <value>Choose a folder with clips</value>
   </data>
   <data name="RemoveFolder" xml:space="preserve">
-    <value>Remove…</value>
+    <value>Remove folder</value>
   </data>
   <data name="IncludeSubfolders" xml:space="preserve">
     <value>Include subfolders</value>
@@ -146,18 +146,6 @@ Close any program that may be using it, then start Yeetle again.</value>
   </data>
   <data name="RescanTip" xml:space="preserve">
     <value>Look for new, changed and missing clips (Ctrl+R)</value>
-  </data>
-  <data name="FolderOffline" xml:space="preserve">
-    <value>Offline</value>
-  </data>
-  <data name="FolderScanStopped" xml:space="preserve">
-    <value>Not scanned</value>
-  </data>
-  <data name="FolderHidden" xml:space="preserve">
-    <value>Hidden</value>
-  </data>
-  <data name="ResumeScanning" xml:space="preserve">
-    <value>Scan again</value>
   </data>
   <data name="FolderAlreadyAdded" xml:space="preserve">
     <value>{0} is already a source folder.</value>
@@ -173,18 +161,6 @@ Close any program that may be using it, then start Yeetle again.</value>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>Continue</value>
-  </data>
-  <data name="RemoveFolderTitle" xml:space="preserve">
-    <value>Remove a source folder</value>
-  </data>
-  <data name="RemoveFolderMessage" xml:space="preserve">
-    <value>{0} has {1} clips in Yeetle. What should happen to them? The files on disk are never touched.</value>
-  </data>
-  <data name="HideClips" xml:space="preserve">
-    <value>Hide its clips</value>
-  </data>
-  <data name="StopScanningKeepClips" xml:space="preserve">
-    <value>Keep them visible, stop scanning</value>
   </data>
   <data name="FirstScanTitle" xml:space="preserve">
     <value>New clips folder</value>

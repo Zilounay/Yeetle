@@ -67,7 +67,7 @@ A clip carries two independent states that are never merged into one: where the 
 | Kept | Wanted. Default view of the Explorer. |
 | Yeeted | Unwanted. Hidden from the default Explorer view; file untouched unless the user deletes it. Can be set back to Kept from the Explorer. |
 
-A removed source folder is a third, separate thing: its clips can be hidden (folder marked Removed) or kept visible with scanning stopped. That is a property of the folder, never a clip decision.
+A removed source folder is a third, separate thing: its clips are hidden (folder marked Hidden), keeping their decisions, tags and markers in case the folder is added again (#135). That is a property of the folder, never a clip decision.
 
 ## 4. Library and scanning
 
@@ -91,7 +91,7 @@ Yeetle reads the user's folders and records what it finds; it never writes to th
 
 **First scan with an existing backlog.** When the first scan of a folder finds clips, Yeetle asks: review all of them, mark them all Kept (straight to the library), or review only clips recorded after a chosen date (the rest become Kept).
 
-**Removing a source folder.** No clips: removed silently. With clips: Hide its clips / Keep them visible but stop scanning / Cancel. Files are never touched.
+**Removing a source folder (simplified in #135).** The Source folders window lists each folder with its path, Include subfolders and Remove folder; Rescan is in Settings > Library, not in the window. Remove folder acts at once, without a question: the folder leaves the list and its clips leave the library. A folder without clips is deleted; one with clips is only hidden, so adding the same folder again brings its clips back with their decisions, tags and markers, without the first-scan question. Files are never touched.
 
 ## 5. Review sessions
 
@@ -312,7 +312,7 @@ Settings are reachable at any time, including during a session; anything configu
 
 | Area | Settings |
 | --- | --- |
-| Library | Source folders (add, remove, include subfolders), supported extensions, Rescan |
+| Library | Source folders (a window: add, remove, include subfolders), supported extensions, Rescan |
 | Tags | Opens the Tag Manager |
 | Hotkeys | Every action's keys (add with "+ Key" then the key, remove with ×), tag hotkeys listed (set in the Tag Manager), rejects duplicates (one key = one action), restore defaults |
 | Player | Default speed, default volume, seek steps (default 5 s, and 30 s with Ctrl), volume step (default 5), theatre mode, background preparation of neighbouring clips (on/off, for low-memory PCs) |

@@ -9,12 +9,9 @@
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner"
         RequestedThemeVariant="Dark" Classes="dialog">
+    <!-- One row per folder: path, Include subfolders, Remove folder (#135). Rescan is in Settings. -->
     <DockPanel Margin="20">
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
-            <Button Content="{res:Tr AddFolder}" Command="{Binding AddCommand}" Classes="primary" />
-            <Button Classes="ghost" Content="{res:Tr Rescan}" Command="{Binding RescanCommand}"
-                    ToolTip.Tip="{res:Tr RescanTip}" />
-        </StackPanel>
+        <Button DockPanel.Dock="Top" Margin="0,0,0,12" Content="{res:Tr AddFolder}" Command="{Binding AddCommand}" Classes="primary" />
         <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="0,12,0,0">
             <TextBlock Text="{Binding Problem}" TextWrapping="Wrap" VerticalAlignment="Center" />
             <Button Classes="ghost" Grid.Column="1" x:Name="CloseButton" Content="{res:Tr Close}" IsCancel="True" />
@@ -25,16 +22,13 @@
                 <ItemsControl ItemsSource="{Binding Folders}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:SourceFolderItemViewModel">
-                            <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="12" Margin="0,4">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12" Margin="0,4">
                                 <TextBlock Text="{Binding Path}" VerticalAlignment="Center" TextTrimming="PathSegmentEllipsis"
                                            ToolTip.Tip="{Binding Path}" />
-                                <TextBlock Grid.Column="1" Text="{Binding Status}" VerticalAlignment="Center" Opacity="0.75" />
-                                <CheckBox Grid.Column="2" IsChecked="{Binding IncludeSubfolders}"
+                                <CheckBox Grid.Column="1" IsChecked="{Binding IncludeSubfolders}"
                                           Content="{res:Tr IncludeSubfolders}" />
-                                <Button Classes="ghost" Grid.Column="3" Content="{res:Tr ResumeScanning}"
-                                        Command="{Binding ResumeCommand}" IsVisible="{Binding IsStopped}" />
-                                <Button Classes="ghost" Grid.Column="4" Content="{res:Tr RemoveFolder}"
-                                        Command="{Binding RemoveCommand}" IsVisible="{Binding !IsStopped}" />
+                                <Button Classes="ghost" Grid.Column="2" Content="{res:Tr RemoveFolder}"
+                                        Command="{Binding RemoveCommand}" />
                             </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
