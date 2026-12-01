@@ -71,7 +71,11 @@ public partial class App : Avalonia.Application
         // Only the starter games the user chose are imported (#104); a library made before the
         // choice existed has it inferred once, and saved.
         var settings = services.Settings;
-        var import = await Task.Run(() => services.TagFiles.ImportAtStart(settings.Values.StarterTags.Games));
+        // Until the setup asks which games (#107), a new library gets no game yet: an empty choice,
+        // not saved, so it is not mistaken for one.
+        var waitsForSetup = !settings.Values.Onboarding.SetupDone && settings.Values.StarterTags.Games is null;
+        IReadOnlyList<string>? games = waitsForSetup ? [] : settings.Values.StarterTags.Games;
+        var import = await Task.Run(() => services.TagFiles.ImportAtStart(games));
         if (import.Inferred)
             await settings.ChangeAsync(s => s.StarterTags.Games = [.. import.ChosenGames]);
         var viewModel = services.CreateMainViewModel();

@@ -140,6 +140,10 @@ public sealed class TagManager(ITagStore store, ITagEditor editor, TagFileImport
         Push(mergeKey, () => undo(before));
     }
 
+    // The setup's chosen games (#107): their starter tags are added, like at a start. Not undoable.
+    public Task<TagImportResult> UseStarterGamesAsync(IReadOnlyList<string> games) =>
+        FileEditAsync(() => tagFiles.ImportAtStart(games).Result);
+
     // A file import or reset changes too much to undo step by step; what came before is forgotten.
     private async Task<TagImportResult> FileEditAsync(Func<TagImportResult> edit)
     {

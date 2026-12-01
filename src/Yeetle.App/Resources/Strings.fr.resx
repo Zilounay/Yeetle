@@ -1282,4 +1282,82 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="RenameFilesToTip" xml:space="preserve">
     <value>Ce que ce tag écrit dans les noms de fichiers renommés, par ex. WD pour Wardogs. Vide, il écrit son nom.</value>
   </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>Bienvenue dans Yeetle</value>
+  </data>
+  <data name="SetupNext" xml:space="preserve">
+    <value>Suivant</value>
+  </data>
+  <data name="SetupStartReviewing" xml:space="preserve">
+    <value>Commencer</value>
+  </data>
+  <data name="SetupGoHome" xml:space="preserve">
+    <value>Aller à l'accueil</value>
+  </data>
+  <data name="SetupWelcomeTitle" xml:space="preserve">
+    <value>Bienvenue dans Yeetle</value>
+  </data>
+  <data name="SetupWelcomeText" xml:space="preserve">
+    <value>Après un stream, Yeetle vous aide à passer vos clips en revue vite : gardez les bons, yeetez le reste, et taguez-les pour les retrouver plus tard.</value>
+  </data>
+  <data name="SetupFoldersTitle" xml:space="preserve">
+    <value>Où sont vos clips ?</value>
+  </data>
+  <data name="SetupFoldersText" xml:space="preserve">
+    <value>Les dossiers où vos applis d'enregistrement sauvegardent. Yeetle ne fait que les lire ; vos fichiers ne sont jamais modifiés.</value>
+  </data>
+  <data name="SetupAddFolder" xml:space="preserve">
+    <value>Ajouter un autre dossier…</value>
+  </data>
+  <data name="SetupNoFolderFound" xml:space="preserve">
+    <value>Aucun dossier d'enregistrement trouvé. Ajoutez le dossier où vos clips sont enregistrés.</value>
+  </data>
+  <data name="SetupAddedByHand" xml:space="preserve">
+    <value>Ajouté par vous</value>
+  </data>
+  <data name="SetupAlreadyAdded" xml:space="preserve">
+    <value>Déjà ajouté</value>
+  </data>
+  <data name="SetupFolderFound" xml:space="preserve">
+    <value>{0} · {1} vidéos, la plus récente du {2:d}</value>
+  </data>
+  <data name="SetupGamesTitle" xml:space="preserve">
+    <value>À quoi jouez-vous ?</value>
+  </data>
+  <data name="SetupGamesText" xml:space="preserve">
+    <value>Choisissez vos jeux pour avoir des tags prêts à l'emploi (cartes, armes, héros…). Aucun des vôtres ? Ne choisissez rien : les tags généraux sont là quand même.</value>
+  </data>
+  <data name="SetupTagsTitle" xml:space="preserve">
+    <value>Voici vos tags</value>
+  </data>
+  <data name="SetupTagsGameLine" xml:space="preserve">
+    <value>{0} › {1}</value>
+  </data>
+  <data name="SetupTagsMore" xml:space="preserve">
+    <value>…</value>
+  </data>
+  <data name="SetupTagsGeneral" xml:space="preserve">
+    <value>Moment, Contexte et Personnes, pour tous les clips</value>
+  </data>
+  <data name="SetupTagsLater" xml:space="preserve">
+    <value>Vous pourrez tout changer plus tard dans le gestionnaire de tags.</value>
+  </data>
+  <data name="SetupClipsTitle" xml:space="preserve">
+    <value>Nous avons trouvé vos clips</value>
+  </data>
+  <data name="SetupClipsFound" xml:space="preserve">
+    <value>{0} clips, enregistrés du {1:d} au {2:d}. Que doit en faire Yeetle ?</value>
+  </data>
+  <data name="SetupStartTitle" xml:space="preserve">
+    <value>Passons en revue vos premiers clips</value>
+  </data>
+  <data name="SetupDoneTitle" xml:space="preserve">
+    <value>Tout est prêt</value>
+  </data>
+  <data name="SetupDoneText" xml:space="preserve">
+    <value>Revenez après votre prochain stream : vos nouveaux clips vous attendront sur l'accueil.</value>
+  </data>
+  <data name="SetupWaitingForRecorder" xml:space="preserve">
+    <value>{0} clips attendent : Yeetle les importe dès qu'OBS est fermé.</value>
+  </data>
 </root>

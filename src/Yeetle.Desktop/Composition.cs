@@ -53,6 +53,7 @@ internal static class Composition
             .AddSingleton<TagManager>()
             .AddSingleton<TagFileImport>()
             .AddSingleton<UpdateChecker>()
+            .AddSingleton<RecordingFolderFinder>()
             // Infrastructure
             .AddSingleton<ILog, FileLog>()
             .AddSingleton<SqliteConnectionFactory>()
@@ -62,6 +63,7 @@ internal static class Composition
             .AddSingleton<ILibraryStore, SqliteLibraryStore>()
             .AddSingleton<IClipFiles, FileSystemClipFiles>()
             .AddSingleton<IRecorderCheck, ObsRecorderCheck>()
+            .AddSingleton<IRecordingFolderSources, CaptureAppFolders>()
             .AddSingleton<ISessionStore, SqliteSessionStore>()
             .AddSingleton<SqliteTagStore>()
             .AddSingleton<IExplorerStore, SqliteExplorerStore>()
@@ -78,7 +80,8 @@ internal static class Composition
             // App
             .AddSingleton<IFolderPicker, StorageFolderPicker>()
             .AddSingleton<IDialogs>(s => new WindowDialogs(s.GetRequiredService<SourceFoldersViewModel>,
-                s.GetRequiredService<TagManagerViewModel>, s.GetRequiredService<SettingsViewModel>, s.GetRequiredService<IShell>()))
+                s.GetRequiredService<TagManagerViewModel>, s.GetRequiredService<SettingsViewModel>, s.GetRequiredService<SetupViewModel>, s.GetRequiredService<IShell>()))
+            .AddTransient<SetupViewModel>()
             .AddTransient<TagManagerViewModel>()
             .AddTransient<SettingsViewModel>()
             .AddTransient<HotkeysViewModel>()

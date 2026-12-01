@@ -106,6 +106,21 @@ public sealed class TagFileImport(ITagFiles files, IVocabularyImportStore store,
         return new StartImport(result, chosen, inferred);
     }
 
+    // Blocking. The games Yeetle ships, for the setup's "What do you play?" (#107): empty when the
+    // starter files cannot be read (logged).
+    public IReadOnlyList<StarterGame> StarterGames()
+    {
+        try
+        {
+            return files.LoadStarterGames();
+        }
+        catch (TagFileException e)
+        {
+            log.Error($"The starter tags could not be read: {e.Message}");
+            return [];
+        }
+    }
+
     // Blocking. The user's file, as it is: what they wrote there is theirs.
     public TagImportResult ImportUserFile() => Import(() => files.Load(files.UserFilePath), files.UserFilePath);
 

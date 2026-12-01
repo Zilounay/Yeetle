@@ -40,6 +40,9 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     // Folders already answered: a scan report from before the answer may still list them.
     private readonly HashSet<long> _answered = [];
     private bool _isAsking;
+    // While the first-start setup runs, it asks the first-scan question itself (#107).
+    private bool _inSetup;
+    private readonly SourceFolders _folders;
 
     // What the last scan found, e.g. files still recording.
     [ObservableProperty]
@@ -52,8 +55,10 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
 
     public MainWindowViewModel(PlayerViewModel player, SessionViewModel session, ExplorerViewModel explorer,
         EditorViewModel editor, ScanScheduler scans, IDialogs dialogs, LoadedSettings settings, FileOperations files,
-        ClipDurations durations, ClipLibrary library, UpdateChecker updates, SettingsService settingsService, LibraryLinks links)
+        ClipDurations durations, ClipLibrary library, UpdateChecker updates, SettingsService settingsService, LibraryLinks links,
+        SourceFolders folders)
     {
+        _folders = folders;
         _files = files;
         _durations = durations;
         _settings = settings;
@@ -252,8 +257,47 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         if (_settings.Values.General.CheckForUpdatesAtStartup)
             _ = CheckForUpdateAsync();
         await _files.RecoverInterruptedAsync();
+        if (await NeedsSetupAsync())
+        {
+            await RunSetupAsync();
+            return;
+        }
         await _scans.RequestAsync(ScanTrigger.Startup);
         await Session.RefreshHomeAsync();
+    }
+
+    // The setup runs at the very first start, and again until finished (#107). A library that had
+    // folders before the setup existed never sees it.
+    private async Task<bool> NeedsSetupAsync()
+    {
+        var onboarding = _settings.Values.Onboarding;
+        if (onboarding.SetupDone)
+            return false;
+        if (onboarding.SetupStep > 0 || (await _folders.ListAsync()).Count == 0)
+            return true;
+        await _settingsService.ChangeAsync(s => s.Onboarding.SetupDone = true);
+        return false;
+    }
+
+    // The home page shows behind the setup; the setup's own scan and question replace the usual ones.
+    private async Task RunSetupAsync()
+    {
+        await Session.RefreshHomeAsync();
+        _inSetup = true;
+        SetupOutcome outcome;
+        try
+        {
+            outcome = await _dialogs.ShowSetupAsync();
+        }
+        finally
+        {
+            // Closed midway: its folders wait for the setup to reopen, not for the usual question.
+            _inSetup = !_settings.Values.Onboarding.SetupDone;
+        }
+        await Session.RefreshHomeAsync();
+        await RefreshExplorerAsync();
+        if (outcome == SetupOutcome.StartSession && Session.StartCommand.CanExecute(null))
+            await Session.StartCommand.ExecuteAsync(null);
     }
 
     public void OnActivated() => _ = _scans.RequestAsync(ScanTrigger.Focus);
@@ -454,8 +498,9 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         ScanSummary = ScanNotice.Describe(report);
         // Durations of new clips are read in the background (spec §4).
         _ = _durations.FillMissingAsync();
-        foreach (var pending in report.PendingFirstScans.Where(p => !_answered.Contains(p.Folder.Id) && _queued.Add(p.Folder.Id)))
-            _questions.Enqueue(pending);
+        if (!_inSetup)
+            foreach (var pending in report.PendingFirstScans.Where(p => !_answered.Contains(p.Folder.Id) && _queued.Add(p.Folder.Id)))
+                _questions.Enqueue(pending);
         await AskQueuedAsync();
         await Session.RefreshHomeAsync();
         await RefreshExplorerAsync();

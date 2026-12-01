@@ -1,0 +1,140 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Yeetle.App.ViewModels"
+        xmlns:res="using:Yeetle.App.Resources"
+        x:Class="Yeetle.App.Views.SetupWindow"
+        x:DataType="vm:SetupViewModel"
+        Title="{res:Tr SetupTitle}"
+        Width="680" Height="560" MinWidth="560" MinHeight="460"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        RequestedThemeVariant="Dark" Classes="dialog">
+    <!-- The first-start setup (#107): one thing per step, progress dots, Back and Next. -->
+    <DockPanel Margin="32,28">
+        <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto" Margin="0,16,0,0">
+            <Button Classes="ghost" Content="{res:Tr Back}" Command="{Binding BackCommand}" IsVisible="{Binding CanGoBack}" />
+            <ItemsControl Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" ItemsSource="{Binding Dots}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="8" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SetupDot">
+                        <Ellipse Width="8" Height="8" Fill="{DynamicResource YtTagPillTextBrush}" Opacity="{Binding Opacity}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                <ProgressBar Classes="busy on" Width="80" VerticalAlignment="Center" IsVisible="{Binding IsBusy}" />
+                <Button Classes="primary" Command="{Binding NextCommand}" IsDefault="True">
+                    <TextBlock Text="{Binding NextText}" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Panel>
+            <!-- 1. Welcome and language. -->
+            <StackPanel Spacing="16" IsVisible="{Binding IsWelcome}">
+                <TextBlock Classes="h1" Text="{res:Tr SetupWelcomeTitle}" />
+                <TextBlock Classes="hint" FontSize="15" TextWrapping="Wrap" Text="{res:Tr SetupWelcomeText}" />
+                <!-- Language names stay in their own language, so anyone can find theirs. -->
+                <Border Classes="segmented" HorizontalAlignment="Left">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Button Classes="segment" Classes.chosen="{Binding IsEnglish}" Content="{res:Tr LanguageEnglish}"
+                                Command="{Binding UseLanguageCommand}" CommandParameter="{x:Static res:Loc.English}" />
+                        <Button Classes="segment" Classes.chosen="{Binding IsFrench}" Content="{res:Tr LanguageFrench}"
+                                Command="{Binding UseLanguageCommand}" CommandParameter="{x:Static res:Loc.French}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 2. Where are your clips? -->
+            <DockPanel IsVisible="{Binding IsFolders}">
+                <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,12">
+                    <TextBlock Classes="h1" Text="{res:Tr SetupFoldersTitle}" />
+                    <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr SetupFoldersText}" />
+                </StackPanel>
+                <Button DockPanel.Dock="Bottom" Classes="ghost" HorizontalAlignment="Left" Margin="0,8,0,0"
+                        Content="{res:Tr SetupAddFolder}" Command="{Binding AddFolderCommand}" />
+                <Panel>
+                    <!-- While capture apps are looked at: placeholders shaped like the rows (invariant 7). -->
+                    <StackPanel Spacing="10" IsVisible="{Binding IsSearching}">
+                        <Border Classes="skeleton" Height="40" />
+                        <Border Classes="skeleton" Height="40" />
+                    </StackPanel>
+                    <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr SetupNoFolderFound}" IsVisible="{Binding HasNoFolders}" />
+                    <ScrollViewer>
+                        <ItemsControl ItemsSource="{Binding Folders}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SetupFolderItem">
+                                    <CheckBox IsChecked="{Binding IsChecked}" Margin="0,4">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Path}" TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding Path}" />
+                                            <TextBlock Classes="hint" Text="{Binding Detail}" />
+                                        </StackPanel>
+                                    </CheckBox>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Panel>
+            </DockPanel>
+
+            <!-- 3. What do you play? -->
+            <DockPanel IsVisible="{Binding IsGames}">
+                <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,12">
+                    <TextBlock Classes="h1" Text="{res:Tr SetupGamesTitle}" />
+                    <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr SetupGamesText}" />
+                </StackPanel>
+                <ScrollViewer>
+                    <ItemsControl ItemsSource="{Binding Games}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SetupGameItem">
+                                <ToggleButton Width="190" Height="56" Margin="0,0,10,10" IsChecked="{Binding IsChecked}"
+                                              HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" TextWrapping="Wrap" TextAlignment="Center" />
+                                </ToggleButton>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+
+            <!-- 4. Here are your tags. -->
+            <StackPanel Spacing="12" IsVisible="{Binding IsTags}">
+                <TextBlock Classes="h1" Text="{res:Tr SetupTagsTitle}" />
+                <TextBlock FontSize="15" TextWrapping="Wrap" LineHeight="26" Text="{Binding TagsPreview}" />
+                <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr SetupTagsLater}" />
+            </StackPanel>
+
+            <!-- 5. We found N clips: the first-scan question, once for every folder. -->
+            <StackPanel Spacing="12" IsVisible="{Binding IsClips}">
+                <TextBlock Classes="h1" Text="{res:Tr SetupClipsTitle}" />
+                <TextBlock TextWrapping="Wrap" Text="{Binding ClipsText}" />
+                <RadioButton GroupName="SetupFirstScan" IsChecked="{Binding ReviewAll}" Content="{res:Tr FirstScanReviewAll}" />
+                <RadioButton GroupName="SetupFirstScan" IsChecked="{Binding KeepAll}" Content="{res:Tr FirstScanKeepAll}" />
+                <RadioButton GroupName="SetupFirstScan" IsChecked="{Binding ReviewFrom}">
+                    <TextBlock Text="{res:Tr FirstScanReviewFrom}" TextWrapping="Wrap" />
+                </RadioButton>
+                <CalendarDatePicker Margin="28,0,0,0" SelectedDate="{Binding FromDate}" IsEnabled="{Binding ReviewFrom}" />
+            </StackPanel>
+
+            <!-- 6. Start. -->
+            <StackPanel Spacing="12" IsVisible="{Binding IsStart}">
+                <Panel>
+                    <TextBlock Classes="h1" TextWrapping="Wrap" Text="{res:Tr SetupStartTitle}" IsVisible="{Binding HasNewClips}" />
+                    <TextBlock Classes="h1" TextWrapping="Wrap" Text="{res:Tr SetupDoneTitle}" IsVisible="{Binding !HasNewClips}" />
+                </Panel>
+                <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr SetupDoneText}" IsVisible="{Binding !HasNewClips}" />
+                <TextBlock TextWrapping="Wrap" Text="{Binding RecorderNotice}"
+                           IsVisible="{Binding RecorderNotice, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+        </Panel>
+    </DockPanel>
+</Window>

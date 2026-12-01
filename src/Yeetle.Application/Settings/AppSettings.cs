@@ -23,6 +23,8 @@ public sealed class AppSettings
 
     public StarterTagSettings StarterTags { get; set; } = new();
 
+    public OnboardingSettings Onboarding { get; set; } = new();
+
     // Action name to the keys that trigger it; see HotkeyDefaults for how keys are written.
     public Dictionary<string, List<string>> Hotkeys { get; set; } = HotkeyDefaults.Create();
 }
@@ -133,4 +135,20 @@ public sealed class BackupSettings
     public int DailyCount { get; set; } = 7;
 
     public int SafetyCount { get; set; } = 5;
+}
+
+// The first-time experience (#103): the setup at first start (#107) and the intro tips (#108, #109).
+public sealed class OnboardingSettings
+{
+    // The setup was finished, or was never needed (a library that had folders before it existed).
+    public bool SetupDone { get; set; }
+
+    // The setup step reached, so closing the app midway reopens it there (#107).
+    public int SetupStep { get; set; }
+
+    // "Skip intro" was answered: no tip is shown again until "Replay the intro" (#108).
+    public bool IntroSkipped { get; set; }
+
+    // The ids of the tips already shown (#108), each shown once.
+    public List<string> TipsSeen { get; set; } = [];
 }

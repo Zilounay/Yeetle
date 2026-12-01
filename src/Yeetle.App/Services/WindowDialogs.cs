@@ -14,7 +14,7 @@ namespace Yeetle.App.Services;
 // Each dialog is modal over the active window, except the Tag Manager.
 public sealed class WindowDialogs(
     Func<SourceFoldersViewModel> createSourceFolders, Func<TagManagerViewModel> createTagManager,
-    Func<SettingsViewModel> createSettings, IShell shell)
+    Func<SettingsViewModel> createSettings, Func<SetupViewModel> createSetup, IShell shell)
     : IDialogs
 {
     // Not modal: the Tag Manager stays open beside a running session (spec §5).
@@ -134,6 +134,9 @@ public sealed class WindowDialogs(
 
     public Task<FirstScanChoice?> AskFirstScanAsync(PendingFirstScan pending) =>
         ShowAsync<FirstScanChoice?>(new FirstScanWindow { DataContext = new FirstScanViewModel(pending) });
+
+    public async Task<SetupOutcome> ShowSetupAsync() =>
+        await ShowAsync<SetupOutcome?>(new SetupWindow { DataContext = createSetup() }) ?? SetupOutcome.Closed;
 
     // Raised around every modal dialog, so the controls over the video can step aside and never
     // cover it.
