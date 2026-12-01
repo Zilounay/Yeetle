@@ -1,0 +1,36 @@
+// Starter tags for Rob Run. The format is described in README.md beside this file.
+
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Rob Run",
+          "boxes": [
+            {
+              "box": "Location",
+              "pick": "one",
+              "tags": [
+                "Looty Bay", "The Desert", "Highlands", "Lenny's Motel", "The Bar", "Looty Bay Bank", "Police Station",
+                "Black Market", "Sales Center", "Settlement", "Player base"
+              ]
+            },
+            // No weapon list was published yet when this file was written: types only.
+            { "box": "Weapon", "tags": ["Pistol", "SMG", "Rifle", "Shotgun", "Melee"] },
+            { "box": "Role", "pick": "one", "tags": ["Criminal", "Cop"] },
+            {
+              "box": "Moment",
+              "tags": [
+                "Bank heist", "Jewelry heist", "Store robbery", "Base raid", "Police chase", "Car chase", "Shootout", "Gang war",
+                "Arrest", "Surrender", "Money laundering", "Big payout", "Lost the bag"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

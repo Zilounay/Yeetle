@@ -68,7 +68,12 @@ public partial class App : Avalonia.Application
     {
         // New tags from the tags files arrive before any screen loads the vocabulary (spec §6). A
         // file that cannot be read is logged and leaves the tags as they are.
-        await Task.Run(services.TagFiles.ImportAtStart);
+        // Only the starter games the user chose are imported (#104); a library made before the
+        // choice existed has it inferred once, and saved.
+        var settings = services.Settings;
+        var import = await Task.Run(() => services.TagFiles.ImportAtStart(settings.Values.StarterTags.Games));
+        if (import.Inferred)
+            await settings.ChangeAsync(s => s.StarterTags.Games = [.. import.ChosenGames]);
         var viewModel = services.CreateMainViewModel();
         var window = new MainWindow { DataContext = viewModel };
         desktop.MainWindow = window;
