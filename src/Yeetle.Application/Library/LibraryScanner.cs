@@ -18,7 +18,7 @@ public sealed class LibraryScanner(
     {
         var recording = recorder.IsRecorderRunning();
         return store.Folders()
-            .Where(f => f.Status == FolderStatus.Active)
+            .Where(f => f.Status != FolderStatus.Hidden)
             .Aggregate(ScanReport.Empty, (report, folder) => report.Plus(ScanFolder(folder, choice: null, recording)));
     }, cancellationToken);
 

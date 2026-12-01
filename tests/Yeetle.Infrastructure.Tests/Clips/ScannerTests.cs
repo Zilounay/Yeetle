@@ -208,17 +208,32 @@ public class ScannerTests : IDisposable
     }
 
     [Fact]
-    public async Task Removing_a_folder_with_clips_keeps_them()
+    public async Task Removing_a_folder_with_clips_takes_it_off_the_list_and_keeps_their_data()
     {
         AddFile("a.mp4");
         var folder = await AddFolder();
 
-        await _folders.RemoveAsync(folder, FolderRemoval.StopScanning);
-        File.Delete(Path.Combine(_clips, "a.mp4"));
-        await _scanner.ScanAsync(TestContext.Current.CancellationToken);
+        await _folders.RemoveAsync(folder);
 
-        Assert.Equal(FolderStatus.ScanStopped, (await _folders.ListAsync()).Single().Status);
-        Assert.Equal("Present", Clips().Single().State); // no longer scanned
+        Assert.Empty(await _folders.ListAsync());
+        Assert.Single(Clips()); // hidden from the library, not deleted (#135)
+    }
+
+    [Fact]
+    public async Task A_removed_folder_added_again_brings_its_clips_back_as_they_were()
+    {
+        AddFile("a.mp4");
+        var folder = (await _folders.AddAsync(_clips, includeSubfolders: false))!;
+        await _scanner.CompleteFirstScanAsync(folder.Id, new FirstScanChoice(FirstScanKind.KeepAll));
+        await _folders.RemoveAsync(folder);
+
+        var back = await _folders.AddAsync(_clips, includeSubfolders: false);
+        var report = await _scanner.ScanAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(folder.Id, back?.Id);
+        Assert.Equal(FolderStatus.Active, (await _folders.ListAsync()).Single().Status);
+        Assert.Empty(report.PendingFirstScans);
+        Assert.Equal([("a.mp4", "Present", "Kept")], Clips());
     }
 
     [Fact]
@@ -226,7 +241,7 @@ public class ScannerTests : IDisposable
     {
         var folder = await AddFolder();
 
-        await _folders.RemoveAsync(folder, FolderRemoval.HideClips);
+        await _folders.RemoveAsync(folder);
 
         Assert.Empty(await _folders.ListAsync());
     }

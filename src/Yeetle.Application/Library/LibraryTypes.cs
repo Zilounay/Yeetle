@@ -2,7 +2,8 @@ using Yeetle.Domain.Clips;
 
 namespace Yeetle.Application.Library;
 
-// Hidden: its clips are hidden. ScanStopped: its clips stay visible but it is not scanned (spec §4).
+// Hidden: removed by the user, its clips are hidden but keep their data (spec §4, #135).
+// ScanStopped: an older "stop scanning" choice, gone since #135; such a folder is scanned again.
 public enum FolderStatus
 {
     Active,
@@ -63,12 +64,4 @@ public sealed record ScanReport(
         StillRecording + other.StillRecording,
         [.. Offline, .. other.Offline],
         [.. PendingFirstScans, .. other.PendingFirstScans]);
-}
-
-public enum FolderRemoval
-{
-    // The folder is marked Hidden and its clips disappear from view.
-    HideClips,
-    // The clips stay visible; the folder is no longer scanned.
-    StopScanning,
 }
