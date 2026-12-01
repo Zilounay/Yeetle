@@ -8,6 +8,7 @@ using Yeetle.App.ViewModels;
 using Yeetle.App.Views;
 using Yeetle.Application.Data;
 using Yeetle.Application.Diagnostics;
+using Yeetle.Application.Onboarding;
 using Yeetle.Application.Settings;
 using Yeetle.Application.Tagging;
 
@@ -74,7 +75,7 @@ public partial class App : Avalonia.Application
         var settings = services.Settings;
         // Until the setup asks which games (#107), a new library gets no game yet: an empty choice,
         // not saved, so it is not mistaken for one.
-        var waitsForSetup = !settings.Values.Onboarding.SetupDone && settings.Values.StarterTags.Games is null;
+        var waitsForSetup = OnboardingSwitch.Enabled && !settings.Values.Onboarding.SetupDone && settings.Values.StarterTags.Games is null;
         IReadOnlyList<string>? games = waitsForSetup ? [] : settings.Values.StarterTags.Games;
         var import = await Task.Run(() => services.TagFiles.ImportAtStart(games));
         if (import.Inferred)

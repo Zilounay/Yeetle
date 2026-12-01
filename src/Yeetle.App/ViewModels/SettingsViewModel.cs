@@ -7,6 +7,7 @@ using Yeetle.App.Theming;
 using Yeetle.Application.Data;
 using Yeetle.Application.Library;
 using Yeetle.Application.Playback;
+using Yeetle.Application.Onboarding;
 using Yeetle.Application.Settings;
 using Yeetle.Application.Shell;
 using Yeetle.Application.Updates;
@@ -289,6 +290,9 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
 
     [RelayCommand]
     private Task OpenSourceFoldersAsync() => _dialogs.ShowSourceFoldersAsync();
+
+    // "Replay the intro" shows only while the first-time experience is on (OnboardingSwitch).
+    public bool ShowsIntro => OnboardingSwitch.Enabled;
 
     // The intro tips start again from the first (#108).
     [RelayCommand]

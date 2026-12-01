@@ -318,6 +318,8 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     // folders before the setup existed never sees it.
     private async Task<bool> NeedsSetupAsync()
     {
+        if (!OnboardingSwitch.Enabled)
+            return false;
         var onboarding = _settings.Values.Onboarding;
         if (onboarding.SetupDone)
             return false;
