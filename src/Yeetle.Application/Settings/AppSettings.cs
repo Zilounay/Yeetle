@@ -67,7 +67,8 @@ public sealed class ReviewSettings
 // Settings until the user changes the filters in the Explorer, then the last ones used.
 public sealed class LibraryViewSettings
 {
-    public List<Decision> DefaultDecisions { get; set; } = [Decision.Kept];
+    // Every decision (#134): on a first start every clip is New, and Kept alone showed none.
+    public List<Decision> DefaultDecisions { get; set; } = [Decision.New, Decision.Kept, Decision.Yeeted];
 
     public List<FileState> DefaultStates { get; set; } =
         [FileState.Present, FileState.Missing, FileState.Offline, FileState.NeedsAttention];
