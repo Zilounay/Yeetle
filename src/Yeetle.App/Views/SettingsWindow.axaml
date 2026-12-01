@@ -387,6 +387,17 @@
                                     <ToggleSwitch Grid.Column="1" IsChecked="{Binding CheckAtStartup}"
                                                   AutomationProperties.Name="{res:Tr CheckAtStartupLabel}" />
                                 </Grid>
+                                <Border Height="1" Background="{StaticResource YtLineBrush}" IsVisible="{Binding ShowsIntro}" />
+                                <!-- The intro tips again (#108); the setup itself is not replayed. Hidden while
+                                     the first-time experience is off (OnboardingSwitch). -->
+                                <Grid Classes="setting" ColumnDefinitions="*,Auto" IsVisible="{Binding ShowsIntro}">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Classes="h3" Text="{res:Tr ReplayIntroLabel}" />
+                                        <TextBlock Classes="hint" Text="{res:Tr ReplayIntroHint}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Classes="ghost" VerticalAlignment="Center" Content="{res:Tr ReplayIntroButton}"
+                                            Command="{Binding ReplayIntroCommand}" />
+                                </Grid>
                             </StackPanel>
                         </Border>
                     </StackPanel>

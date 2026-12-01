@@ -129,7 +129,7 @@
                                     <TextBlock VerticalAlignment="Center" Text="{res:Tr PauseSession}" />
                                 </StackPanel>
                             </Button>
-                            <Button Classes="danger" ToolTip.Tip="{res:Tr StopSessionTip}" Command="{Binding Session.StopCommand}"
+                            <Button Classes="danger" controls:Spotlight.Target="stop" ToolTip.Tip="{res:Tr StopSessionTip}" Command="{Binding Session.StopCommand}"
                                     AutomationProperties.Name="{res:Tr StopSession}" IsVisible="{Binding Session.IsActive}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <TextBlock Classes="icon" FontSize="12" Foreground="{StaticResource YtDangerTextBrush}" Text="{StaticResource IconStop}" />
@@ -195,7 +195,7 @@
                         </StackPanel>
                     </Grid>
                     <!-- The session at a glance (#68): one cell per clip; click a clip already reached to go back to it. -->
-                    <controls:ClipTimeline Height="10" IsVisible="{Binding Session.IsActive}"
+                    <controls:ClipTimeline Height="10" controls:Spotlight.Target="timeline" IsVisible="{Binding Session.IsActive}"
                                            Cells="{Binding Session.Timeline}" Command="{Binding Session.GoToClipCommand}"
                                            KeptBrush="{StaticResource YtKeepBarBrush}" YeetedBrush="{StaticResource YtYeetBarBrush}"
                                            SkippedBrush="{StaticResource YtSkipBarBrush}" CurrentBrush="{DynamicResource YtPrimaryLightBrush}"
@@ -215,7 +215,7 @@
             <Border Grid.Row="1" Grid.RowSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="760"
                     Margin="24" Padding="32,28" CornerRadius="{StaticResource YtBigCardRadius}"
                     Background="{DynamicResource YtRowSelectedBrush}" BorderBrush="{StaticResource YtCardBorderBrush}"
-                    BorderThickness="1" IsVisible="{Binding ShowHome}">
+                    BorderThickness="1" IsVisible="{Binding ShowHome}" controls:Spotlight.Target="home">
                 <StackPanel Spacing="20">
                     <StackPanel Spacing="8">
                         <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource YtTagPillTextBrush}"
@@ -257,7 +257,7 @@
                      the session, or of the clip opened from the Explorer. -->
                 <Grid Grid.Column="1" Width="{StaticResource SidePanelWidth}" Margin="20,0,0,0" RowDefinitions="*,Auto" RowSpacing="16"
                       IsVisible="{Binding ShowSidePanels}">
-                    <views:TagsPanel DataContext="{Binding SideTags}" />
+                    <views:TagsPanel DataContext="{Binding SideTags}" controls:Spotlight.Target="tags" />
                     <views:MarkersPanel Grid.Row="1" MaxHeight="280" DataContext="{Binding SideMarkers}" />
                 </Grid>
             </Grid>
@@ -298,5 +298,7 @@
                         Command="{Binding Session.StripLaterCommand}" />
             </Grid>
         </Grid>
+        <!-- The intro tip spotlight (#108), over everything. -->
+        <controls:SpotlightLayer />
     </Panel>
 </Window>

@@ -48,6 +48,12 @@ public partial class VideoOverlayWindow : Window
         // Theatre mode (#95): the right edge slides the Tags panel in; leaving it slides it away, and
         // the clip's tags over the picture make room for it meanwhile.
         _drawer = new HoverExpander(this, TagDrawer, trigger: TagEdge);
+        // A tip about the controls brings them back (#108).
+        Services.IntroTips.Instance.PropertyChanged += (_, _) =>
+        {
+            if (Services.IntroTips.Instance.IsShown)
+                WakeUp();
+        };
         _drawer.OpenChanged += (_, open) => Root.Classes.Set(DrawerOpenClass, open);
         // A list opened from the sound block is a window of its own: the block stays open meanwhile.
         foreach (var list in new[] { AudioTracks, AudioDevices })
@@ -94,7 +100,8 @@ public partial class VideoOverlayWindow : Window
     private void GoIdle()
     {
         _idleTimer.Stop();
-        if (_listOpen || IsScrubbing() || Root.GetVisualDescendants().OfType<Control>()
+        // Nor while an intro tip is about them (#108).
+        if (_listOpen || Services.IntroTips.Instance.IsShown || IsScrubbing() || Root.GetVisualDescendants().OfType<Control>()
                 .Any(c => c.Classes.Contains(ChromeClass) && c.IsPointerOver))
         {
             _idleTimer.Start();

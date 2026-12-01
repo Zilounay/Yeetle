@@ -259,7 +259,7 @@
                  its decision is the first chip of the Tags panel, and Back to library is in the top
                  bar (#69 review). -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" IsVisible="{Binding IsSessionPage}">
-                <Button Classes="yeet" Command="{Binding Session.YeetCommand}" AutomationProperties.Name="{res:Tr Yeet}" ToolTip.Tip="{res:Tr YeetTip}">
+                <Button Classes="yeet" controls:Spotlight.Target="yeet" Command="{Binding Session.YeetCommand}" AutomationProperties.Name="{res:Tr Yeet}" ToolTip.Tip="{res:Tr YeetTip}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <TextBlock Classes="icon" Foreground="White" Text="{StaticResource IconClose}" />
                             <TextBlock VerticalAlignment="Center" Text="{res:Tr Yeet}" />
@@ -271,7 +271,7 @@
                             <TextBlock Classes="icon" FontSize="13" Text="{StaticResource IconForward}" />
                         </StackPanel>
                         </Button>
-                <Button Classes="keep" Command="{Binding Session.KeepCommand}" AutomationProperties.Name="{res:Tr Keep}" ToolTip.Tip="{res:Tr KeepTip}">
+                <Button Classes="keep" controls:Spotlight.Target="keep" Command="{Binding Session.KeepCommand}" AutomationProperties.Name="{res:Tr Keep}" ToolTip.Tip="{res:Tr KeepTip}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <TextBlock Classes="icon" Foreground="White" Text="{StaticResource IconCheck}" />
                             <TextBlock VerticalAlignment="Center" Text="{res:Tr Keep}" />
@@ -462,5 +462,7 @@
             <views:TagsPanel DataContext="{Binding SideTags}" />
         </Border>
     </Panel>
+    <!-- The intro tip over the controls (#108): bubble and ring only, the picture stays undimmed. -->
+    <controls:SpotlightLayer Dim="False" />
     </Panel>
 </Window>

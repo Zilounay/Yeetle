@@ -3452,7 +3452,8 @@ namespace Yeetle.App.Resources {
             get {
                 return ResourceManager.GetString("TimelineName", resourceCulture);
             }
-        }        
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Appearance.
         /// </summary>
@@ -3577,7 +3578,8 @@ namespace Yeetle.App.Resources {
             get {
                 return ResourceManager.GetString("ReduceMotionHint", resourceCulture);
             }
-        }        
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to {0} kept.
         /// </summary>
@@ -3857,7 +3859,402 @@ namespace Yeetle.App.Resources {
                 return ResourceManager.GetString("RenameFilesToTip", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Welcome to Yeetle.
+        /// </summary>
+        public static string SetupTitle {
+            get {
+                return ResourceManager.GetString("SetupTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next.
+        /// </summary>
+        public static string SetupNext {
+            get {
+                return ResourceManager.GetString("SetupNext", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start.
+        /// </summary>
+        public static string SetupStartReviewing {
+            get {
+                return ResourceManager.GetString("SetupStartReviewing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Go to the home page.
+        /// </summary>
+        public static string SetupGoHome {
+            get {
+                return ResourceManager.GetString("SetupGoHome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Welcome to Yeetle.
+        /// </summary>
+        public static string SetupWelcomeTitle {
+            get {
+                return ResourceManager.GetString("SetupWelcomeTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to After a stream, Yeetle helps you go through your clips fast: keep the good ones, yeet the rest, and tag what's in them so you find them later..
+        /// </summary>
+        public static string SetupWelcomeText {
+            get {
+                return ResourceManager.GetString("SetupWelcomeText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Where are your clips?.
+        /// </summary>
+        public static string SetupFoldersTitle {
+            get {
+                return ResourceManager.GetString("SetupFoldersTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The folders your recording apps save to. Yeetle only reads them; your files are never changed..
+        /// </summary>
+        public static string SetupFoldersText {
+            get {
+                return ResourceManager.GetString("SetupFoldersText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add another folder….
+        /// </summary>
+        public static string SetupAddFolder {
+            get {
+                return ResourceManager.GetString("SetupAddFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No recording folder found. Add the folder where your clips are saved..
+        /// </summary>
+        public static string SetupNoFolderFound {
+            get {
+                return ResourceManager.GetString("SetupNoFolderFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Added by you.
+        /// </summary>
+        public static string SetupAddedByHand {
+            get {
+                return ResourceManager.GetString("SetupAddedByHand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Already added.
+        /// </summary>
+        public static string SetupAlreadyAdded {
+            get {
+                return ResourceManager.GetString("SetupAlreadyAdded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · {1} videos, newest {2:d}.
+        /// </summary>
+        public static string SetupFolderFound {
+            get {
+                return ResourceManager.GetString("SetupFolderFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What do you play?.
+        /// </summary>
+        public static string SetupGamesTitle {
+            get {
+                return ResourceManager.GetString("SetupGamesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pick your games to get ready-made tags for them (maps, weapons, heroes…). None of yours? Pick nothing: the general tags come anyway..
+        /// </summary>
+        public static string SetupGamesText {
+            get {
+                return ResourceManager.GetString("SetupGamesText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Here are your tags.
+        /// </summary>
+        public static string SetupTagsTitle {
+            get {
+                return ResourceManager.GetString("SetupTagsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} › {1}.
+        /// </summary>
+        public static string SetupTagsGameLine {
+            get {
+                return ResourceManager.GetString("SetupTagsGameLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ….
+        /// </summary>
+        public static string SetupTagsMore {
+            get {
+                return ResourceManager.GetString("SetupTagsMore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Moment, Context and People, for every clip.
+        /// </summary>
+        public static string SetupTagsGeneral {
+            get {
+                return ResourceManager.GetString("SetupTagsGeneral", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can change all of this later in the Tag Manager..
+        /// </summary>
+        public static string SetupTagsLater {
+            get {
+                return ResourceManager.GetString("SetupTagsLater", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to We found your clips.
+        /// </summary>
+        public static string SetupClipsTitle {
+            get {
+                return ResourceManager.GetString("SetupClipsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} clips, recorded from {1:d} to {2:d}. What should Yeetle do with them?.
+        /// </summary>
+        public static string SetupClipsFound {
+            get {
+                return ResourceManager.GetString("SetupClipsFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Let's review your first clips.
+        /// </summary>
+        public static string SetupStartTitle {
+            get {
+                return ResourceManager.GetString("SetupStartTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You're set.
+        /// </summary>
+        public static string SetupDoneTitle {
+            get {
+                return ResourceManager.GetString("SetupDoneTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Come back after your next stream: your new clips will be waiting on the home page..
+        /// </summary>
+        public static string SetupDoneText {
+            get {
+                return ResourceManager.GetString("SetupDoneText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You're live: Yeetle brings your clips in once the stream ends..
+        /// </summary>
+        public static string SetupWaitingForRecorder {
+            get {
+                return ResourceManager.GetString("SetupWaitingForRecorder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Like this one? Keep it · {0}.
+        /// </summary>
+        public static string IntroKeep {
+            get {
+                return ResourceManager.GetString("IntroKeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not worth it? Yeet it · {0}.
+        /// </summary>
+        public static string IntroYeet {
+            get {
+                return ResourceManager.GetString("IntroYeet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tag what's in the clip: click a tag, or press its key..
+        /// </summary>
+        public static string IntroTag {
+            get {
+                return ResourceManager.GetString("IntroTag", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your tags carried over to this clip. Remove what doesn't fit..
+        /// </summary>
+        public static string IntroCarriedTags {
+            get {
+                return ResourceManager.GetString("IntroCarriedTags", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click a clip here to go back to it..
+        /// </summary>
+        public static string IntroTimeline {
+            get {
+                return ResourceManager.GetString("IntroTimeline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop whenever you like. Nothing is saved until you commit..
+        /// </summary>
+        public static string IntroStop {
+            get {
+                return ResourceManager.GetString("IntroStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Commit to save your decisions..
+        /// </summary>
+        public static string IntroCommit {
+            get {
+                return ResourceManager.GetString("IntroCommit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You're set. Your kept clips are in the Explorer..
+        /// </summary>
+        public static string IntroHome {
+            get {
+                return ResourceManager.GetString("IntroHome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter your clips by tag here..
+        /// </summary>
+        public static string IntroFilters {
+            get {
+                return ResourceManager.GetString("IntroFilters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to See your past sessions here..
+        /// </summary>
+        public static string IntroSessions {
+            get {
+                return ResourceManager.GetString("IntroSessions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Got it.
+        /// </summary>
+        public static string IntroGotIt {
+            get {
+                return ResourceManager.GetString("IntroGotIt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip intro.
+        /// </summary>
+        public static string IntroSkip {
+            get {
+                return ResourceManager.GetString("IntroSkip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip the intro? You can replay it from Settings..
+        /// </summary>
+        public static string IntroSkipConfirm {
+            get {
+                return ResourceManager.GetString("IntroSkipConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip.
+        /// </summary>
+        public static string IntroSkipYes {
+            get {
+                return ResourceManager.GetString("IntroSkipYes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep going.
+        /// </summary>
+        public static string IntroSkipNo {
+            get {
+                return ResourceManager.GetString("IntroSkipNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replay the intro.
+        /// </summary>
+        public static string ReplayIntroLabel {
+            get {
+                return ResourceManager.GetString("ReplayIntroLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The tips of the first session show again..
+        /// </summary>
+        public static string ReplayIntroHint {
+            get {
+                return ResourceManager.GetString("ReplayIntroHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replay.
+        /// </summary>
+        public static string ReplayIntroButton {
+            get {
+                return ResourceManager.GetString("ReplayIntroButton", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to LIVE.

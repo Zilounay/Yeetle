@@ -2,11 +2,13 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
+using Yeetle.App.Services;
 using Yeetle.App.Theming;
 using Yeetle.App.ViewModels;
 using Yeetle.App.Views;
 using Yeetle.Application.Data;
 using Yeetle.Application.Diagnostics;
+using Yeetle.Application.Onboarding;
 using Yeetle.Application.Settings;
 using Yeetle.Application.Tagging;
 
@@ -71,9 +73,15 @@ public partial class App : Avalonia.Application
         // Only the starter games the user chose are imported (#104); a library made before the
         // choice existed has it inferred once, and saved.
         var settings = services.Settings;
-        var import = await Task.Run(() => services.TagFiles.ImportAtStart(settings.Values.StarterTags.Games));
+        // Until the setup asks which games (#107), a new library gets no game yet: an empty choice,
+        // not saved, so it is not mistaken for one.
+        var waitsForSetup = OnboardingSwitch.Enabled && !settings.Values.Onboarding.SetupDone && settings.Values.StarterTags.Games is null;
+        IReadOnlyList<string>? games = waitsForSetup ? [] : settings.Values.StarterTags.Games;
+        var import = await Task.Run(() => services.TagFiles.ImportAtStart(games));
         if (import.Inferred)
             await settings.ChangeAsync(s => s.StarterTags.Games = [.. import.ChosenGames]);
+        // The intro tips resume where they were left (#108).
+        IntroTips.Instance.Attach(settings);
         var viewModel = services.CreateMainViewModel();
         var window = new MainWindow { DataContext = viewModel };
         desktop.MainWindow = window;

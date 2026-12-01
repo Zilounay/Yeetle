@@ -6,6 +6,7 @@ using Yeetle.App.Resources;
 using Yeetle.App.Services;
 using Yeetle.Application.Files;
 using Yeetle.Application.Library;
+using Yeetle.Application.Onboarding;
 using Yeetle.Application.Playback;
 using Yeetle.Application.Sessions;
 using Yeetle.Application.Settings;
@@ -105,6 +106,14 @@ public sealed partial class SessionViewModel : ViewModelBase
         _player = player;
         _dialogs = dialogs;
         Tags = tags;
+        // Keep and Yeet move the intro on, by button or by key (#109).
+        Decided += (_, decision) =>
+        {
+            if (decision == Decision.Kept)
+                IntroTips.Instance.Done(IntroTip.Keep);
+            else if (decision == Decision.Yeeted)
+                IntroTips.Instance.Done(IntroTip.Yeet);
+        };
         Actions = new Dictionary<string, ICommand>
         {
             [HotkeyActions.Keep] = KeepCommand,
@@ -311,6 +320,7 @@ public sealed partial class SessionViewModel : ViewModelBase
     private void Begin(ActiveSession session)
     {
         _session = session;
+        _introShown = -1;
         session.Changed += OnSessionChanged;
         Tags.Attach(session);
         Markers.Attach(session);
@@ -341,7 +351,20 @@ public sealed partial class SessionViewModel : ViewModelBase
     // (spec §5). Going back carries on reviewing.
     private async Task AskEndAsync(ActiveSession session)
     {
-        var choice = await _dialogs.ShowSessionSummaryAsync(SessionSummary.From(session));
+        IsSummaryOpen = true;
+        OnPropertyChanged(nameof(IsSummaryOpen));
+        SummaryChoice? choice;
+        try
+        {
+            choice = await _dialogs.ShowSessionSummaryAsync(SessionSummary.From(session));
+        }
+        finally
+        {
+            IsSummaryOpen = false;
+            OnPropertyChanged(nameof(IsSummaryOpen));
+        }
+        if (choice == SummaryChoice.Commit)
+            IntroTips.Instance.Done(IntroTip.Commit);
         if (choice is { } ending)
         {
             var reviews = session.Reviews;
@@ -452,6 +475,28 @@ public sealed partial class SessionViewModel : ViewModelBase
         return true;
     }
 
+    // The summary is open: the intro shows its Commit tip there (#109).
+    public bool IsSummaryOpen { get; private set; }
+
+    // The clip the intro tips last saw, and how many tags it had, to tell a tag added from a new clip (#109).
+    private int _introShown = -1;
+    private int _introTags;
+
+    private void FollowIntro(ActiveSession session, int shown, int total)
+    {
+        var tags = session.Reviews[shown].Tags.Count;
+        if (shown != _introShown)
+        {
+            _introShown = shown;
+            IntroTips.Instance.SetContext(new IntroContext(total, ArrivedWithTags: shown > 0 && tags > 0));
+        }
+        else if (tags > _introTags)
+        {
+            IntroTips.Instance.Done(IntroTip.Tag);
+        }
+        _introTags = tags;
+    }
+
     private void OnSessionChanged(object? sender, EventArgs e)
     {
         if (_session is not { } session)
@@ -469,6 +514,7 @@ public sealed partial class SessionViewModel : ViewModelBase
         KeptText = string.Format(Strings.CountKept, KeptCount);
         YeetedText = string.Format(Strings.CountYeeted, YeetedCount);
         SkippedText = string.Format(Strings.CountSkipped, SkippedCount);
+        FollowIntro(session, shown, total);
         var clip = session.Clip(session.Reviews[shown].Clip);
         ClipName = clip.FileName;
         ClipDate = string.Format(Strings.ClipDateFormat, clip.RecordedAt);

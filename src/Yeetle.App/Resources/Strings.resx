@@ -1282,6 +1282,138 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="RenameFilesToTip" xml:space="preserve">
     <value>What this tag writes in renamed filenames, e.g. WD for Wardogs. Empty writes its name.</value>
   </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>Welcome to Yeetle</value>
+  </data>
+  <data name="SetupNext" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="SetupStartReviewing" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="SetupGoHome" xml:space="preserve">
+    <value>Go to the home page</value>
+  </data>
+  <data name="SetupWelcomeTitle" xml:space="preserve">
+    <value>Welcome to Yeetle</value>
+  </data>
+  <data name="SetupWelcomeText" xml:space="preserve">
+    <value>After a stream, Yeetle helps you go through your clips fast: keep the good ones, yeet the rest, and tag what's in them so you find them later.</value>
+  </data>
+  <data name="SetupFoldersTitle" xml:space="preserve">
+    <value>Where are your clips?</value>
+  </data>
+  <data name="SetupFoldersText" xml:space="preserve">
+    <value>The folders your recording apps save to. Yeetle only reads them; your files are never changed.</value>
+  </data>
+  <data name="SetupAddFolder" xml:space="preserve">
+    <value>Add another folder…</value>
+  </data>
+  <data name="SetupNoFolderFound" xml:space="preserve">
+    <value>No recording folder found. Add the folder where your clips are saved.</value>
+  </data>
+  <data name="SetupAddedByHand" xml:space="preserve">
+    <value>Added by you</value>
+  </data>
+  <data name="SetupAlreadyAdded" xml:space="preserve">
+    <value>Already added</value>
+  </data>
+  <data name="SetupFolderFound" xml:space="preserve">
+    <value>{0} · {1} videos, newest {2:d}</value>
+  </data>
+  <data name="SetupGamesTitle" xml:space="preserve">
+    <value>What do you play?</value>
+  </data>
+  <data name="SetupGamesText" xml:space="preserve">
+    <value>Pick your games to get ready-made tags for them (maps, weapons, heroes…). None of yours? Pick nothing: the general tags come anyway.</value>
+  </data>
+  <data name="SetupTagsTitle" xml:space="preserve">
+    <value>Here are your tags</value>
+  </data>
+  <data name="SetupTagsGameLine" xml:space="preserve">
+    <value>{0} › {1}</value>
+  </data>
+  <data name="SetupTagsMore" xml:space="preserve">
+    <value>…</value>
+  </data>
+  <data name="SetupTagsGeneral" xml:space="preserve">
+    <value>Moment, Context and People, for every clip</value>
+  </data>
+  <data name="SetupTagsLater" xml:space="preserve">
+    <value>You can change all of this later in the Tag Manager.</value>
+  </data>
+  <data name="SetupClipsTitle" xml:space="preserve">
+    <value>We found your clips</value>
+  </data>
+  <data name="SetupClipsFound" xml:space="preserve">
+    <value>{0} clips, recorded from {1:d} to {2:d}. What should Yeetle do with them?</value>
+  </data>
+  <data name="SetupStartTitle" xml:space="preserve">
+    <value>Let's review your first clips</value>
+  </data>
+  <data name="SetupDoneTitle" xml:space="preserve">
+    <value>You're set</value>
+  </data>
+  <data name="SetupDoneText" xml:space="preserve">
+    <value>Come back after your next stream: your new clips will be waiting on the home page.</value>
+  </data>
+  <data name="SetupWaitingForRecorder" xml:space="preserve">
+    <value>You're live: Yeetle brings your clips in once the stream ends.</value>
+  </data>
+  <data name="IntroKeep" xml:space="preserve">
+    <value>Like this one? Keep it · {0}</value>
+  </data>
+  <data name="IntroYeet" xml:space="preserve">
+    <value>Not worth it? Yeet it · {0}</value>
+  </data>
+  <data name="IntroTag" xml:space="preserve">
+    <value>Tag what's in the clip: click a tag, or press its key.</value>
+  </data>
+  <data name="IntroCarriedTags" xml:space="preserve">
+    <value>Your tags carried over to this clip. Remove what doesn't fit.</value>
+  </data>
+  <data name="IntroTimeline" xml:space="preserve">
+    <value>Click a clip here to go back to it.</value>
+  </data>
+  <data name="IntroStop" xml:space="preserve">
+    <value>Stop whenever you like. Nothing is saved until you commit.</value>
+  </data>
+  <data name="IntroCommit" xml:space="preserve">
+    <value>Commit to save your decisions.</value>
+  </data>
+  <data name="IntroHome" xml:space="preserve">
+    <value>You're set. Your kept clips are in the Explorer.</value>
+  </data>
+  <data name="IntroFilters" xml:space="preserve">
+    <value>Filter your clips by tag here.</value>
+  </data>
+  <data name="IntroSessions" xml:space="preserve">
+    <value>See your past sessions here.</value>
+  </data>
+  <data name="IntroGotIt" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="IntroSkip" xml:space="preserve">
+    <value>Skip intro</value>
+  </data>
+  <data name="IntroSkipConfirm" xml:space="preserve">
+    <value>Skip the intro? You can replay it from Settings.</value>
+  </data>
+  <data name="IntroSkipYes" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="IntroSkipNo" xml:space="preserve">
+    <value>Keep going</value>
+  </data>
+  <data name="ReplayIntroLabel" xml:space="preserve">
+    <value>Replay the intro</value>
+  </data>
+  <data name="ReplayIntroHint" xml:space="preserve">
+    <value>The tips of the first session show again.</value>
+  </data>
+  <data name="ReplayIntroButton" xml:space="preserve">
+    <value>Replay</value>
+  </data>
   <data name="LiveBadge" xml:space="preserve">
     <value>LIVE</value>
   </data>
