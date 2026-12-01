@@ -164,6 +164,15 @@
                             </StackPanel>
                         </Grid>
                         <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="6">
+                            <!-- Live streaming (#141): scanning waits for the stream to end, unless Settings allow it. -->
+                            <Border Classes="live" Margin="0,0,6,0" IsVisible="{Binding IsLive}" ToolTip.Tip="{Binding LiveTip}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Ellipse Width="8" Height="8" Fill="White" VerticalAlignment="Center" />
+                                    <TextBlock FontSize="12" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"
+                                               Text="{res:Tr LiveBadge}" />
+                                    <TextBlock FontSize="12" Foreground="White" VerticalAlignment="Center" Text="{Binding LiveText}" />
+                                </StackPanel>
+                            </Border>
                             <!-- One-click update (spec §12): shown once the startup check finds a newer version. -->
                             <Button Classes="primary" Content="{Binding UpdateText}" ToolTip.Tip="{Binding UpdateTip}"
                                     Command="{Binding InstallUpdateCommand}" IsVisible="{Binding ShowsUpdate}" />

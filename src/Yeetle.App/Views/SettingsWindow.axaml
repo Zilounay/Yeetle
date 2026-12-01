@@ -88,6 +88,15 @@
                                 <TextBlock Classes="hint" Text="{res:Tr ExtensionsHint}" />
                                 <TextBlock Classes="problem" Text="{Binding ExtensionsProblem}"
                                            IsVisible="{Binding ExtensionsProblem, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                <!-- Scanning while live streaming (#141): off by default. -->
+                                <Grid Classes="setting" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Classes="h3" TextWrapping="Wrap" Text="{res:Tr ScanWhileLiveLabel}" />
+                                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr ScanWhileLiveHint}" />
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding ScanWhileLive}"
+                                                  AutomationProperties.Name="{res:Tr ScanWhileLiveLabel}" />
+                                </Grid>
                             </StackPanel>
                         </Border>
 

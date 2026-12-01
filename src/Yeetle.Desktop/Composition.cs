@@ -61,7 +61,7 @@ internal static class Composition
             .AddSingleton<IShell, WindowsShell>()
             .AddSingleton<ILibraryStore, SqliteLibraryStore>()
             .AddSingleton<IClipFiles, FileSystemClipFiles>()
-            .AddSingleton<IRecorderCheck, ObsRecorderCheck>()
+            .AddSingleton<ILiveCheck, ObsLiveCheck>()
             .AddSingleton<ISessionStore, SqliteSessionStore>()
             .AddSingleton<SqliteTagStore>()
             .AddSingleton<IExplorerStore, SqliteExplorerStore>()

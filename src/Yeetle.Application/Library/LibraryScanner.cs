@@ -7,7 +7,7 @@ namespace Yeetle.Application.Library;
 // Reconciles the database with the source folders (spec §4). One scan runs at a time; it reads
 // the folders and never writes to them.
 public sealed class LibraryScanner(
-    ILibraryStore store, IClipFiles files, IRecorderCheck recorder, LibrarySettings settings, TimeProvider clock, ILog log)
+    ILibraryStore store, IClipFiles files, ILiveCheck live, LibrarySettings settings, TimeProvider clock, ILog log)
 {
     // A file changed more recently than this may still be being written.
     public static readonly TimeSpan StillWritingWindow = TimeSpan.FromSeconds(10);
@@ -16,17 +16,22 @@ public sealed class LibraryScanner(
 
     public Task<ScanReport> ScanAsync(CancellationToken cancellationToken = default) => Run(() =>
     {
-        var recording = recorder.IsRecorderRunning();
+        // Paused while live streaming, unless the user allows it (#141).
+        if (!settings.ScanWhileLive && live.IsLive())
+        {
+            log.Info("Scan paused: live streaming.");
+            return ScanReport.Empty with { PausedWhileLive = true };
+        }
         return store.Folders()
             .Where(f => f.Status != FolderStatus.Hidden)
-            .Aggregate(ScanReport.Empty, (report, folder) => report.Plus(ScanFolder(folder, choice: null, recording)));
+            .Aggregate(ScanReport.Empty, (report, folder) => report.Plus(ScanFolder(folder, choice: null)));
     }, cancellationToken);
 
     // Imports a first-scanned folder the way the user chose.
     public Task<ScanReport> CompleteFirstScanAsync(long folderId, FirstScanChoice choice) => Run(() =>
     {
         var folder = store.Folders().Single(f => f.Id == folderId);
-        return ScanFolder(folder, choice, recorder.IsRecorderRunning());
+        return ScanFolder(folder, choice);
     }, CancellationToken.None);
 
     // File operations run between scans, so a scan never sees a file halfway through a rename.
@@ -45,7 +50,7 @@ public sealed class LibraryScanner(
         }
     }
 
-    private ScanReport ScanFolder(SourceFolder folder, FirstScanChoice? choice, bool recording)
+    private ScanReport ScanFolder(SourceFolder folder, FirstScanChoice? choice)
     {
         if (!files.FolderExists(folder.Path))
         {
@@ -72,7 +77,7 @@ public sealed class LibraryScanner(
         var known = store.ClipsIn(folder.Id).ToDictionary(c => c.RelativePath, StringComparer.OrdinalIgnoreCase);
         var now = clock.GetLocalNow().DateTime;
         var fresh = onDisk.Where(f => !known.ContainsKey(f.RelativePath)).ToList();
-        var ready = fresh.Where(f => !recording && now - f.ModifiedAt >= StillWritingWindow).ToList();
+        var ready = fresh.Where(f => now - f.ModifiedAt >= StillWritingWindow).ToList();
         var stillRecording = fresh.Count - ready.Count;
 
         if (!folder.FirstScanDone && choice is null && ready.Count > 0)

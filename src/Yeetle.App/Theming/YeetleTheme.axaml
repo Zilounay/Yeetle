@@ -683,6 +683,37 @@
             </Animation>
         </Style.Animations>
     </Style>
+    <!-- The Live badge of the top bar (#141): red, glowing, pulsing slowly while the user streams. -->
+    <Style Selector="Border.live">
+        <Setter Property="Background" Value="#E5383B" />
+        <Setter Property="CornerRadius" Value="999" />
+        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="BoxShadow" Value="0 0 14 2 #99E5383B" />
+        <Style.Animations>
+            <!-- Slow, like breathing: it says "live", it does not ask for attention. -->
+            <Animation Duration="0:0:2.2" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+                <KeyFrame Cue="0%">
+                    <Setter Property="Opacity" Value="0.7" />
+                </KeyFrame>
+                <KeyFrame Cue="100%">
+                    <Setter Property="Opacity" Value="1" />
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+    <Style Selector=":is(Window).reduceMotion Border.live">
+        <Style.Animations>
+            <Animation Duration="0:0:1" IterationCount="1">
+                <KeyFrame Cue="0%">
+                    <Setter Property="Opacity" Value="1" />
+                </KeyFrame>
+                <KeyFrame Cue="100%">
+                    <Setter Property="Opacity" Value="1" />
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
     <!-- A thin bar for work that runs while the page stays usable (#78). It fades in only after a
          moment, so quick work does not flash it. Shown by the "on" class. -->
     <Style Selector="ProgressBar.busy">

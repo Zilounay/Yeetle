@@ -16,7 +16,8 @@ public class ScannerTests : IDisposable
     private readonly TestDataFolder _data = new();
     private readonly string _clips;
     private readonly SqliteLibraryStore _store;
-    private readonly FakeRecorder _recorder = new();
+    private readonly FakeLive _live = new();
+    private readonly LibrarySettings _library = new();
     private readonly LibraryScanner _scanner;
     private readonly SourceFolders _folders;
 
@@ -26,7 +27,7 @@ public class ScannerTests : IDisposable
         _clips = Path.Combine(_data.Paths.Root, "Clips");
         Directory.CreateDirectory(_clips);
         _store = new SqliteLibraryStore(_data.Connections);
-        _scanner = new LibraryScanner(_store, new FileSystemClipFiles(), _recorder, new LibrarySettings(), _data.Clock, _data.Log);
+        _scanner = new LibraryScanner(_store, new FileSystemClipFiles(), _live, _library, _data.Clock, _data.Log);
         _folders = new SourceFolders(_store, _data.Clock);
         _data.Clock.Now = new DateTimeOffset(Recorded.AddDays(1), TimeSpan.Zero);
     }
@@ -145,14 +146,30 @@ public class ScannerTests : IDisposable
     }
 
     [Fact]
-    public async Task New_files_wait_while_obs_is_running()
+    public async Task Scanning_pauses_while_live()
     {
         await AddFolder();
         AddFile("a.mp4");
-        _recorder.Running = true;
+        _live.Live = true;
 
-        Assert.Equal(1, (await _scanner.ScanAsync(TestContext.Current.CancellationToken)).StillRecording);
+        Assert.True((await _scanner.ScanAsync(TestContext.Current.CancellationToken)).PausedWhileLive);
         Assert.Empty(Clips());
+
+        _live.Live = false;
+        await _scanner.ScanAsync(TestContext.Current.CancellationToken);
+        Assert.Single(Clips());
+    }
+
+    [Fact]
+    public async Task Scan_while_live_brings_clips_in_during_the_stream()
+    {
+        await AddFolder();
+        AddFile("a.mp4");
+        _live.Live = true;
+        _library.ScanWhileLive = true;
+
+        Assert.False((await _scanner.ScanAsync(TestContext.Current.CancellationToken)).PausedWhileLive);
+        Assert.Single(Clips());
     }
 
     [Fact]
@@ -267,10 +284,10 @@ public class ScannerTests : IDisposable
         Assert.NotNull(await scheduler.RequestAsync(ScanTrigger.Focus));
     }
 
-    private sealed class FakeRecorder : IRecorderCheck
+    private sealed class FakeLive : ILiveCheck
     {
-        public bool Running { get; set; }
+        public bool Live { get; set; }
 
-        public bool IsRecorderRunning() => Running;
+        public bool IsLive() => Live;
     }
 }
