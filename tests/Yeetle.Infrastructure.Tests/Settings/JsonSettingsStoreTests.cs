@@ -117,7 +117,7 @@ public sealed class JsonSettingsStoreTests : IDisposable
         Assert.True(values.Player.PrepareNeighbours);
         Assert.True(values.Review.StickyTags);
         Assert.True(values.General.CheckForUpdatesAtStartup);
-        Assert.Equal([Domain.Clips.Decision.Kept], values.LibraryView.DefaultDecisions);
+        Assert.Equal([Domain.Clips.Decision.New, Domain.Clips.Decision.Kept, Domain.Clips.Decision.Yeeted], values.LibraryView.DefaultDecisions);
         Assert.Null(values.LibraryView.LastUsed);
     }
 
