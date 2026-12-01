@@ -42,7 +42,7 @@ The player's interface is `IClipPlayer` in `Yeetle.Application/Playback`; `Yeetl
 
 ## Workflow
 
-- **What's next.** When ZiL asks what's on the plate, what to do today or what's next, start with the open issues labelled `next up`: an epic first, then its sub-issues in the epic's build order, saying which are blocked by which. Then mention anything else open that he named recently. Remove the label from an issue when it closes.
+- **What's next.** When ZiL asks what's on the plate, what to do today or what's next, start with the open issues labelled `next up`, those also labelled `priority: high` first: an epic first, then its sub-issues in the epic's build order, saying which are blocked by which. Then mention anything else open that he named recently. Remove the label from an issue when it closes.
 - Every change belongs to a GitHub issue. Branch name: `issue-<number>-short-description`. Reference the issue in commits; use `Fixes #<number>` in the pull request that completes it.
 - Before committing: `dotnet build` with no warnings, `dotnet test` green. New domain rules come with tests.
 - Keep pull requests to one issue. If the spec has to change, update `docs/SPEC.md` in the same pull request and say so in its description.
