@@ -41,3 +41,10 @@ public interface ILiveCheck
 {
     bool IsLive();
 }
+
+// OBS is streaming, recording or holding a replay buffer (#125, #126): clips may still be coming.
+// When it stops and clips are waiting, Yeetle offers to review them.
+public interface IObsActivity
+{
+    bool IsCapturing();
+}

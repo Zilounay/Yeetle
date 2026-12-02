@@ -88,6 +88,16 @@
                                 <TextBlock Classes="hint" Text="{res:Tr ExtensionsHint}" />
                                 <TextBlock Classes="problem" Text="{Binding ExtensionsProblem}"
                                            IsVisible="{Binding ExtensionsProblem, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                <!-- Pre-tagging (#127, #130): on by default; the ⓘ says how it works. -->
+                                <Grid Classes="setting" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <TextBlock Classes="h3" TextWrapping="Wrap" Text="{res:Tr PreTagLabel}" />
+                                        <TextBlock Classes="hint" FontSize="15" VerticalAlignment="Center" Text="ⓘ"
+                                                   ToolTip.Tip="{res:Tr PreTagInfo}" AutomationProperties.Name="{res:Tr PreTagInfo}" />
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding PreTagClips}"
+                                                  AutomationProperties.Name="{res:Tr PreTagLabel}" />
+                                </Grid>
                                 <!-- Scanning while live streaming (#141): off by default. -->
                                 <Grid Classes="setting" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
                                     <StackPanel Spacing="2">
@@ -386,6 +396,25 @@
                                     <TextBlock Classes="h3" VerticalAlignment="Center" Text="{res:Tr CheckAtStartupLabel}" />
                                     <ToggleSwitch Grid.Column="1" IsChecked="{Binding CheckAtStartup}"
                                                   AutomationProperties.Name="{res:Tr CheckAtStartupLabel}" />
+                                </Grid>
+                                <!-- Yeetle in the background (#125): both off until the user turns them on. -->
+                                <Border Height="1" Background="{StaticResource YtLineBrush}" />
+                                <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Classes="h3" TextWrapping="Wrap" Text="{res:Tr RunInBackgroundLabel}" />
+                                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr RunInBackgroundHint}" />
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding RunInBackground}"
+                                                  AutomationProperties.Name="{res:Tr RunInBackgroundLabel}" />
+                                </Grid>
+                                <Border Height="1" Background="{StaticResource YtLineBrush}" />
+                                <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Classes="h3" TextWrapping="Wrap" Text="{res:Tr StartWithWindowsLabel}" />
+                                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr StartWithWindowsHint}" />
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding StartWithWindowsOn}"
+                                                  AutomationProperties.Name="{res:Tr StartWithWindowsLabel}" />
                                 </Grid>
                                 <Border Height="1" Background="{StaticResource YtLineBrush}" IsVisible="{Binding ShowsIntro}" />
                                 <!-- The intro tips again (#108); the setup itself is not replayed. Hidden while

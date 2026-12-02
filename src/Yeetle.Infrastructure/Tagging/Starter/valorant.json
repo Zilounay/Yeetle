@@ -9,6 +9,7 @@
       "tags": [
         {
           "tag": "Valorant",
+          "detect": { "programs": ["VALORANT-Win64-Shipping.exe"], "names": ["VAL"] },
           "boxes": [
             {
               "box": "Map",

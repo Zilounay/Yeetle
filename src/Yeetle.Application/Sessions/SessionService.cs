@@ -35,6 +35,7 @@ public sealed class SessionService(
             clips.Select(c => new ClipReview(c.Id, Domain.Clips.Decision.New, c.Tags, [], Visited: false)
             {
                 Markers = c.Markers,
+                Auto = c.Auto,
             }), position: 0)
         {
             Clock = () => Now,

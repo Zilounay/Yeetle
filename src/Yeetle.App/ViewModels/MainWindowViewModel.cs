@@ -50,6 +50,24 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     private readonly ILiveCheck _live;
     private readonly DispatcherTimer _liveTimer;
     private bool _checkingLive;
+    private bool _wasCapturing;
+    private readonly IObsActivity _activity;
+    private readonly IFolderWatcher _watcher;
+    private readonly DispatcherTimer _gamesTimer;
+
+    // Clips are waiting after OBS stopped (#125): the window offers to review them, once per evening.
+    public event EventHandler<int>? ReviewReady;
+
+    private async Task OfferReviewAsync()
+    {
+        await Session.RefreshHomeAsync();
+        if (!Session.IsActive && Session.NewCount > 0)
+            ReviewReady?.Invoke(this, Session.NewCount);
+    }
+
+    // Watches the source folders, so clips come in while Yeetle sits in the background (#125).
+    private async Task WatchFoldersAsync() =>
+        _watcher.Watch(await _folders.ListAsync(), _settings.Values.Library.VideoExtensions);
 
     // The user is live streaming (#141): the badge shows, and scanning waits unless allowed.
     [ObservableProperty]
@@ -67,12 +85,17 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         _checkingLive = true;
         try
         {
-            var live = await Task.Run(_live.IsLive);
+            var (live, capturing) = await Task.Run(() => (_live.IsLive(), _activity.IsCapturing()));
             var ended = IsLive && !live;
+            var stopped = _wasCapturing && !capturing;
             IsLive = live;
+            _wasCapturing = capturing;
             // The stream is over: what came in meanwhile is scanned now.
-            if (ended)
+            if (ended || stopped)
                 await _scans.RequestAsync(ScanTrigger.Rescan);
+            // OBS stopped streaming, recording or its replay buffer (#126): the evening's clips are in.
+            if (stopped)
+                await OfferReviewAsync();
         }
         finally
         {
@@ -92,8 +115,17 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     public MainWindowViewModel(PlayerViewModel player, SessionViewModel session, ExplorerViewModel explorer,
         EditorViewModel editor, ScanScheduler scans, IDialogs dialogs, LoadedSettings settings, FileOperations files,
         ClipDurations durations, ClipLibrary library, UpdateChecker updates, SettingsService settingsService, LibraryLinks links,
-        SourceFolders folders, ILiveCheck live)
+        SourceFolders folders, ILiveCheck live, IObsActivity activity, IFolderWatcher watcher, GameActivity games)
     {
+        // Which games run, noted every half minute off the UI thread, for pre-tagging (#127).
+        _ = Task.Run(games.Tidy);
+        _gamesTimer = new DispatcherTimer { Interval = GameActivity.Interval };
+        _gamesTimer.Tick += (_, _) => _ = Task.Run(games.Sample);
+        _gamesTimer.Start();
+        _activity = activity;
+        _watcher = watcher;
+        // New videos in a source folder: a scan, once things are quiet (#125).
+        watcher.NewFiles += (_, _) => Dispatcher.UIThread.Post(() => _ = scans.RequestAsync(ScanTrigger.Rescan));
         _folders = folders;
         _live = live;
         // Whether the user is live streaming, looked at every few seconds off the UI thread (#141).
@@ -553,6 +585,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         ScanSummary = ScanNotice.Describe(report);
         // Durations of new clips are read in the background (spec §4).
         _ = _durations.FillMissingAsync();
+        _ = WatchFoldersAsync();
         if (!_inSetup)
             foreach (var pending in report.PendingFirstScans.Where(p => !_answered.Contains(p.Folder.Id) && _queued.Add(p.Folder.Id)))
                 _questions.Enqueue(pending);

@@ -57,6 +57,9 @@ public sealed class LibrarySettings
     // Scan while live streaming (#141): off by default, so a stream never shares the disk with Yeetle.
     // On, clips come in during the stream and are ready when it ends.
     public bool ScanWhileLive { get; set; }
+
+    // Pre-tagging (#127, #130): new clips get their game's tag before the user sees them. On by default.
+    public bool PreTagClips { get; set; } = true;
 }
 
 // Defaults from spec §11.
@@ -100,6 +103,10 @@ public sealed class GeneralSettings
 
     // The version answered "Skip this version" at startup: it is not offered again (spec §12).
     public string? SkippedUpdateVersion { get; set; }
+
+    // Closing the window leaves Yeetle in the notification area, watching for clips (#125). On by default
+    // (ZiL, 2026-12-02): it also notes which games run, for pre-tagging. The first-start setup asks.
+    public bool RunInBackground { get; set; } = true;
 }
 
 // The starter games whose tags are imported (spec §6, #104).

@@ -11,6 +11,9 @@ public sealed record SessionClip(ClipId Id, string FullPath, DateTime RecordedAt
 {
     public ImmutableList<Marker> Markers { get; init; } = [];
 
+    // The tags Yeetle pre-applied (#127), among Tags.
+    public ImmutableHashSet<TagId> Auto { get; init; } = [];
+
     public string FileName => Path.GetFileName(FullPath);
 }
 

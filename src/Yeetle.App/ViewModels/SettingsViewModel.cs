@@ -93,6 +93,10 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     private bool _scanWhileLive;
 
+    // Library: pre-tagging of new clips (#127, #130).
+    [ObservableProperty]
+    private bool _preTagClips;
+
     // Review
     [ObservableProperty]
     private bool _stickyTags;
@@ -156,13 +160,23 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     private bool _checkAtStartup;
 
+    // Yeetle in the background (#125). Start with Windows lives in Windows' Run key, not in settings.json.
+    private readonly IStartWithWindows _startWithWindows;
+
+    [ObservableProperty]
+    private bool _runInBackground;
+
+    [ObservableProperty]
+    private bool _startWithWindowsOn;
+
     [ObservableProperty]
     private string _updateResult = string.Empty;
 
     public SettingsViewModel(SettingsService settings, IDialogs dialogs, ScanScheduler scans, ExplorerViewModel explorer,
         MainWindowViewModel main, IBackups backups, IShell shell, IAppRestart restart, IDatabaseStartup database,
-        HotkeysViewModel hotkeys)
+        HotkeysViewModel hotkeys, IStartWithWindows startWithWindows)
     {
+        _startWithWindows = startWithWindows;
         Hotkeys = hotkeys;
         _settings = settings;
         _dialogs = dialogs;
@@ -358,6 +372,7 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
         PrepareNeighbours = values.Player.PrepareNeighbours;
         StickyTags = values.Review.StickyTags;
         ScanWhileLive = values.Library.ScanWhileLive;
+        PreTagClips = values.Library.PreTagClips;
         MarkerOffsetSeconds = (decimal)values.Review.MarkerOffsetSeconds;
         var view = values.LibraryView;
         (DefaultKept, DefaultNew, DefaultYeeted) = (view.DefaultDecisions.Contains(Decision.Kept),
@@ -370,6 +385,8 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
         DailyBackups = values.Backups.DailyCount;
         SafetyBackups = values.Backups.SafetyCount;
         CheckAtStartup = values.General.CheckForUpdatesAtStartup;
+        RunInBackground = values.General.RunInBackground;
+        StartWithWindowsOn = _startWithWindows.IsOn;
         AnimatedBackground = values.Appearance.AnimatedBackground;
         ReduceMotion = values.Appearance.ReduceMotion;
         _filling = false;
@@ -404,6 +421,9 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
             case nameof(PrepareNeighbours):
                 _ = _settings.ChangeAsync(s => s.Player.PrepareNeighbours = PrepareNeighbours);
                 break;
+            case nameof(PreTagClips):
+                _ = _settings.ChangeAsync(s => s.Library.PreTagClips = PreTagClips);
+                break;
             case nameof(ScanWhileLive):
                 _ = _settings.ChangeAsync(s => s.Library.ScanWhileLive = ScanWhileLive);
                 break;
@@ -425,6 +445,12 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
                 break;
             case nameof(SafetyBackups):
                 _ = _settings.ChangeAsync(s => s.Backups.SafetyCount = (int)SafetyBackups);
+                break;
+            case nameof(RunInBackground):
+                _ = _settings.ChangeAsync(s => s.General.RunInBackground = RunInBackground);
+                break;
+            case nameof(StartWithWindowsOn):
+                _startWithWindows.Set(StartWithWindowsOn);
                 break;
             case nameof(CheckAtStartup):
                 _ = _settings.ChangeAsync(s => s.General.CheckForUpdatesAtStartup = CheckAtStartup);

@@ -9,6 +9,7 @@
       "tags": [
         {
           "tag": "Arc Raiders",
+          "detect": { "programs": ["PioneerGame.exe"], "names": ["ARC Raiders", "ArcRaiders"] },
           "boxes": [
             {
               "box": "Map",

@@ -18,6 +18,10 @@ public sealed record ClipReview(
 
     // When it was last decided or skipped in this session; null while not left yet (#72).
     public DateTime? ReviewedAt { get; init; }
+
+    // Tags pre-applied by Yeetle before the session (#127): shown like carried-over ones, removable
+    // in one click, confirmed by Keep.
+    public ImmutableHashSet<TagId> Auto { get; init; } = [];
 }
 
 public enum KeepOutcome
@@ -148,6 +152,7 @@ public sealed class ReviewSession
         {
             Tags = c.Tags.Intersect(known),
             CarriedOver = c.CarriedOver.Intersect(known),
+            Auto = c.Auto.Intersect(known),
         });
     }
 
@@ -174,12 +179,18 @@ public sealed class ReviewSession
         if (tags.SetEquals(current.Tags))
             return;
         SaveUndo();
-        _clips = _clips.SetItem(Position, current with { Tags = tags, CarriedOver = current.CarriedOver.Intersect(tags) });
+        _clips = _clips.SetItem(Position, current with
+        {
+            Tags = tags,
+            CarriedOver = current.CarriedOver.Intersect(tags),
+            Auto = current.Auto.Intersect(tags),
+        });
         _requiredWarningShown = false;
     }
 
     // The first time a clip is reached with no tags, it gets the tags of the clip just left, unless
-    // sticky tags are off.
+    // sticky tags are off. A clip pre-tagged by Yeetle (#127) and nothing else gets them too when the
+    // clip just left has its pre-applied tags (the same game); from another game, nothing carries over.
     private void MoveNext()
     {
         var left = _clips[Position];
@@ -188,8 +199,9 @@ public sealed class ReviewSession
         if (IsAtEnd || _clips[Position].Visited)
             return;
         var next = _clips[Position];
-        _clips = _clips.SetItem(Position, next.Tags.IsEmpty && CarryTags()
-            ? next with { Tags = left.Tags, CarriedOver = left.Tags, Visited = true }
+        var onlyAuto = next.Tags.SetEquals(next.Auto);
+        _clips = _clips.SetItem(Position, onlyAuto && CarryTags() && next.Auto.IsSubsetOf(left.Tags)
+            ? next with { Tags = left.Tags.Union(next.Auto), CarriedOver = left.Tags.Except(next.Auto), Visited = true }
             : next with { Visited = true });
     }
 

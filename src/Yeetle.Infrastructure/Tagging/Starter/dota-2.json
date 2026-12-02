@@ -9,6 +9,7 @@
       "tags": [
         {
           "tag": "Dota 2",
+          "detect": { "programs": ["dota2.exe"], "names": ["Dota", "Dota2"] },
           "boxes": [
             {
               "box": "Hero",

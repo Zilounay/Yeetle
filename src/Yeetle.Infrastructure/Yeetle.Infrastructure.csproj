@@ -9,6 +9,7 @@
     <EmbeddedResource Include="Migrations\*.sql" />
     <!-- Named by file name, so a game is found by its id (#104). -->
     <EmbeddedResource Include="Tagging\Starter\*.json;Tagging\Starter\*.txt" LogicalName="$(RootNamespace).Starter.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Tagging\known-games.json" LogicalName="$(RootNamespace).KnownGames.json" />
   </ItemGroup>
 
   <ItemGroup>

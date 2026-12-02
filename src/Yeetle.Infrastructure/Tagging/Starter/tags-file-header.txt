@@ -12,4 +12,7 @@
 //   "pick" is "one" or "many" (default "many"), "required" is true or false (default false).
 // - A tag is a name in quotes, or { "tag": "Rifle", "tags": [ ... ], "boxes": [ ... ] } when it
 //   holds tags directly ("tags", picked freely) or boxes of its own ("boxes").
+// - A game tag may also say how Yeetle recognizes it, to tag your clips with their game:
+//   "detect": { "programs": ["cs2.exe"], "names": ["CS2"] } (its program files, and other names it
+//   goes by in folders, file names and OBS scenes).
 // - Lines starting with // are notes and are ignored. A comma after the last item is allowed.

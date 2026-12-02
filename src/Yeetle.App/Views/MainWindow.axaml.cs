@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Yeetle.App.Input;
+using Yeetle.App.Services;
 using Yeetle.App.ViewModels;
 
 namespace Yeetle.App.Views;
@@ -17,6 +18,17 @@ public partial class MainWindow : Window
         {
             if (ViewModel is not { } viewModel)
                 return;
+            // Clips waiting after OBS stopped (#125): a notification, unless Yeetle is in front already.
+            viewModel.ReviewReady += (_, clips) =>
+            {
+                if (IsVisible && IsActive)
+                    return;
+                new ReviewReadyWindow(clips, () =>
+                {
+                    BackgroundMode.Instance.Open();
+                    viewModel.ShowSessionCommand.Execute(null);
+                }).Show();
+            };
             var overlay = new VideoOverlayWindow { DataContext = viewModel };
             // The controls window only shows with the controls: the app starts on the home page, where
             // there is no video to lay them over.
@@ -40,6 +52,16 @@ public partial class MainWindow : Window
     {
         if (ViewModel is not { } viewModel)
             return;
+        // In the background (#125): the window hides, a running session pauses, Yeetle keeps watching.
+        var background = BackgroundMode.Instance;
+        if (background.KeepsRunning && !background.IsQuitting)
+        {
+            e.Cancel = true;
+            if (viewModel.Session.IsActive)
+                await viewModel.ConfirmCloseAsync();
+            Hide();
+            return;
+        }
         if (!_closeConfirmed && viewModel.Session.IsActive)
         {
             e.Cancel = true;

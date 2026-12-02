@@ -9,6 +9,7 @@
       "tags": [
         {
           "tag": "Wardogs",
+          "detect": { "names": ["WARDOGS"] },
           "boxes": [
             { "box": "Map", "pick": "one", "tags": ["Bakurani", "Ozeti", "Zestafona", "Sabatulo", "Jutari"] },
             {

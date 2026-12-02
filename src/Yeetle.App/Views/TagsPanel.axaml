@@ -92,6 +92,8 @@
 
             <TextBlock DockPanel.Dock="Bottom" Classes="muted" TextWrapping="Wrap"
                        Margin="0,10,0,0" Text="{res:Tr CarriedOverHint}" IsVisible="{Binding HasCarriedOver}" />
+            <TextBlock DockPanel.Dock="Bottom" Classes="muted" TextWrapping="Wrap"
+                       Margin="0,10,0,0" Text="{res:Tr AutoTagsHint}" IsVisible="{Binding HasAuto}" />
 
             <ScrollViewer>
                 <ItemsControl ItemsSource="{Binding Groups}">

@@ -22,6 +22,9 @@ public interface ITagFiles
     // The shipped games, in the order they are offered.
     IReadOnlyList<StarterGame> LoadStarterGames();
 
+    // Blocking. How each game is recognized for pre-tagging (#127): the starter files and the user's file.
+    IReadOnlyList<GameSignature> LoadGameSignatures();
+
     // Written with the starter tags first when it is missing.
     VocabularyTemplate LoadUserFile(VocabularyTemplate starter);
 

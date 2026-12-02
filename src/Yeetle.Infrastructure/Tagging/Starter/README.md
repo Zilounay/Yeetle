@@ -10,3 +10,11 @@ The tags Yeetle offers before the user makes their own (spec §6, #104).
 
 Only the games the user chose are imported. To add a game, add its file here: it is picked up by
 its name, with nothing else to change. Every `.json` here is embedded (see the `.csproj`).
+
+**Recognizing the game (#127).** A game's tag may say how Yeetle recognizes it for pre-tagging:
+`"detect": { "programs": ["cs2.exe"], "names": ["CS2"] }`. `programs` are the game's own program
+files (the running process, what OBS captures); `names` are other names it goes by in capture-app
+folders, file names and OBS scenes. Look them up (the game's install folder, official sources);
+never guess. A short name (under 4 letters) only matches a whole folder or scene name. Checked
+2026-12-02: Battlefield 6 `bf6.exe`, Arc Raiders `PioneerGame.exe`, Rob Run `ROB RUN.exe` (forum
+and guide sources); Wardogs is not out yet, so it has names only.

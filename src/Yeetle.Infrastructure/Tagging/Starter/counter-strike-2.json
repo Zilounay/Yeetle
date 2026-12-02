@@ -9,6 +9,7 @@
       "tags": [
         {
           "tag": "Counter-Strike 2",
+          "detect": { "programs": ["cs2.exe"], "names": ["CS2", "Counter Strike 2", "CS"] },
           "boxes": [
             {
               "box": "Map",
