@@ -32,6 +32,25 @@ public class GameDetectorTests
     }
 
     [Fact]
+    public void A_running_program_is_found_by_the_folder_it_is_installed_in()
+    {
+        string[] steam = ["C:", "Program Files (x86)", "Steam", "steamapps", "common", "Escape from Tarkov", "Binaries"];
+        string[] riot = ["C:", "Program Files", "Riot Games", "Arc Raiders", "Game"];
+
+        Assert.Equal(["Escape from Tarkov"], GameDetector.GamesIn(Games, [new("Unknown.exe", []) { Folders = steam }]));
+        Assert.Equal(["Arc Raiders"], GameDetector.GamesIn(Games, [new("Other.exe", []) { Folders = riot }]));
+    }
+
+    [Fact]
+    public void Publisher_and_short_folders_name_no_game()
+    {
+        var short1 = new GameSignature("R.E.P.O.", ["REPO.exe"], []);
+        IReadOnlyList<GameSignature> games = [.. Games, short1];
+
+        Assert.Empty(GameDetector.GamesIn(games, [new("tool.exe", []) { Folders = ["C:", "dev", "repo", "Riot Games", "bin"] }]));
+    }
+
+    [Fact]
     public void The_game_running_when_the_clip_was_recorded_names_it() =>
         Assert.Equal("Counter-Strike 2", Detect(running: ["Counter-Strike 2"]));
 

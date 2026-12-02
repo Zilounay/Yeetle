@@ -7,7 +7,12 @@ public sealed record GameSignature(string Game, IReadOnlyList<string> Programs, 
 // A program running on the PC: its file ("PioneerGame.exe") and the name Windows shows for it in
 // Task Manager, its description ("ARC Raiders"). Window titles are not used: a browser tab titled
 // "Escape from Tarkov wiki" is not the game.
-public sealed record RunningApp(string Program, IReadOnlyList<string> DisplayNames);
+public sealed record RunningApp(string Program, IReadOnlyList<string> DisplayNames)
+{
+    // The folders of the program's path, e.g. ["C:", "Program Files (x86)", "Steam", "steamapps", "common",
+    // "Arc Raiders", "PioneerGame", "Binaries", "Win64"]: games install in a folder named after them.
+    public IReadOnlyList<string> Folders { get; init; } = [];
+}
 
 // What is known about the moment a clip was recorded. RunningGames are the games seen running then
 // (Yeetle notes them while it runs, and looks again for a clip that has just landed); the OBS parts
@@ -29,6 +34,10 @@ public static class GameDetector
     // "Escape From Tarkov 2026.01.01…"); shorter ones ("CS2")
     // must be the whole text.
     private const int MinPartialLength = 4;
+
+    // A folder name must be at least this long to name a game: shorter ones ("repo", "rust", "peak") are
+    // too common in other programs' paths.
+    private const int MinFolderLength = 5;
 
     public static string? Detect(IReadOnlyList<GameSignature> games, GameEvidence evidence)
     {
@@ -58,6 +67,7 @@ public static class GameDetector
     {
         var found = ByPrograms(games, apps.Select(a => a.Program).ToList());
         found.UnionWith(ByText(games, apps.SelectMany(a => a.DisplayNames).ToList()));
+        found.UnionWith(ByFolders(games, apps.SelectMany(a => a.Folders).ToHashSet()));
         return found;
     }
 
@@ -70,6 +80,16 @@ public static class GameDetector
         var running = programs.Select(ProgramName).ToHashSet(StringComparer.OrdinalIgnoreCase);
         return games.Where(g => g.Programs.Any(p => running.Contains(ProgramName(p))))
             .Select(g => g.Game).ToHashSet(StringComparer.OrdinalIgnoreCase);
+    }
+
+    // A folder of a running program's path that is exactly a game's name: "steamappsmmonArc Raiders",
+    // "Riot Gameseague of legends", "d:gamesscape from Tarkov". Exact only, so a publisher's folder
+    // ("Riot Games") or an engine's ("Binaries") never matches, and short names are left out: a folder
+    // "repo" or "rust" in a developer's path is not R.E.P.O. or Rust.
+    private static HashSet<string> ByFolders(IReadOnlyList<GameSignature> games, IReadOnlySet<string> folders)
+    {
+        var normalized = folders.Select(Normalize).Where(f => f.Length >= MinFolderLength).ToHashSet();
+        return games.Where(g => NamesOf(g).Any(normalized.Contains)).Select(g => g.Game).ToHashSet(StringComparer.OrdinalIgnoreCase);
     }
 
     // A folder of the path that is the game's name (ShadowPlay, Medal, AMD), or a file name that

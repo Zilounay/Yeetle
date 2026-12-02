@@ -6,7 +6,8 @@ using Yeetle.Domain.Tagging;
 namespace Yeetle.Infrastructure.Clips;
 
 // The programs running now (#127): each one's file ("PioneerGame.exe") and, for programs with a
-// window, the description Task Manager shows ("ARC Raiders"). Nothing is kept.
+// window, the description Task Manager shows ("ARC Raiders") and the folders of its path
+// ("…\steamapps\common\Arc Raiders\PioneerGame\Binaries\Win64"). Nothing is kept.
 public sealed class RunningApps : IRunningApps
 {
     private const string ProgramExtension = ".exe";
@@ -16,7 +17,7 @@ public sealed class RunningApps : IRunningApps
         var processes = Process.GetProcesses();
         try
         {
-            return processes.Select(p => new RunningApp(p.ProcessName + ProgramExtension, Description(p))).ToList();
+            return processes.Select(Describe).ToList();
         }
         finally
         {
@@ -26,18 +27,30 @@ public sealed class RunningApps : IRunningApps
     }
 
     // Only programs with a window, like games: reading every process's file is slower, and services
-    // never are games. Some processes (protected, elevated, anti-cheat) cannot be read: no description.
-    private static IReadOnlyList<string> Description(Process process)
+    // never are games. Some processes (protected, elevated, anti-cheat) cannot be read: the file name
+    // alone then.
+    private static RunningApp Describe(Process process)
     {
+        var program = process.ProcessName + ProgramExtension;
         try
         {
-            if (process.MainWindowHandle == IntPtr.Zero)
-                return [];
-            return process.MainModule?.FileVersionInfo.FileDescription is { Length: > 0 } description ? [description] : [];
+            if (process.MainWindowHandle == IntPtr.Zero || process.MainModule is not { } module)
+                return new RunningApp(program, []);
+            var description = module.FileVersionInfo.FileDescription;
+            return new RunningApp(program, description is { Length: > 0 } ? [description] : [])
+            {
+                Folders = Folders(module.FileName),
+            };
         }
         catch (Exception e) when (e is Win32Exception or InvalidOperationException or NotSupportedException or UnauthorizedAccessException)
         {
-            return [];
+            return new RunningApp(program, []);
         }
     }
+
+    // The folders a program sits in, from the drive down.
+    public static IReadOnlyList<string> Folders(string path) =>
+        Path.GetDirectoryName(path) is { } folder
+            ? folder.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries)
+            : [];
 }
