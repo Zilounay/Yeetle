@@ -5,6 +5,7 @@ using Yeetle.App.Resources;
 using Yeetle.App.Services;
 using Yeetle.Application.Library;
 using Yeetle.Application.Settings;
+using Yeetle.Application.Statistics;
 using Yeetle.Application.Tagging;
 using Yeetle.Domain.Tagging;
 
@@ -94,8 +95,10 @@ public sealed partial class SetupViewModel : ViewModelBase
     private bool? _preTagAnswer;
 
     public SetupViewModel(SettingsService settings, SourceFolders folders, RecordingFolderFinder finder, TagFileImport tagFiles,
-        TagManager tagManager, IFolderPicker picker, IStartWithWindows startWithWindows, GameActivity activity, IPreTagStore preTags)
+        TagManager tagManager, IFolderPicker picker, IStartWithWindows startWithWindows, GameActivity activity, IPreTagStore preTags,
+        IYeetleServer server)
     {
+        TellsStatistics = server.IsSetUp;
         _activity = activity;
         _preTags = preTags;
         _settings = settings;
@@ -118,6 +121,9 @@ public sealed partial class SetupViewModel : ViewModelBase
     public ObservableCollection<SetupGameItem> Games { get; } = [];
 
     public IReadOnlyList<SetupDot> Dots { get; } = Enum.GetValues<SetupStep>().Select(_ => new SetupDot()).ToList();
+
+    // The notice about usage statistics shows on the last screen, once there is a server to send them to.
+    public bool TellsStatistics { get; }
 
     public bool HasNoFolders => !IsSearching && Folders.Count == 0;
 
@@ -212,6 +218,9 @@ public sealed partial class SetupViewModel : ViewModelBase
         }
         foreach (var folder in Folders.Where(f => f.IsChecked).ToList())
             await _folders.AddAsync(folder.Path, folder.IncludeSubfolders);
+        // The last screen said what is counted (#21).
+        if (TellsStatistics)
+            await _settings.ChangeAsync(s => s.Statistics.NoticeShown = true);
         Finish();
     }
 

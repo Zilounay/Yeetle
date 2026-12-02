@@ -101,6 +101,9 @@ public sealed class FileOperations(
         return true;
     });
 
+    // A file was deleted, renamed or given its name back; raised off the UI thread.
+    public event EventHandler<FileOperationKind>? Done;
+
     private DateTime Now => clock.GetLocalNow().DateTime;
 
     // A batch runs between scans, after a backup (spec §10).
@@ -127,7 +130,9 @@ public sealed class FileOperations(
             // The file was handled but the record stays Planned: the next start checks it again.
             log.Error($"File operation {id} could not be recorded.", e);
         }
-        if (problem is not null)
+        if (problem is null)
+            Done?.Invoke(this, kind);
+        else
             log.Info($"File operation {id} ({kind}) failed: {problem} {detail}");
         return new FileOutcome(clip, fileName, newName, problem, detail);
     }

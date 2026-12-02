@@ -135,6 +135,12 @@ public sealed class WindowDialogs(
     public Task<FirstScanChoice?> AskFirstScanAsync(PendingFirstScan pending) =>
         ShowAsync<FirstScanChoice?>(new FirstScanWindow { DataContext = new FirstScanViewModel(pending) });
 
+    public bool IsMainWindowShown =>
+        Avalonia.Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow.IsVisible: true };
+
+    public Task ShowSupportAsync(string message, Action<string> count) =>
+        ShowAsync<object>(new SupportWindow(message, count, shell.OpenLink));
+
     // Raised around every modal dialog, so the controls over the video can step aside and never
     // cover it.
     public static event EventHandler? DialogOpening;

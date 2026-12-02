@@ -10,6 +10,7 @@ using Yeetle.Application.Onboarding;
 using Yeetle.Application.Playback;
 using Yeetle.Application.Sessions;
 using Yeetle.Application.Settings;
+using Yeetle.Application.Statistics;
 using Yeetle.Application.Tagging;
 using Yeetle.Domain.Clips;
 using Yeetle.Domain.Sessions;
@@ -31,6 +32,7 @@ public sealed partial class SessionViewModel : ViewModelBase
     private readonly TagManager _tagManager;
     private readonly FileOperations _files;
     private readonly SourceFolders _folders;
+    private readonly UsageStatistics _statistics;
     private ActiveSession? _session;
     private int _stripCentre;
 
@@ -94,8 +96,9 @@ public sealed partial class SessionViewModel : ViewModelBase
 
     public SessionViewModel(SessionService sessions, ClipNavigator navigator, PlayerViewModel player, IDialogs dialogs,
         TagPanelViewModel tags, MarkersPanelViewModel markers, TagManager tagManager, FileOperations files,
-        SourceFolders folders)
+        SourceFolders folders, UsageStatistics statistics)
     {
+        _statistics = statistics;
         _folders = folders;
         Markers = markers;
         _files = files;
@@ -215,6 +218,7 @@ public sealed partial class SessionViewModel : ViewModelBase
         if (_session is not null)
         {
             await _sessions.FlushJournalAsync();
+            await _statistics.SessionPausedAsync();
             await LeaveAsync();
         }
         return true;
@@ -227,10 +231,14 @@ public sealed partial class SessionViewModel : ViewModelBase
     private async Task StartAsync()
     {
         Notice = string.Empty;
+        var resumed = IsPaused;
         var session = Paused is { } paused ? await _sessions.ResumeAsync(paused) : await _sessions.StartAsync();
         Paused = null;
         if (session is not null)
+        {
+            _statistics.SessionOpened(resumed);
             Begin(session);
+        }
         else
             await RefreshHomeAsync();
     }
@@ -253,6 +261,7 @@ public sealed partial class SessionViewModel : ViewModelBase
         if (_session is null)
             return;
         await _sessions.FlushJournalAsync();
+        await _statistics.SessionPausedAsync();
         await LeaveAsync();
         Left?.Invoke(this, EventArgs.Empty);
     }
@@ -389,6 +398,10 @@ public sealed partial class SessionViewModel : ViewModelBase
             : await DiscardAsync(session.Id);
         if (!saved)
             return false;
+        if (ending == Ending.Save)
+            _ = _statistics.SessionCommittedAsync(session.Reviews, session.Catalog);
+        else
+            _statistics.SessionDiscarded();
         await LeaveAsync();
         return true;
     }

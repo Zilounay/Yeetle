@@ -25,6 +25,8 @@ public sealed class AppSettings
 
     public OnboardingSettings Onboarding { get; set; } = new();
 
+    public StatisticsSettings Statistics { get; set; } = new();
+
     // Action name to the keys that trigger it; see HotkeyDefaults for how keys are written.
     public Dictionary<string, List<string>> Hotkeys { get; set; } = HotkeyDefaults.Create();
 }
@@ -146,6 +148,29 @@ public sealed class BackupSettings
     public int DailyCount { get; set; } = 7;
 
     public int SafetyCount { get; set; } = 5;
+}
+
+// Usage statistics and the support question (#21).
+public sealed class StatisticsSettings
+{
+    // Sends the counts to Yeetle's server. On by default; one switch in Settings turns it off.
+    public bool Send { get; set; } = true;
+
+    // The user was told what is counted. Nothing is sent before that.
+    public bool NoticeShown { get; set; }
+
+    // Random, made at the first send: tells installs apart, says nothing about the user.
+    public string? InstallId { get; set; }
+
+    // The active time of a paused session, carried on when it resumes.
+    public long PausedSessionSeconds { get; set; }
+
+    public DateTime? FirstUse { get; set; }
+
+    public DateTime? SupportAskedAt { get; set; }
+
+    // How many clips were decided in all when the support question was last asked.
+    public long ClipsAtSupportAsk { get; set; }
 }
 
 // The first-time experience (#103): the setup at first start (#107) and the intro tips (#108, #109).

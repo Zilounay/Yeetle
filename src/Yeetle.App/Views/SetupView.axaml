@@ -128,6 +128,11 @@
                         <TextBlock Classes="h1" TextWrapping="Wrap" Text="{res:Tr SetupFoldersTitle}" />
                         <TextBlock Classes="hint" FontSize="15" TextWrapping="Wrap" Text="{res:Tr SetupFoldersText}" />
                     </StackPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,16,0,0" IsVisible="{Binding TellsStatistics}">
+                        <TextBlock Classes="h3" Text="{res:Tr StatsNoticeTitle}" />
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr StatsSendHint}" />
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr StatsNoticeLater}" />
+                    </StackPanel>
                     <Button DockPanel.Dock="Bottom" Classes="ghost" HorizontalAlignment="Left" Margin="0,12,0,0"
                             Content="{res:Tr SetupAddFolder}" Command="{Binding AddFolderCommand}" />
                     <ScrollViewer>

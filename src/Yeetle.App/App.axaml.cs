@@ -11,6 +11,7 @@ using Yeetle.Application.Diagnostics;
 using Yeetle.Application.Library;
 using Yeetle.Application.Onboarding;
 using Yeetle.Application.Settings;
+using Yeetle.Application.Statistics;
 using Yeetle.Application.Tagging;
 
 namespace Yeetle.App;
@@ -22,7 +23,8 @@ public sealed record AppServices(
     IAppActivation Activation,
     Func<MainWindowViewModel> CreateMainViewModel,
     Func<RecoveryViewModel> CreateRecoveryViewModel,
-    SettingsService Settings);
+    SettingsService Settings,
+    UsageStatistics Statistics);
 
 public partial class App : Avalonia.Application
 {
@@ -92,6 +94,7 @@ public partial class App : Avalonia.Application
         // so its start-up (scan, watching) runs.
         var hidden = desktop.Args?.Contains(StartupArguments.Background) == true;
         BackgroundMode.Instance.Attach(window, settings, hidden);
+        UsageClock.Start(services.Statistics, desktop, () => viewModel.Session.IsActive, hidden);
         if (hidden)
         {
             window.ShowActivated = false;

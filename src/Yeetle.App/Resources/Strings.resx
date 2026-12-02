@@ -1462,4 +1462,130 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="SetupFinish" xml:space="preserve">
     <value>Let's go</value>
   </data>
+  <data name="SettingsStatistics" xml:space="preserve">
+    <value>Your stats</value>
+  </data>
+  <data name="StatsNotReady" xml:space="preserve">
+    <value>Not enough data yet.</value>
+  </data>
+  <data name="StatsTimeTitle" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="StatsTimeSession" xml:space="preserve">
+    <value>Reviewing clips</value>
+  </data>
+  <data name="StatsTimeFocus" xml:space="preserve">
+    <value>In Yeetle, outside sessions</value>
+  </data>
+  <data name="StatsTimeOpen" xml:space="preserve">
+    <value>Open, but ignored</value>
+  </data>
+  <data name="StatsTimeTray" xml:space="preserve">
+    <value>Waiting in the tray</value>
+  </data>
+  <data name="StatsStarts" xml:space="preserve">
+    <value>Times opened</value>
+  </data>
+  <data name="StatsClipsTitle" xml:space="preserve">
+    <value>Clips</value>
+  </data>
+  <data name="StatsClipsTotal" xml:space="preserve">
+    <value>In your library</value>
+  </data>
+  <data name="StatsClipsKept" xml:space="preserve">
+    <value>Kept</value>
+  </data>
+  <data name="StatsClipsYeeted" xml:space="preserve">
+    <value>Yeeted</value>
+  </data>
+  <data name="StatsClipsNew" xml:space="preserve">
+    <value>Waiting for review</value>
+  </data>
+  <data name="StatsClipsLength" xml:space="preserve">
+    <value>Total length</value>
+  </data>
+  <data name="StatsMarkers" xml:space="preserve">
+    <value>Markers</value>
+  </data>
+  <data name="StatsSessionsTitle" xml:space="preserve">
+    <value>Sessions</value>
+  </data>
+  <data name="StatsSessionsCount" xml:space="preserve">
+    <value>Sessions finished</value>
+  </data>
+  <data name="StatsSessionsLargest" xml:space="preserve">
+    <value>Biggest session</value>
+  </data>
+  <data name="StatsSessionsAverage" xml:space="preserve">
+    <value>Clips per session, on average</value>
+  </data>
+  <data name="StatsSessionsLength" xml:space="preserve">
+    <value>Session length, on average</value>
+  </data>
+  <data name="StatsSessionsLongest" xml:space="preserve">
+    <value>Longest session</value>
+  </data>
+  <data name="StatsGamesTitle" xml:space="preserve">
+    <value>Top games</value>
+  </data>
+  <data name="StatsTagsTitle" xml:space="preserve">
+    <value>Top tags</value>
+  </data>
+  <data name="StatsMinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="StatsHoursFormat" xml:space="preserve">
+    <value>{0} h {1:00} min</value>
+  </data>
+  <data name="StatsClipsFormat" xml:space="preserve">
+    <value>{0} clips</value>
+  </data>
+  <data name="StatsTimeSince" xml:space="preserve">
+    <value>Times are counted since this version of Yeetle.</value>
+  </data>
+  <data name="StatsSendLabel" xml:space="preserve">
+    <value>Share usage statistics</value>
+  </data>
+  <data name="StatsSendHint" xml:space="preserve">
+    <value>Helps ZiL see what to improve: counts and durations of sessions, clips, tags and time in the app, the games and tags that come with Yeetle, what you click in the support question, and the Yeetle and Windows versions and language, under a random ID. Never file names, folders, videos, or tags you made.</value>
+  </data>
+  <data name="StatsNoticeTitle" xml:space="preserve">
+    <value>Usage statistics</value>
+  </data>
+  <data name="StatsNoticeOk" xml:space="preserve">
+    <value>Fine by me</value>
+  </data>
+  <data name="StatsNoticeOff" xml:space="preserve">
+    <value>Turn it off</value>
+  </data>
+  <data name="StatsNoticeLater" xml:space="preserve">
+    <value>You can change this at any time in Settings › Your stats.</value>
+  </data>
+  <data name="SupportTitle" xml:space="preserve">
+    <value>Psst…</value>
+  </data>
+  <data name="SupportClips" xml:space="preserve">
+    <value>Yeetle is 100% free. No ads. You've gone through {0} clips with it. Help me out?</value>
+  </data>
+  <data name="SupportDays" xml:space="preserve">
+    <value>Yeetle is 100% free. No ads. It's been a month or more. Help me out?</value>
+  </data>
+  <data name="SupportShare" xml:space="preserve">
+    <value>I'll tell a friend</value>
+  </data>
+  <data name="SupportCash" xml:space="preserve">
+    <value>I'd rather throw you some cash</value>
+  </data>
+  <data name="SupportNope" xml:space="preserve">
+    <value>Nope</value>
+  </data>
+  <data name="SupportShareText" xml:space="preserve">
+    <value>Send them this link, that's all it takes:</value>
+  </data>
+  <data name="SupportCopy" xml:space="preserve">
+    <value>Copy the link</value>
+  </data>
+  <data name="SupportClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
 </root>
