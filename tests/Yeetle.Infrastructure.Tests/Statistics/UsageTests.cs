@@ -1,3 +1,4 @@
+using Yeetle.Application.Feedback;
 using Yeetle.Application.Sessions;
 using Yeetle.Application.Settings;
 using Yeetle.Application.Statistics;
@@ -155,6 +156,8 @@ public class UsageTests : IDisposable
         public bool Fails { get; set; }
 
         public bool IsSetUp => true;
+
+        public Task<string> SendFeedbackAsync(FeedbackReport report, CancellationToken cancellation = default) => throw new NotSupportedException();
 
         public Task SendUsageAsync(UsageUpload upload, CancellationToken cancellation = default)
         {

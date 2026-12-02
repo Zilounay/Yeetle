@@ -3,6 +3,7 @@ using Yeetle.App.Services;
 using Yeetle.App.ViewModels;
 using Yeetle.Application.Data;
 using Yeetle.Application.Diagnostics;
+using Yeetle.Application.Feedback;
 using Yeetle.Application.Files;
 using Yeetle.Application.Library;
 using Yeetle.Application.Playback;
@@ -60,6 +61,7 @@ internal static class Composition
             .AddSingleton<GameActivity>()
             .AddSingleton<PreTagger>()
             .AddSingleton<UsageStatistics>()
+            .AddSingleton<FeedbackSender>()
             // Infrastructure
             .AddSingleton<ILog, FileLog>()
             .AddSingleton<SqliteConnectionFactory>()
@@ -104,6 +106,9 @@ internal static class Composition
             .AddTransient<SettingsViewModel>()
             .AddTransient<HotkeysViewModel>()
             .AddTransient<StatisticsViewModel>()
+            .AddTransient<ReportViewModel>()
+            .AddTransient<ContactViewModel>()
+            .AddSingleton<IClipboardText, WindowClipboard>()
             .AddSingleton<IAppRestart, DesktopRestart>()
             .AddTransient<SourceFoldersViewModel>()
             .AddSingleton<PlayerViewModel>()

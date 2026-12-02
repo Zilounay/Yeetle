@@ -1588,4 +1588,79 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="StatsSendHint" xml:space="preserve">
     <value>Helps ZiL see what to improve. Shared, under a random ID: how often and how long Yeetle is used, sessions, clips kept, yeeted and skipped, tags, markers, files deleted or renamed, the games and tags that come with Yeetle, your clicks in the support question and links, whether you used the report form, and the Yeetle and Windows versions and language. Never file names, folders, videos, or the names of tags and games you made.</value>
   </data>
+  <data name="SettingsReport" xml:space="preserve">
+    <value>Report / Feedback</value>
+  </data>
+  <data name="SettingsContact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="ReportIntro" xml:space="preserve">
+    <value>Something broken, annoying or missing? Tell ZiL. It becomes a public issue on GitHub, so leave out anything private.</value>
+  </data>
+  <data name="ReportKindLabel" xml:space="preserve">
+    <value>What is it?</value>
+  </data>
+  <data name="ReportBug" xml:space="preserve">
+    <value>A bug</value>
+  </data>
+  <data name="ReportIdea" xml:space="preserve">
+    <value>An idea</value>
+  </data>
+  <data name="ReportOther" xml:space="preserve">
+    <value>Something else</value>
+  </data>
+  <data name="ReportTitleLabel" xml:space="preserve">
+    <value>In a few words</value>
+  </data>
+  <data name="ReportTitleHint" xml:space="preserve">
+    <value>The volume jumps when I change clips</value>
+  </data>
+  <data name="ReportMessageLabel" xml:space="preserve">
+    <value>Tell me more</value>
+  </data>
+  <data name="ReportMessageHint" xml:space="preserve">
+    <value>What did you do, what happened, and what did you expect?</value>
+  </data>
+  <data name="ReportAttached" xml:space="preserve">
+    <value>The Yeetle and Windows versions are added to it. Nothing else is.</value>
+  </data>
+  <data name="ReportSend" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="ReportSent" xml:space="preserve">
+    <value>Sent, thank you! You can follow it here:</value>
+  </data>
+  <data name="ReportInBrowser" xml:space="preserve">
+    <value>Your report is filled in on GitHub in your browser: press Create there to send it. It needs a free GitHub account; without one, send an email instead (Contact tab).</value>
+  </data>
+  <data name="ReportPaste" xml:space="preserve">
+    <value>It was too long for the link, so it is copied: paste it (Ctrl+V) in the description on GitHub.</value>
+  </data>
+  <data name="ContactIntro" xml:space="preserve">
+    <value>Yeetle is made by ZiL. Say hi!</value>
+  </data>
+  <data name="ContactEmail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="ContactTwitter" xml:space="preserve">
+    <value>Twitter / X</value>
+  </data>
+  <data name="ContactGitHub" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="ContactIssues" xml:space="preserve">
+    <value>Issue tracker</value>
+  </data>
+  <data name="ContactReleases" xml:space="preserve">
+    <value>What's new</value>
+  </data>
+  <data name="ContactPayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="ContactSupport" xml:space="preserve">
+    <value>This app took roughly {0} hours to make, and it's free. If it saves you some time, a little support is very welcome.</value>
+  </data>
+  <data name="ContactSupportButton" xml:space="preserve">
+    <value>Support Yeetle</value>
+  </data>
 </root>

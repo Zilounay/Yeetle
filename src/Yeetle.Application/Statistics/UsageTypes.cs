@@ -1,3 +1,5 @@
+using Yeetle.Application.Feedback;
+
 namespace Yeetle.Application.Statistics;
 
 // What Yeetle is doing for the user at a moment, for the time counters (#21).
@@ -38,6 +40,10 @@ public static class UsageNames
     public const string SupportCopied = "support.copied";
     public const string SupportCash = "support.cash";
     public const string SupportNope = "support.nope";
+
+    public const string SupportContact = "support.contact";
+    public const string FeedbackSent = "feedback.sent";
+    public const string FeedbackBrowser = "feedback.browser";
 
     // Followed by a game's or tag's name: only names Yeetle itself ships, never ones the user typed.
     public const string GamePrefix = "game:";
@@ -96,6 +102,9 @@ public interface IYeetleServer
 
     // Throws HttpRequestException when the server cannot be reached or refuses.
     Task SendUsageAsync(UsageUpload upload, CancellationToken cancellation = default);
+
+    // Makes an issue on GitHub from the Report form and returns its address. Throws like the above.
+    Task<string> SendFeedbackAsync(FeedbackReport report, CancellationToken cancellation = default);
 }
 
 // The library's own numbers, for the user's dashboard (from before statistics existed too). Local

@@ -4777,5 +4777,230 @@ namespace Yeetle.App.Resources {
                 return ResourceManager.GetString("StatsSendHint", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Report / Feedback.
+        /// </summary>
+        public static string SettingsReport {
+            get {
+                return ResourceManager.GetString("SettingsReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contact.
+        /// </summary>
+        public static string SettingsContact {
+            get {
+                return ResourceManager.GetString("SettingsContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Something broken, annoying or missing? Tell ZiL. It becomes a public issue on GitHub, so leave out anything private..
+        /// </summary>
+        public static string ReportIntro {
+            get {
+                return ResourceManager.GetString("ReportIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What is it?.
+        /// </summary>
+        public static string ReportKindLabel {
+            get {
+                return ResourceManager.GetString("ReportKindLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A bug.
+        /// </summary>
+        public static string ReportBug {
+            get {
+                return ResourceManager.GetString("ReportBug", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An idea.
+        /// </summary>
+        public static string ReportIdea {
+            get {
+                return ResourceManager.GetString("ReportIdea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Something else.
+        /// </summary>
+        public static string ReportOther {
+            get {
+                return ResourceManager.GetString("ReportOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In a few words.
+        /// </summary>
+        public static string ReportTitleLabel {
+            get {
+                return ResourceManager.GetString("ReportTitleLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The volume jumps when I change clips.
+        /// </summary>
+        public static string ReportTitleHint {
+            get {
+                return ResourceManager.GetString("ReportTitleHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tell me more.
+        /// </summary>
+        public static string ReportMessageLabel {
+            get {
+                return ResourceManager.GetString("ReportMessageLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What did you do, what happened, and what did you expect?.
+        /// </summary>
+        public static string ReportMessageHint {
+            get {
+                return ResourceManager.GetString("ReportMessageHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Yeetle and Windows versions are added to it. Nothing else is..
+        /// </summary>
+        public static string ReportAttached {
+            get {
+                return ResourceManager.GetString("ReportAttached", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send.
+        /// </summary>
+        public static string ReportSend {
+            get {
+                return ResourceManager.GetString("ReportSend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sent, thank you! You can follow it here:.
+        /// </summary>
+        public static string ReportSent {
+            get {
+                return ResourceManager.GetString("ReportSent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your report is filled in on GitHub in your browser: press Create there to send it. It needs a free GitHub account; without one, send an email instead (Contact tab)..
+        /// </summary>
+        public static string ReportInBrowser {
+            get {
+                return ResourceManager.GetString("ReportInBrowser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It was too long for the link, so it is copied: paste it (Ctrl+V) in the description on GitHub..
+        /// </summary>
+        public static string ReportPaste {
+            get {
+                return ResourceManager.GetString("ReportPaste", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yeetle is made by ZiL. Say hi!.
+        /// </summary>
+        public static string ContactIntro {
+            get {
+                return ResourceManager.GetString("ContactIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Email.
+        /// </summary>
+        public static string ContactEmail {
+            get {
+                return ResourceManager.GetString("ContactEmail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Twitter / X.
+        /// </summary>
+        public static string ContactTwitter {
+            get {
+                return ResourceManager.GetString("ContactTwitter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to GitHub.
+        /// </summary>
+        public static string ContactGitHub {
+            get {
+                return ResourceManager.GetString("ContactGitHub", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Issue tracker.
+        /// </summary>
+        public static string ContactIssues {
+            get {
+                return ResourceManager.GetString("ContactIssues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What's new.
+        /// </summary>
+        public static string ContactReleases {
+            get {
+                return ResourceManager.GetString("ContactReleases", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PayPal.
+        /// </summary>
+        public static string ContactPayPal {
+            get {
+                return ResourceManager.GetString("ContactPayPal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This app took roughly {0} hours to make, and it's free. If it saves you some time, a little support is very welcome..
+        /// </summary>
+        public static string ContactSupport {
+            get {
+                return ResourceManager.GetString("ContactSupport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Support Yeetle.
+        /// </summary>
+        public static string ContactSupportButton {
+            get {
+                return ResourceManager.GetString("ContactSupportButton", resourceCulture);
+            }
+        }
     }
 }
