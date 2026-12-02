@@ -1444,4 +1444,37 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="PreTagInfo" xml:space="preserve">
     <value>New clips get their game's tag before you see them. Yeetle reads which game you were playing from the game running, the folders and file names of capture apps, and OBS (its scenes and capture sources, from its log). Nothing leaves your PC and your videos are never changed. One click removes a pre-applied tag.</value>
   </data>
+  <data name="TrayTip" xml:space="preserve">
+    <value>Yeetle: watching for new clips</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Open Yeetle</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>Quit</value>
+  </data>
+  <data name="RunInBackgroundLabel" xml:space="preserve">
+    <value>Keep Yeetle running in the background</value>
+  </data>
+  <data name="RunInBackgroundHint" xml:space="preserve">
+    <value>Closing the window leaves Yeetle in the notification area, bringing your clips in and offering to review them when your stream ends.</value>
+  </data>
+  <data name="StartWithWindowsLabel" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Yeetle starts in the background when you sign in.</value>
+  </data>
+  <data name="ReviewReadyTitle" xml:space="preserve">
+    <value>{0} new clips from tonight</value>
+  </data>
+  <data name="ReviewReadyText" xml:space="preserve">
+    <value>Your stream is over. Review them now?</value>
+  </data>
+  <data name="ReviewNow" xml:space="preserve">
+    <value>Review now</value>
+  </data>
+  <data name="ReviewLater" xml:space="preserve">
+    <value>Later</value>
+  </data>
 </root>

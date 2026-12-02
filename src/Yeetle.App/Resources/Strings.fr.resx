@@ -1444,4 +1444,37 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="PreTagInfo" xml:space="preserve">
     <value>Les nouveaux clips reçoivent le tag de leur jeu avant que vous les voyiez. Yeetle sait à quoi vous jouiez grâce au jeu lancé, aux dossiers et noms de fichiers des applis de capture, et à OBS (ses scènes et sources de capture, lues dans son journal). Rien ne quitte votre PC et vos vidéos ne sont jamais modifiées. Un clic retire un tag pré-appliqué.</value>
   </data>
+  <data name="TrayTip" xml:space="preserve">
+    <value>Yeetle : à l'affût des nouveaux clips</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Ouvrir Yeetle</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>Quitter</value>
+  </data>
+  <data name="RunInBackgroundLabel" xml:space="preserve">
+    <value>Garder Yeetle en arrière-plan</value>
+  </data>
+  <data name="RunInBackgroundHint" xml:space="preserve">
+    <value>Fermer la fenêtre laisse Yeetle dans la zone de notification : il importe vos clips et propose de les passer en revue à la fin du stream.</value>
+  </data>
+  <data name="StartWithWindowsLabel" xml:space="preserve">
+    <value>Lancer avec Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Yeetle démarre en arrière-plan à l'ouverture de session.</value>
+  </data>
+  <data name="ReviewReadyTitle" xml:space="preserve">
+    <value>{0} nouveaux clips ce soir</value>
+  </data>
+  <data name="ReviewReadyText" xml:space="preserve">
+    <value>Votre stream est terminé. Les passer en revue ?</value>
+  </data>
+  <data name="ReviewNow" xml:space="preserve">
+    <value>Revoir maintenant</value>
+  </data>
+  <data name="ReviewLater" xml:space="preserve">
+    <value>Plus tard</value>
+  </data>
 </root>

@@ -397,6 +397,25 @@
                                     <ToggleSwitch Grid.Column="1" IsChecked="{Binding CheckAtStartup}"
                                                   AutomationProperties.Name="{res:Tr CheckAtStartupLabel}" />
                                 </Grid>
+                                <!-- Yeetle in the background (#125): both off until the user turns them on. -->
+                                <Border Height="1" Background="{StaticResource YtLineBrush}" />
+                                <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Classes="h3" TextWrapping="Wrap" Text="{res:Tr RunInBackgroundLabel}" />
+                                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr RunInBackgroundHint}" />
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding RunInBackground}"
+                                                  AutomationProperties.Name="{res:Tr RunInBackgroundLabel}" />
+                                </Grid>
+                                <Border Height="1" Background="{StaticResource YtLineBrush}" />
+                                <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Classes="h3" TextWrapping="Wrap" Text="{res:Tr StartWithWindowsLabel}" />
+                                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr StartWithWindowsHint}" />
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding StartWithWindowsOn}"
+                                                  AutomationProperties.Name="{res:Tr StartWithWindowsLabel}" />
+                                </Grid>
                                 <Border Height="1" Background="{StaticResource YtLineBrush}" IsVisible="{Binding ShowsIntro}" />
                                 <!-- The intro tips again (#108); the setup itself is not replayed. Hidden while
                                      the first-time experience is off (OnboardingSwitch). -->

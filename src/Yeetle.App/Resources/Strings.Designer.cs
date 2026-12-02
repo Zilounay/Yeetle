@@ -4345,5 +4345,104 @@ namespace Yeetle.App.Resources {
                 return ResourceManager.GetString("PreTagInfo", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yeetle: watching for new clips.
+        /// </summary>
+        public static string TrayTip {
+            get {
+                return ResourceManager.GetString("TrayTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open Yeetle.
+        /// </summary>
+        public static string TrayOpen {
+            get {
+                return ResourceManager.GetString("TrayOpen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quit.
+        /// </summary>
+        public static string TrayQuit {
+            get {
+                return ResourceManager.GetString("TrayQuit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep Yeetle running in the background.
+        /// </summary>
+        public static string RunInBackgroundLabel {
+            get {
+                return ResourceManager.GetString("RunInBackgroundLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Closing the window leaves Yeetle in the notification area, bringing your clips in and offering to review them when your stream ends..
+        /// </summary>
+        public static string RunInBackgroundHint {
+            get {
+                return ResourceManager.GetString("RunInBackgroundHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start with Windows.
+        /// </summary>
+        public static string StartWithWindowsLabel {
+            get {
+                return ResourceManager.GetString("StartWithWindowsLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yeetle starts in the background when you sign in..
+        /// </summary>
+        public static string StartWithWindowsHint {
+            get {
+                return ResourceManager.GetString("StartWithWindowsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} new clips from tonight.
+        /// </summary>
+        public static string ReviewReadyTitle {
+            get {
+                return ResourceManager.GetString("ReviewReadyTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your stream is over. Review them now?.
+        /// </summary>
+        public static string ReviewReadyText {
+            get {
+                return ResourceManager.GetString("ReviewReadyText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Review now.
+        /// </summary>
+        public static string ReviewNow {
+            get {
+                return ResourceManager.GetString("ReviewNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Later.
+        /// </summary>
+        public static string ReviewLater {
+            get {
+                return ResourceManager.GetString("ReviewLater", resourceCulture);
+            }
+        }
     }
 }

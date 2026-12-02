@@ -20,5 +20,16 @@ public class ObsLiveCheckTests
     public void A_second_stream_after_one_stopped_is_live() => Assert.True(ObsLiveCheck.IsStreaming(Start + Stop + Start));
 
     [Fact]
+    public void Recording_and_the_replay_buffer_are_read_too()
+    {
+        const string recording = "21:05:00.000: ==== Recording Start ===============================================\n";
+        const string replay = "21:06:00.000: ==== Replay Buffer Start ===========================================\n";
+        const string replayStop = "23:00:00.000: ==== Replay Buffer Stop ============================================\n";
+
+        Assert.Equal(new ObsState(Streaming: false, Recording: true, ReplayBuffer: true), ObsLiveCheck.Read(recording + replay));
+        Assert.Equal(new ObsState(Streaming: true, Recording: false, ReplayBuffer: false), ObsLiveCheck.Read(Start + replay + replayStop));
+    }
+
+    [Fact]
     public void Recording_alone_is_not_live() => Assert.False(ObsLiveCheck.IsStreaming("OBS 31.0.0\n" + Recording));
 }

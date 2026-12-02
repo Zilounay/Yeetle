@@ -8,6 +8,7 @@ using Yeetle.App.ViewModels;
 using Yeetle.App.Views;
 using Yeetle.Application.Data;
 using Yeetle.Application.Diagnostics;
+using Yeetle.Application.Library;
 using Yeetle.Application.Onboarding;
 using Yeetle.Application.Settings;
 using Yeetle.Application.Tagging;
@@ -37,7 +38,8 @@ public partial class App : Avalonia.Application
             // The colours, before any window opens, and live after each change (#69).
             Appearance.Instance.Apply(services.Settings.Values.Appearance);
             services.Settings.Changed += (_, _) => Appearance.Instance.Apply(services.Settings.Values.Appearance);
-            services.Activation.ActivationRequested += (_, _) => Dispatcher.UIThread.Post(() => BringForward(desktop.MainWindow));
+            // A second launch, or the tray: the window comes back, also when it was hidden in the background (#125).
+            services.Activation.ActivationRequested += (_, _) => Dispatcher.UIThread.Post(BackgroundMode.Instance.Open);
             _ = StartAsync(desktop, services);
         }
 
@@ -85,15 +87,20 @@ public partial class App : Avalonia.Application
         var viewModel = services.CreateMainViewModel();
         var window = new MainWindow { DataContext = viewModel };
         desktop.MainWindow = window;
+        // Started by Windows at sign-in (#125): straight to the tray. The window still opens once, unseen,
+        // so its start-up (scan, watching) runs.
+        var hidden = desktop.Args?.Contains(StartupArguments.Background) == true;
+        BackgroundMode.Instance.Attach(window, settings, hidden);
+        if (hidden)
+        {
+            window.ShowActivated = false;
+            window.Opacity = 0;
+            window.Show();
+            window.Hide();
+            window.Opacity = 1;
+            return;
+        }
         window.Show();
     }
 
-    private static void BringForward(Window? window)
-    {
-        if (window is null)
-            return;
-        if (window.WindowState == WindowState.Minimized)
-            window.WindowState = WindowState.Normal;
-        window.Activate();
-    }
 }

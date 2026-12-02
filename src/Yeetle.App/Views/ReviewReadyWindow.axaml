@@ -1,0 +1,20 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="using:Yeetle.App.Resources"
+        x:Class="Yeetle.App.Views.ReviewReadyWindow"
+        Title="Yeetle" Width="360" SizeToContent="Height" CanResize="False"
+        WindowDecorations="None" Topmost="True" ShowInTaskbar="False" ShowActivated="False"
+        RequestedThemeVariant="Dark" Classes="dialog">
+    <!-- "12 new clips from tonight. Review them now?" (#125): bottom right when OBS stops, like a
+         Windows notification, without taking the focus. -->
+    <Border Padding="18,16" BorderBrush="{StaticResource YtCardBorderBrush}" BorderThickness="1">
+        <StackPanel Spacing="12">
+            <TextBlock x:Name="TitleText" FontSize="16" FontWeight="Bold" TextWrapping="Wrap" />
+            <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr ReviewReadyText}" />
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                <Button x:Name="LaterButton" Classes="ghost" Content="{res:Tr ReviewLater}" />
+                <Button x:Name="ReviewButton" Classes="primary" Content="{res:Tr ReviewNow}" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
