@@ -15,6 +15,18 @@ public class GameDetectorTests
     private static string? Detect(string path = "clip.mp4", string[]? running = null, string? scene = null, string[]? capture = null) =>
         GameDetector.Detect(Games, new GameEvidence(path, running ?? [], scene, capture ?? []));
 
+    [Theory]
+    [InlineData("Escape From Tarkov", "Escape from Tarkov")]
+    [InlineData("ARC RAIDERS", "Arc Raiders")]
+    [InlineData("Desktop", null)]
+    [InlineData("desk", null)]
+    [InlineData("net10.0", null)]
+    [InlineData("Dead Space (Remake)", null)]
+    public void A_capture_folder_names_a_game_only_exactly(string folder, string? game)
+    {
+        Assert.Equal(game, GameDetector.GameOfFolder([.. Games, new("Desktop", [], [])], folder));
+    }
+
     [Fact]
     public void A_running_program_is_found_by_its_file()
     {

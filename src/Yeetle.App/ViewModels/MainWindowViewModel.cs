@@ -41,8 +41,12 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     // Folders already answered: a scan report from before the answer may still list them.
     private readonly HashSet<long> _answered = [];
     private bool _isAsking;
-    // While the first-start setup runs, it asks the first-scan question itself (#107).
-    private bool _inSetup;
+    private readonly Func<SetupViewModel> _createSetup;
+
+    // The first-start slideshow (#107), laid over the whole screen while it runs; null otherwise.
+    [ObservableProperty]
+    private SetupViewModel? _setup;
+
     private readonly SourceFolders _folders;
 
     // How often the Live badge looks at OBS: reading its log takes a few milliseconds.
@@ -115,8 +119,10 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     public MainWindowViewModel(PlayerViewModel player, SessionViewModel session, ExplorerViewModel explorer,
         EditorViewModel editor, ScanScheduler scans, IDialogs dialogs, LoadedSettings settings, FileOperations files,
         ClipDurations durations, ClipLibrary library, UpdateChecker updates, SettingsService settingsService, LibraryLinks links,
-        SourceFolders folders, ILiveCheck live, IObsActivity activity, IFolderWatcher watcher, GameActivity games)
+        SourceFolders folders, ILiveCheck live, IObsActivity activity, IFolderWatcher watcher, GameActivity games,
+        Func<SetupViewModel> createSetup)
     {
+        _createSetup = createSetup;
         // Which games run, noted every half minute off the UI thread, for pre-tagging (#127).
         _ = Task.Run(games.Tidy);
         _gamesTimer = new DispatcherTimer { Interval = GameActivity.Interval };
@@ -313,6 +319,9 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     // hotkeys of a running session or an opened clip.
     public ICommand? FindCommand(KeyPress press)
     {
+        // Nothing behind the slideshow answers to keys.
+        if (Setup is not null)
+            return null;
         var actions = CurrentPage switch
         {
             Page.Explorer => _explorerActions,
@@ -337,20 +346,41 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         if (_settings.Values.General.CheckForUpdatesAtStartup)
             _ = CheckForUpdateAsync();
         await _files.RecoverInterruptedAsync();
-        if (await NeedsSetupAsync())
+        if (Setup is { } setup)
         {
-            await RunSetupAsync();
+            await Session.RefreshHomeAsync();
+            await setup.LoadAsync();
             return;
         }
         await _scans.RequestAsync(ScanTrigger.Startup);
         await Session.RefreshHomeAsync();
     }
 
+    // Before the window opens, so a first start never shows the main screen first.
+    public async Task PrepareAsync()
+    {
+        if (!await NeedsSetupAsync())
+            return;
+        var setup = _createSetup();
+        setup.Finished += (_, _) => _ = LeaveSetupAsync();
+        Setup = setup;
+    }
+
+    // The main screen shows at once; the scan fills it in (and asks its usual first-scan question).
+    private async Task LeaveSetupAsync()
+    {
+        Setup = null;
+        await Session.RefreshHomeAsync();
+        await _scans.RequestAsync(ScanTrigger.Rescan);
+        await Session.RefreshHomeAsync();
+        await AskUpdateAsync();
+    }
+
     // The setup runs at the very first start, and again until finished (#107). A library that had
     // folders before the setup existed never sees it.
     private async Task<bool> NeedsSetupAsync()
     {
-        if (!OnboardingSwitch.Enabled)
+        if (!OnboardingSwitch.Setup)
             return false;
         var onboarding = _settings.Values.Onboarding;
         if (onboarding.SetupDone)
@@ -359,27 +389,6 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
             return true;
         await _settingsService.ChangeAsync(s => s.Onboarding.SetupDone = true);
         return false;
-    }
-
-    // The home page shows behind the setup; the setup's own scan and question replace the usual ones.
-    private async Task RunSetupAsync()
-    {
-        await Session.RefreshHomeAsync();
-        _inSetup = true;
-        SetupOutcome outcome;
-        try
-        {
-            outcome = await _dialogs.ShowSetupAsync();
-        }
-        finally
-        {
-            // Closed midway: its folders wait for the setup to reopen, not for the usual question.
-            _inSetup = !_settings.Values.Onboarding.SetupDone;
-        }
-        await Session.RefreshHomeAsync();
-        await RefreshExplorerAsync();
-        if (outcome == SetupOutcome.StartSession && Session.StartCommand.CanExecute(null))
-            await Session.StartCommand.ExecuteAsync(null);
     }
 
     public void OnActivated() => _ = _scans.RequestAsync(ScanTrigger.Focus);
@@ -437,7 +446,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     // Outside sessions, and after any first-scan question, one dialog at a time.
     private async Task AskUpdateAsync()
     {
-        if (!_updateToAsk || _isAsking || Session.IsActive || Update is not { } update)
+        if (!_updateToAsk || _isAsking || Setup is not null || Session.IsActive || Update is not { } update)
             return;
         _updateToAsk = false;
         _isAsking = true;
@@ -586,9 +595,8 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         // Durations of new clips are read in the background (spec §4).
         _ = _durations.FillMissingAsync();
         _ = WatchFoldersAsync();
-        if (!_inSetup)
-            foreach (var pending in report.PendingFirstScans.Where(p => !_answered.Contains(p.Folder.Id) && _queued.Add(p.Folder.Id)))
-                _questions.Enqueue(pending);
+        foreach (var pending in report.PendingFirstScans.Where(p => !_answered.Contains(p.Folder.Id) && _queued.Add(p.Folder.Id)))
+            _questions.Enqueue(pending);
         await AskQueuedAsync();
         await Session.RefreshHomeAsync();
         await RefreshExplorerAsync();
@@ -597,7 +605,8 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     // Closing a question without answering asks again on the next scan.
     private async Task AskQueuedAsync()
     {
-        if (_isAsking)
+        // The slideshow comes first; the scan that follows it asks.
+        if (_isAsking || Setup is not null)
             return;
         _isAsking = true;
         try

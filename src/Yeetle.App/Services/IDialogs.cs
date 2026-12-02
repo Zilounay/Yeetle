@@ -15,9 +15,6 @@ public interface IDialogs
     // Null when the user closed the dialog; the folder is asked about again on the next scan.
     Task<FirstScanChoice?> AskFirstScanAsync(PendingFirstScan pending);
 
-    // The first-start setup (#107); Closed when the window was closed midway.
-    Task<SetupOutcome> ShowSetupAsync();
-
     // Opens the Tag Manager, or brings it forward. newTagName comes from the session's tag box
     // when the typed text matched no tag (spec §6).
     void ShowTagManager(string? newTagName = null);

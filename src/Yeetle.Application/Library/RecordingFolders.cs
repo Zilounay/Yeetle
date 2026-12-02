@@ -15,7 +15,12 @@ public interface IRecordingFolderSources
 
 // A folder worth suggesting: it exists and holds videos the scanner takes.
 public sealed record FoundRecordingFolder(string Path, IReadOnlyList<string> Apps, bool IncludeSubfolders,
-    int VideoCount, DateTime Newest);
+    int VideoCount, DateTime Newest)
+{
+    // The folders right inside it, when it is scanned with them: capture apps make one per game, which
+    // stays when its clips are gone.
+    public IReadOnlyList<string> Subfolders { get; init; } = [];
+}
 
 // Suggests the folders capture apps record to (#106), for the first-start setup (#107). Never
 // writes anything, never blocks: each source and folder is read off the UI thread, within a time limit.
@@ -37,7 +42,12 @@ public sealed class RecordingFolderFinder(IRecordingFolderSources sources, IClip
                 : [], [], folder.Path);
             if (videos.Count > 0)
                 found.Add(new FoundRecordingFolder(folder.Path, folder.Apps, folder.IncludeSubfolders, videos.Count,
-                    videos.Max(v => v.ModifiedAt)));
+                    videos.Max(v => v.ModifiedAt))
+                {
+                    Subfolders = folder.IncludeSubfolders
+                        ? await WithinLimitAsync(() => files.Subfolders(folder.Path), [], folder.Path)
+                        : [],
+                });
         }
         return found;
     }

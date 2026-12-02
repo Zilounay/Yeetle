@@ -300,5 +300,15 @@
         </Grid>
         <!-- The intro tip spotlight (#108), over everything. -->
         <controls:SpotlightLayer />
+        <!-- The first-start slideshow (#107) instead of everything above. The main screen stays in the
+             layout underneath, since the video's native windows need it from the start. -->
+        <ContentControl Content="{Binding Setup}" IsVisible="{Binding Setup, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+            <ContentControl.ContentTemplate>
+                <DataTemplate x:DataType="vm:SetupViewModel">
+                    <views:SetupView />
+                </DataTemplate>
+            </ContentControl.ContentTemplate>
+        </ContentControl>
     </Panel>
 </Window>

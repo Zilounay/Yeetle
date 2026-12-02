@@ -1,0 +1,157 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Yeetle.App.ViewModels"
+             xmlns:res="using:Yeetle.App.Resources"
+             xmlns:controls="using:Yeetle.App.Controls"
+             x:Class="Yeetle.App.Views.SetupView"
+             x:DataType="vm:SetupViewModel">
+    <!-- The first start (#107): a slideshow laid over the whole main screen, one question each. -->
+    <UserControl.Styles>
+        <!-- Big answers that read as squares, with room around them. -->
+        <Style Selector="Button.card.answer">
+            <Setter Property="Width" Value="250" />
+            <Setter Property="MinHeight" Value="130" />
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.card.game">
+            <Setter Property="Width" Value="136" />
+            <Setter Property="Height" Value="136" />
+            <Setter Property="Margin" Value="8" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        </Style>
+    </UserControl.Styles>
+
+    <Panel>
+        <controls:GlowBackground />
+        <DockPanel Margin="40,32" MaxWidth="820">
+            <Button DockPanel.Dock="Top" Classes="link" HorizontalAlignment="Right" Content="{res:Tr SetupSkip}"
+                    Command="{Binding SkipCommand}" />
+            <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto,*" Margin="0,24,0,0" MinHeight="48">
+                <Button Classes="ghost" HorizontalAlignment="Left" VerticalAlignment="Center" Content="{res:Tr Back}"
+                        Command="{Binding BackCommand}" IsVisible="{Binding CanGoBack}" />
+                <ItemsControl Grid.Column="1" VerticalAlignment="Center" ItemsSource="{Binding Dots}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="8" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SetupDot">
+                            <Ellipse Width="8" Height="8" Fill="{DynamicResource YtTagPillTextBrush}" Opacity="{Binding Opacity}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button Grid.Column="2" Classes="primary" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Content="{Binding NextText}" Command="{Binding NextCommand}" IsVisible="{Binding HasNext}" />
+            </Grid>
+
+            <Panel>
+                <!-- 1. Language. Both names stay in their own language, so anyone can find theirs. -->
+                <StackPanel Spacing="28" VerticalAlignment="Center" IsVisible="{Binding IsLanguage}">
+                    <TextBlock Classes="h1" HorizontalAlignment="Center" TextWrapping="Wrap" Text="{res:Tr SetupLanguageTitle}" />
+                    <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Center">
+                        <Button Classes="card answer" Classes.current="{Binding IsEnglish}" Command="{Binding UseLanguageCommand}"
+                                CommandParameter="{x:Static res:Loc.English}" AutomationProperties.Name="{res:Tr LanguageEnglish}">
+                            <TextBlock FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Text="{res:Tr LanguageEnglish}" />
+                        </Button>
+                        <Button Classes="card answer" Classes.current="{Binding IsFrench}" Command="{Binding UseLanguageCommand}"
+                                CommandParameter="{x:Static res:Loc.French}" AutomationProperties.Name="{res:Tr LanguageFrench}">
+                            <TextBlock FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Text="{res:Tr LanguageFrench}" />
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- 2. Games: one square each. -->
+                <DockPanel IsVisible="{Binding IsGames}">
+                    <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="8,0,8,16">
+                        <TextBlock Classes="h1" TextWrapping="Wrap" Text="{res:Tr SetupGamesTitle}" />
+                        <TextBlock Classes="hint" FontSize="15" TextWrapping="Wrap" Text="{res:Tr SetupGamesText}" />
+                    </StackPanel>
+                    <ScrollViewer>
+                        <ItemsControl ItemsSource="{Binding Games}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SetupGameItem">
+                                    <Button Classes="card game" Classes.current="{Binding IsChecked}" Command="{Binding ToggleCommand}"
+                                            AutomationProperties.Name="{Binding Name}">
+                                        <Panel>
+                                            <TextBlock FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Center"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Name}" />
+                                            <TextBlock Classes="icon" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                       Text="{StaticResource IconCheck}" IsVisible="{Binding IsChecked}" />
+                                        </Panel>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+
+                <!-- 3. Pre-tagging. -->
+                <StackPanel Spacing="20" VerticalAlignment="Center" IsVisible="{Binding IsPreTagging}">
+                    <TextBlock Classes="h1" TextWrapping="Wrap" Text="{res:Tr SetupPreTagTitle}" />
+                    <TextBlock FontSize="16" LineHeight="24" TextWrapping="Wrap" Text="{res:Tr SetupPreTagText}" />
+                    <TextBlock FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" Text="{res:Tr SetupPreTagSafe}" />
+                    <StackPanel Orientation="Horizontal" Spacing="20" Margin="0,8">
+                        <Button Classes="card answer" Classes.current="{Binding IsPreTagOn}" Command="{Binding AnswerPreTagCommand}"
+                                AutomationProperties.Name="{res:Tr SetupPreTagYes}">
+                            <Button.CommandParameter>
+                                <x:Boolean>True</x:Boolean>
+                            </Button.CommandParameter>
+                            <StackPanel Spacing="8">
+                                <TextBlock FontSize="18" FontWeight="Bold" TextWrapping="Wrap" Text="{res:Tr SetupPreTagYes}" />
+                                <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr SetupPreTagYesHint}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="card answer" Classes.current="{Binding IsPreTagOff}" Command="{Binding AnswerPreTagCommand}"
+                                AutomationProperties.Name="{res:Tr SetupPreTagNo}">
+                            <Button.CommandParameter>
+                                <x:Boolean>False</x:Boolean>
+                            </Button.CommandParameter>
+                            <StackPanel Spacing="8">
+                                <TextBlock FontSize="18" FontWeight="Bold" TextWrapping="Wrap" Text="{res:Tr SetupPreTagNo}" />
+                                <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr SetupPreTagNoHint}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr SetupChangeLater}" />
+                </StackPanel>
+
+                <!-- 4. Where are your clips? -->
+                <DockPanel IsVisible="{Binding IsFolders}">
+                    <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,16">
+                        <TextBlock Classes="h1" TextWrapping="Wrap" Text="{res:Tr SetupFoldersTitle}" />
+                        <TextBlock Classes="hint" FontSize="15" TextWrapping="Wrap" Text="{res:Tr SetupFoldersText}" />
+                    </StackPanel>
+                    <Button DockPanel.Dock="Bottom" Classes="ghost" HorizontalAlignment="Left" Margin="0,12,0,0"
+                            Content="{res:Tr SetupAddFolder}" Command="{Binding AddFolderCommand}" />
+                    <ScrollViewer>
+                        <StackPanel Spacing="10">
+                            <ItemsControl ItemsSource="{Binding Folders}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:SetupFolderItem">
+                                        <CheckBox IsChecked="{Binding IsChecked}" Margin="0,6">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Path}" TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding Path}" />
+                                                <TextBlock Classes="hint" Text="{Binding Detail}" />
+                                            </StackPanel>
+                                        </CheckBox>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <!-- Still looking at capture apps: placeholders shaped like the rows (invariant 7). -->
+                            <Border Classes="skeleton" Height="40" IsVisible="{Binding IsSearching}" />
+                            <Border Classes="skeleton" Height="40" IsVisible="{Binding IsSearching}" />
+                            <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr SetupNoFolderFound}" IsVisible="{Binding HasNoFolders}" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Panel>
+        </DockPanel>
+    </Panel>
+</UserControl>

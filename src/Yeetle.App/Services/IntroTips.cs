@@ -50,7 +50,7 @@ public sealed partial class IntroTips : ObservableObject
     public void Attach(SettingsService settings)
     {
         // Off for now (OnboardingSwitch): the sequence stays skipped, so no tip ever shows.
-        if (!OnboardingSwitch.Enabled)
+        if (!OnboardingSwitch.Tips)
             return;
         _settings = settings;
         var onboarding = settings.Values.Onboarding;
@@ -85,7 +85,7 @@ public sealed partial class IntroTips : ObservableObject
     // "Replay the intro" in Settings.
     public void Replay()
     {
-        if (!OnboardingSwitch.Enabled)
+        if (!OnboardingSwitch.Tips)
             return;
         _sequence.Replay();
         Save();

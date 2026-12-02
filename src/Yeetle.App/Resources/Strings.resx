@@ -1282,23 +1282,8 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="RenameFilesToTip" xml:space="preserve">
     <value>What this tag writes in renamed filenames, e.g. WD for Wardogs. Empty writes its name.</value>
   </data>
-  <data name="SetupTitle" xml:space="preserve">
-    <value>Welcome to Yeetle</value>
-  </data>
   <data name="SetupNext" xml:space="preserve">
     <value>Next</value>
-  </data>
-  <data name="SetupStartReviewing" xml:space="preserve">
-    <value>Start</value>
-  </data>
-  <data name="SetupGoHome" xml:space="preserve">
-    <value>Go to the home page</value>
-  </data>
-  <data name="SetupWelcomeTitle" xml:space="preserve">
-    <value>Welcome to Yeetle</value>
-  </data>
-  <data name="SetupWelcomeText" xml:space="preserve">
-    <value>After a stream, Yeetle helps you go through your clips fast: keep the good ones, yeet the rest, and tag what's in them so you find them later.</value>
   </data>
   <data name="SetupFoldersTitle" xml:space="preserve">
     <value>Where are your clips?</value>
@@ -1322,43 +1307,10 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
     <value>{0} · {1} videos, newest {2:d}</value>
   </data>
   <data name="SetupGamesTitle" xml:space="preserve">
-    <value>What do you play?</value>
+    <value>What games do you take clips on?</value>
   </data>
   <data name="SetupGamesText" xml:space="preserve">
     <value>Pick your games to get ready-made tags for them (maps, weapons, heroes…). None of yours? Pick nothing: the general tags come anyway.</value>
-  </data>
-  <data name="SetupTagsTitle" xml:space="preserve">
-    <value>Here are your tags</value>
-  </data>
-  <data name="SetupTagsGameLine" xml:space="preserve">
-    <value>{0} › {1}</value>
-  </data>
-  <data name="SetupTagsMore" xml:space="preserve">
-    <value>…</value>
-  </data>
-  <data name="SetupTagsGeneral" xml:space="preserve">
-    <value>Moment, Context and People, for every clip</value>
-  </data>
-  <data name="SetupTagsLater" xml:space="preserve">
-    <value>You can change all of this later in the Tag Manager.</value>
-  </data>
-  <data name="SetupClipsTitle" xml:space="preserve">
-    <value>We found your clips</value>
-  </data>
-  <data name="SetupClipsFound" xml:space="preserve">
-    <value>{0} clips, recorded from {1:d} to {2:d}. What should Yeetle do with them?</value>
-  </data>
-  <data name="SetupStartTitle" xml:space="preserve">
-    <value>Let's review your first clips</value>
-  </data>
-  <data name="SetupDoneTitle" xml:space="preserve">
-    <value>You're set</value>
-  </data>
-  <data name="SetupDoneText" xml:space="preserve">
-    <value>Come back after your next stream: your new clips will be waiting on the home page.</value>
-  </data>
-  <data name="SetupWaitingForRecorder" xml:space="preserve">
-    <value>You're live: Yeetle brings your clips in once the stream ends.</value>
   </data>
   <data name="IntroKeep" xml:space="preserve">
     <value>Like this one? Keep it · {0}</value>
@@ -1476,5 +1428,38 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   </data>
   <data name="ReviewLater" xml:space="preserve">
     <value>Later</value>
+  </data>
+  <data name="SetupLanguageTitle" xml:space="preserve">
+    <value>What language do you speak?</value>
+  </data>
+  <data name="SetupSkip" xml:space="preserve">
+    <value>Skip the intro</value>
+  </data>
+  <data name="SetupPreTagTitle" xml:space="preserve">
+    <value>Want Yeetle to pre-tag your clips?</value>
+  </data>
+  <data name="SetupPreTagText" xml:space="preserve">
+    <value>Yeetle notices when you take a clip or go live, sees which game is running, and puts that game's tag on the clip for you. It works best when you stream.</value>
+  </data>
+  <data name="SetupPreTagSafe" xml:space="preserve">
+    <value>Your video files are never touched: tags only live in Yeetle's library.</value>
+  </data>
+  <data name="SetupPreTagYes" xml:space="preserve">
+    <value>Enable pre-tagging</value>
+  </data>
+  <data name="SetupPreTagYesHint" xml:space="preserve">
+    <value>Yeetle starts with Windows, stays in the tray, and watches OBS and your games.</value>
+  </data>
+  <data name="SetupPreTagNo" xml:space="preserve">
+    <value>No thanks</value>
+  </data>
+  <data name="SetupPreTagNoHint" xml:space="preserve">
+    <value>Yeetle only runs while its window is open, and you tag everything yourself.</value>
+  </data>
+  <data name="SetupChangeLater" xml:space="preserve">
+    <value>You can change all of this later in Settings.</value>
+  </data>
+  <data name="SetupFinish" xml:space="preserve">
+    <value>Let's go</value>
   </data>
 </root>

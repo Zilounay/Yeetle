@@ -31,6 +31,9 @@ public interface IClipFiles
 {
     bool FolderExists(string folder);
 
+    // The names of the folders right inside it, with or without videos.
+    IReadOnlyList<string> Subfolders(string folder);
+
     // Video files only, paths relative to the folder.
     IReadOnlyList<DiskFile> List(string folder, bool includeSubfolders, IReadOnlyCollection<string> extensions);
 }

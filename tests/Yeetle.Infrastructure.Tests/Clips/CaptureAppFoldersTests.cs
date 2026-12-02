@@ -22,6 +22,14 @@ public class CaptureAppFoldersTests
     }
 
     [Fact]
+    public void The_ShadowPlay_folder_is_read_up_to_its_ending_zero()
+    {
+        Assert.Equal(@"D:\Clips", CaptureAppFolders.ShadowPlayPath(System.Text.Encoding.Unicode.GetBytes("D:\\Clips\0")));
+        Assert.Null(CaptureAppFolders.ShadowPlayPath(null));
+        Assert.Null(CaptureAppFolders.ShadowPlayPath([0, 0]));
+    }
+
+    [Fact]
     public void A_profile_without_a_path_has_none()
     {
         Assert.Null(CaptureAppFolders.ObsRecordingPath("[General]\nName=Untitled\n"));

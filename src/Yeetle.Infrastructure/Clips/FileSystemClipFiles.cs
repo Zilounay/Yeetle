@@ -9,6 +9,9 @@ public sealed class FileSystemClipFiles : IClipFiles
 {
     public bool FolderExists(string folder) => Directory.Exists(folder);
 
+    public IReadOnlyList<string> Subfolders(string folder) =>
+        Directory.EnumerateDirectories(folder).Select(d => Path.GetFileName(d)).ToList();
+
     public IReadOnlyList<DiskFile> List(string folder, bool includeSubfolders, IReadOnlyCollection<string> extensions)
     {
         var options = new EnumerationOptions

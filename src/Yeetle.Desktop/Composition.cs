@@ -90,8 +90,9 @@ internal static class Composition
             // App
             .AddSingleton<IFolderPicker, StorageFolderPicker>()
             .AddSingleton<IDialogs>(s => new WindowDialogs(s.GetRequiredService<SourceFoldersViewModel>,
-                s.GetRequiredService<TagManagerViewModel>, s.GetRequiredService<SettingsViewModel>, s.GetRequiredService<SetupViewModel>, s.GetRequiredService<IShell>()))
+                s.GetRequiredService<TagManagerViewModel>, s.GetRequiredService<SettingsViewModel>, s.GetRequiredService<IShell>()))
             .AddTransient<SetupViewModel>()
+            .AddSingleton<Func<SetupViewModel>>(s => s.GetRequiredService<SetupViewModel>)
             .AddTransient<TagManagerViewModel>()
             .AddTransient<SettingsViewModel>()
             .AddTransient<HotkeysViewModel>()

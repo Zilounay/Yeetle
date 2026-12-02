@@ -77,7 +77,7 @@ public partial class App : Avalonia.Application
         var settings = services.Settings;
         // Until the setup asks which games (#107), a new library gets no game yet: an empty choice,
         // not saved, so it is not mistaken for one.
-        var waitsForSetup = OnboardingSwitch.Enabled && !settings.Values.Onboarding.SetupDone && settings.Values.StarterTags.Games is null;
+        var waitsForSetup = OnboardingSwitch.Setup && !settings.Values.Onboarding.SetupDone && settings.Values.StarterTags.Games is null;
         IReadOnlyList<string>? games = waitsForSetup ? [] : settings.Values.StarterTags.Games;
         var import = await Task.Run(() => services.TagFiles.ImportAtStart(games));
         if (import.Inferred)
@@ -85,6 +85,7 @@ public partial class App : Avalonia.Application
         // The intro tips resume where they were left (#108).
         IntroTips.Instance.Attach(settings);
         var viewModel = services.CreateMainViewModel();
+        await viewModel.PrepareAsync();
         var window = new MainWindow { DataContext = viewModel };
         desktop.MainWindow = window;
         // Started by Windows at sign-in (#125): straight to the tray. The window still opens once, unseen,
