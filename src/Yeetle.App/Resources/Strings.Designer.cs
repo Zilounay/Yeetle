@@ -4338,7 +4338,7 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to New clips get their game's tag before you see them. Yeetle reads which game you were playing from the game running, the folders and file names of capture apps, and OBS (its scenes and capture sources, from its log). Nothing leaves your PC and your videos are never changed. One click removes a pre-applied tag..
+        ///   Looks up a localized string similar to New clips get their game's tag before you see them. While it runs (also in the background), Yeetle notes which game is running, so each clip gets the game you were playing when you recorded it; it also reads capture apps' folders and OBS. Nothing leaves your PC and your videos are never changed. One click removes a pre-applied tag..
         /// </summary>
         public static string PreTagInfo {
             get {

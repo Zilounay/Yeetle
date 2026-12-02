@@ -62,11 +62,15 @@ public class ObsLogHistoryTests
     }
 
     [Fact]
-    public void Every_starter_game_but_wardogs_says_how_to_recognize_its_program()
+    public void Starter_games_and_known_games_say_how_to_recognize_their_program()
     {
         var signatures = new JsonTagFiles(new AppPaths(Path.GetTempPath())).LoadGameSignatures();
+        var starter = new JsonTagFiles(new AppPaths(Path.GetTempPath())).LoadStarterGames().Select(g => g.Name).ToList();
 
-        Assert.Equal(9, signatures.Count);
+        // Each game once, a starter game under its own spelling ("Arc Raiders", not "ARC Raiders").
+        Assert.Equal(signatures.Count, signatures.Select(s => s.Game).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+        Assert.All(starter, name => Assert.Contains(name, signatures.Select(s => s.Game)));
+        Assert.True(signatures.Count > 100);
         Assert.All(signatures.Where(s => s.Game != "Wardogs"), s => Assert.NotEmpty(s.Programs));
     }
 }

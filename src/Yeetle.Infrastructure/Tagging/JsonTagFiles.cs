@@ -295,9 +295,35 @@ public sealed class JsonTagFiles(AppPaths paths) : ITagFiles
             .ToList();
     }
 
-    // Every way to recognize a game (#127): the starter files, then the user's tags file, merged by
-    // game. A file that cannot be read adds nothing.
-    public IReadOnlyList<GameSignature> LoadGameSignatures()
+    // Every way to recognize a game (#127): the starter files, the user's tags file, then the known
+    // games (known-games.json), merged by game; the first name wins, so a starter game keeps its tag's
+    // spelling. A file that cannot be read adds nothing.
+    public IReadOnlyList<GameSignature> LoadGameSignatures() =>
+        Merge(StarterAndUserSignatures().Concat(KnownGames()));
+
+    private const string KnownGamesResource = "Yeetle.Infrastructure.KnownGames.json";
+    private const string GamesKey = "games";
+    private const string NameKey = "name";
+
+    // known-games.json: { "games": [ { "name": "Minecraft", "programs": ["minecraft.exe"] } ] }.
+    public static IReadOnlyList<GameSignature> KnownGames(string text)
+    {
+        using var document = JsonDocument.Parse(text, Options);
+        return Items(document.RootElement, GamesKey, [])
+            .Select(g => new GameSignature(Name(g, NameKey, []),
+                Items(g, ProgramsKey, []).Select(p => CheckName(p.GetString(), [])).ToList(), []))
+            .ToList();
+    }
+
+    private static IReadOnlyList<GameSignature> KnownGames() => KnownGames(Resource(KnownGamesResource));
+
+    private static IReadOnlyList<GameSignature> Merge(IEnumerable<GameSignature> signatures) =>
+        signatures.GroupBy(s => s.Game, StringComparer.OrdinalIgnoreCase)
+            .Select(g => new GameSignature(g.First().Game, g.SelectMany(s => s.Programs).Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
+                g.SelectMany(s => s.Names).Distinct(StringComparer.OrdinalIgnoreCase).ToList()))
+            .ToList();
+
+    private List<GameSignature> StarterAndUserSignatures()
     {
         var texts = typeof(JsonTagFiles).Assembly.GetManifestResourceNames()
             .Where(n => n.StartsWith(StarterPrefix, StringComparison.Ordinal) && n.EndsWith(JsonExtension, StringComparison.Ordinal))
@@ -317,10 +343,7 @@ public sealed class JsonTagFiles(AppPaths paths) : ITagFiles
                 // Reported where the file is imported; here it only recognizes nothing.
             }
         }
-        return signatures.GroupBy(s => s.Game, StringComparer.OrdinalIgnoreCase)
-            .Select(g => new GameSignature(g.Key, g.SelectMany(s => s.Programs).Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
-                g.SelectMany(s => s.Names).Distinct(StringComparer.OrdinalIgnoreCase).ToList()))
-            .ToList();
+        return signatures;
     }
 
     // The array under key, or nothing when the key is absent.

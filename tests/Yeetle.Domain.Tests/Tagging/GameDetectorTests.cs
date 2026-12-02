@@ -2,7 +2,7 @@ using Yeetle.Domain.Tagging;
 
 namespace Yeetle.Domain.Tests.Tagging;
 
-// Which game a clip comes from (#127).
+// Which game a clip comes from (#127). Programs are trusted over names (ZiL, 2026-12-02).
 public class GameDetectorTests
 {
     private static readonly IReadOnlyList<GameSignature> Games =
@@ -16,8 +16,32 @@ public class GameDetectorTests
         GameDetector.Detect(Games, new GameEvidence(path, running ?? [], scene, capture ?? []));
 
     [Fact]
-    public void The_running_game_names_a_fresh_clip() =>
-        Assert.Equal("Counter-Strike 2", Detect(running: ["explorer.exe", "CS2.EXE", "Discord.exe"]));
+    public void A_running_program_is_found_by_its_file()
+    {
+        var found = GameDetector.GamesIn(Games, [new("explorer.exe", []), new("CS2.EXE", []), new("Discord.exe", ["Discord"])]);
+
+        Assert.Equal(["Counter-Strike 2"], found);
+    }
+
+    [Fact]
+    public void A_running_program_is_found_by_the_name_task_manager_shows()
+    {
+        var found = GameDetector.GamesIn(Games, [new("SomeOtherName.exe", ["ARC Raiders"])]);
+
+        Assert.Equal(["Arc Raiders"], found);
+    }
+
+    [Fact]
+    public void The_game_running_when_the_clip_was_recorded_names_it() =>
+        Assert.Equal("Counter-Strike 2", Detect(running: ["Counter-Strike 2"]));
+
+    [Fact]
+    public void The_program_wins_over_the_obs_scene() =>
+        Assert.Equal("Escape from Tarkov", Detect(running: ["Escape from Tarkov"], scene: "[GS] Arc Raiders"));
+
+    [Fact]
+    public void Obs_capture_programs_win_over_folders_and_scenes() =>
+        Assert.Equal("Counter-Strike 2", Detect(@"Tarkov\clip.mp4", scene: "Tarkov", capture: ["cs2.exe"]));
 
     [Fact]
     public void A_capture_app_folder_or_file_name_names_the_game()
@@ -28,8 +52,8 @@ public class GameDetectorTests
     }
 
     [Fact]
-    public void An_obs_scene_names_the_game_on_a_two_pc_setup() =>
-        Assert.Equal("Arc Raiders", Detect(scene: "[GS] Arc Raiders", capture: ["CaptureCard.exe"]));
+    public void An_obs_scene_alone_names_the_game_when_nothing_else_does() =>
+        Assert.Equal("Arc Raiders", Detect(scene: "[GS] Arc Raiders"));
 
     [Fact]
     public void A_short_name_only_counts_as_a_whole_word()
@@ -37,10 +61,6 @@ public class GameDetectorTests
         Assert.Null(Detect(@"Recordings\Facecam2026.mp4", scene: "Facecam MkCS2 test"));
         Assert.Equal("Counter-Strike 2", Detect(scene: "cs2"));
     }
-
-    [Fact]
-    public void The_most_reliable_source_wins() =>
-        Assert.Equal("Counter-Strike 2", Detect(@"Tarkov\clip.mp4", running: ["cs2.exe"], scene: "Tarkov"));
 
     [Fact]
     public void Several_games_are_narrowed_by_the_next_source() =>
@@ -52,5 +72,5 @@ public class GameDetectorTests
 
     [Fact]
     public void Nothing_known_is_no_game() =>
-        Assert.Null(Detect(@"Recordings\2026-12-01 20-07-40.mp4", running: ["Spotify.exe"], scene: "Just Chatting"));
+        Assert.Null(Detect(@"Recordings\2026-12-01 20-07-40.mp4", running: ["Spotify"], scene: "Just Chatting"));
 }

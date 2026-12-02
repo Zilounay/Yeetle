@@ -53,6 +53,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     private bool _wasCapturing;
     private readonly IObsActivity _activity;
     private readonly IFolderWatcher _watcher;
+    private readonly DispatcherTimer _gamesTimer;
 
     // Clips are waiting after OBS stopped (#125): the window offers to review them, once per evening.
     public event EventHandler<int>? ReviewReady;
@@ -114,8 +115,13 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     public MainWindowViewModel(PlayerViewModel player, SessionViewModel session, ExplorerViewModel explorer,
         EditorViewModel editor, ScanScheduler scans, IDialogs dialogs, LoadedSettings settings, FileOperations files,
         ClipDurations durations, ClipLibrary library, UpdateChecker updates, SettingsService settingsService, LibraryLinks links,
-        SourceFolders folders, ILiveCheck live, IObsActivity activity, IFolderWatcher watcher)
+        SourceFolders folders, ILiveCheck live, IObsActivity activity, IFolderWatcher watcher, GameActivity games)
     {
+        // Which games run, noted every half minute off the UI thread, for pre-tagging (#127).
+        _ = Task.Run(games.Tidy);
+        _gamesTimer = new DispatcherTimer { Interval = GameActivity.Interval };
+        _gamesTimer.Tick += (_, _) => _ = Task.Run(games.Sample);
+        _gamesTimer.Start();
         _activity = activity;
         _watcher = watcher;
         // New videos in a source folder: a scan, once things are quiet (#125).

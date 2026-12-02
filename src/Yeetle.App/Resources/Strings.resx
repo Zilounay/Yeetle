@@ -1442,7 +1442,7 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
     <value>Enable pre-tagging of clips</value>
   </data>
   <data name="PreTagInfo" xml:space="preserve">
-    <value>New clips get their game's tag before you see them. Yeetle reads which game you were playing from the game running, the folders and file names of capture apps, and OBS (its scenes and capture sources, from its log). Nothing leaves your PC and your videos are never changed. One click removes a pre-applied tag.</value>
+    <value>New clips get their game's tag before you see them. While it runs (also in the background), Yeetle notes which game is running, so each clip gets the game you were playing when you recorded it; it also reads capture apps' folders and OBS. Nothing leaves your PC and your videos are never changed. One click removes a pre-applied tag.</value>
   </data>
   <data name="TrayTip" xml:space="preserve">
     <value>Yeetle: watching for new clips</value>

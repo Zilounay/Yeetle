@@ -1442,7 +1442,7 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
     <value>Activer le pré-tag des clips</value>
   </data>
   <data name="PreTagInfo" xml:space="preserve">
-    <value>Les nouveaux clips reçoivent le tag de leur jeu avant que vous les voyiez. Yeetle sait à quoi vous jouiez grâce au jeu lancé, aux dossiers et noms de fichiers des applis de capture, et à OBS (ses scènes et sources de capture, lues dans son journal). Rien ne quitte votre PC et vos vidéos ne sont jamais modifiées. Un clic retire un tag pré-appliqué.</value>
+    <value>Les nouveaux clips reçoivent le tag de leur jeu avant que vous les voyiez. Pendant qu'il tourne (aussi en arrière-plan), Yeetle note le jeu lancé : chaque clip reçoit le jeu auquel vous jouiez quand il a été enregistré. Il lit aussi les dossiers des applis de capture et OBS. Rien ne quitte votre PC et vos vidéos ne sont jamais modifiées. Un clic retire un tag pré-appliqué.</value>
   </data>
   <data name="TrayTip" xml:space="preserve">
     <value>Yeetle : à l'affût des nouveaux clips</value>

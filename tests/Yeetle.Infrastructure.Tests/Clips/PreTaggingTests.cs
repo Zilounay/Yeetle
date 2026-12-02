@@ -2,6 +2,7 @@ using Dapper;
 using Yeetle.Application.Library;
 using Yeetle.Application.Settings;
 using Yeetle.Application.Tagging;
+using Yeetle.Domain.Tagging;
 using Yeetle.Infrastructure.Clips;
 using Yeetle.Infrastructure.Data;
 using Yeetle.Infrastructure.Tagging;
@@ -18,7 +19,8 @@ public sealed class PreTaggingTests : IDisposable
     private readonly string _clips;
     private readonly LibrarySettings _library = new();
     private readonly FakeObs _obs = new();
-    private readonly FakePrograms _programs = new();
+    private readonly FakeApps _apps = new();
+    private readonly GameActivity _activity;
     private readonly ScanScheduler _scans;
     private readonly SourceFolders _folders;
 
@@ -32,7 +34,8 @@ public sealed class PreTaggingTests : IDisposable
         Directory.CreateDirectory(_clips);
         var store = new SqliteLibraryStore(_data.Connections);
         var scanner = new LibraryScanner(store, new FileSystemClipFiles(), new NotLive(), _library, _data.Clock, _data.Log);
-        var preTagger = new PreTagger(new SqlitePreTagStore(_data.Connections), files, _obs, _programs, _library, _data.Clock, _data.Log);
+        _activity = new GameActivity(_apps, new SqliteGameActivityStore(_data.Connections), files, _data.Clock);
+        var preTagger = new PreTagger(new SqlitePreTagStore(_data.Connections), _activity, _obs, _library, _data.Clock, _data.Log);
         _scans = new ScanScheduler(scanner, _data.Clock, preTagger);
         _folders = new SourceFolders(store, _data.Clock);
         _data.Clock.Now = new DateTimeOffset(Recorded.AddDays(1), TimeSpan.Zero);
@@ -71,6 +74,47 @@ public sealed class PreTaggingTests : IDisposable
         await _scans.RequestAsync(ScanTrigger.Rescan);
 
         _obs.Scene = "Tarkov";
+        await _scans.RequestAsync(ScanTrigger.Rescan);
+
+        Assert.Empty(Tags());
+    }
+
+    [Fact]
+    public async Task The_game_seen_running_at_the_clip_time_wins_over_the_scene()
+    {
+        await AddFolderAsync();
+        _data.Clock.Now = new DateTimeOffset(Recorded.AddMinutes(-1), TimeSpan.Zero);
+        _apps.Running.Add(new RunningApp("SomeName.exe", ["Escape from Tarkov"]));
+        _activity.Sample();
+        _data.Clock.Now = new DateTimeOffset(Recorded.AddDays(1), TimeSpan.Zero);
+        _apps.Running.Clear();
+        AddFile("2026-12-01 21-00-00.mp4");
+        _obs.Scene = "Counter-Strike 2 - main";
+
+        await _scans.RequestAsync(ScanTrigger.Rescan);
+
+        Assert.Equal([("Escape from Tarkov", true)], Tags());
+    }
+
+    [Fact]
+    public async Task A_known_game_the_user_never_picked_gets_its_tag_added()
+    {
+        await AddFolderAsync();
+        AddFile(@"Minecraft\clip.mp4");
+
+        await _scans.RequestAsync(ScanTrigger.Rescan);
+
+        Assert.Equal([("Minecraft", true)], Tags());
+    }
+
+    [Fact]
+    public async Task A_game_the_user_deleted_is_not_brought_back()
+    {
+        using (var connection = _data.Connections.Open())
+            connection.Execute("UPDATE Nodes SET Retired = 1 WHERE Name = 'Escape from Tarkov';");
+        await AddFolderAsync();
+        AddFile(@"Escape From Tarkov\clip.mp4");
+
         await _scans.RequestAsync(ScanTrigger.Rescan);
 
         Assert.Empty(Tags());
@@ -129,9 +173,11 @@ public sealed class PreTaggingTests : IDisposable
         public ObsMoment? At(DateTime localTime) => new(Scene, []);
     }
 
-    private sealed class FakePrograms : IRunningPrograms
+    private sealed class FakeApps : IRunningApps
     {
-        public IReadOnlyCollection<string> Names() => [];
+        public List<RunningApp> Running { get; } = [];
+
+        public IReadOnlyCollection<RunningApp> Now() => Running;
     }
 
     private sealed class NotLive : ILiveCheck

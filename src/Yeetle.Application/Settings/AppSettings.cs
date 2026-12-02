@@ -104,8 +104,9 @@ public sealed class GeneralSettings
     // The version answered "Skip this version" at startup: it is not offered again (spec §12).
     public string? SkippedUpdateVersion { get; set; }
 
-    // Closing the window leaves Yeetle in the notification area, watching for clips (#125). Off by default.
-    public bool RunInBackground { get; set; }
+    // Closing the window leaves Yeetle in the notification area, watching for clips (#125). On by default
+    // (ZiL, 2026-12-02): it also notes which games run, for pre-tagging. The first-start setup asks.
+    public bool RunInBackground { get; set; } = true;
 }
 
 // The starter games whose tags are imported (spec §6, #104).

@@ -54,6 +54,7 @@ internal static class Composition
             .AddSingleton<TagFileImport>()
             .AddSingleton<UpdateChecker>()
             .AddSingleton<RecordingFolderFinder>()
+            .AddSingleton<GameActivity>()
             .AddSingleton<PreTagger>()
             // Infrastructure
             .AddSingleton<ILog, FileLog>()
@@ -69,7 +70,8 @@ internal static class Composition
             .AddSingleton<IFolderWatcher, FolderWatcher>()
             .AddSingleton<IStartWithWindows, StartWithWindows>()
             .AddSingleton<IObsHistory>(_ => new ObsLogHistory())
-            .AddSingleton<IRunningPrograms, RunningPrograms>()
+            .AddSingleton<IRunningApps, RunningApps>()
+            .AddSingleton<IGameActivityStore, SqliteGameActivityStore>()
             .AddSingleton<IPreTagStore, SqlitePreTagStore>()
             .AddSingleton<IRecordingFolderSources, CaptureAppFolders>()
             .AddSingleton<ISessionStore, SqliteSessionStore>()
