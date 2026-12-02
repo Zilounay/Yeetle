@@ -1588,4 +1588,79 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="StatsSendHint" xml:space="preserve">
     <value>Aide ZiL à voir quoi améliorer. Partagé, sous un identifiant aléatoire : combien de fois et combien de temps Yeetle est utilisé, les sessions, les clips gardés, yeetés et passés, les tags, les marqueurs, les fichiers supprimés ou renommés, les jeux et tags fournis avec Yeetle, vos clics dans la question et les liens de soutien, si vous avez utilisé le formulaire d'avis, et les versions de Yeetle et Windows et la langue. Jamais les noms de fichiers, les dossiers, les vidéos, ni les noms des tags et jeux que vous créez.</value>
   </data>
+  <data name="SettingsReport" xml:space="preserve">
+    <value>Signaler / Avis</value>
+  </data>
+  <data name="SettingsContact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="ReportIntro" xml:space="preserve">
+    <value>Quelque chose de cassé, d'agaçant ou qui manque ? Dites-le à ZiL. Ça devient un ticket public sur GitHub, donc rien de privé ici.</value>
+  </data>
+  <data name="ReportKindLabel" xml:space="preserve">
+    <value>C'est quoi ?</value>
+  </data>
+  <data name="ReportBug" xml:space="preserve">
+    <value>Un bug</value>
+  </data>
+  <data name="ReportIdea" xml:space="preserve">
+    <value>Une idée</value>
+  </data>
+  <data name="ReportOther" xml:space="preserve">
+    <value>Autre chose</value>
+  </data>
+  <data name="ReportTitleLabel" xml:space="preserve">
+    <value>En quelques mots</value>
+  </data>
+  <data name="ReportTitleHint" xml:space="preserve">
+    <value>Le volume saute quand je change de clip</value>
+  </data>
+  <data name="ReportMessageLabel" xml:space="preserve">
+    <value>Dites-m'en plus</value>
+  </data>
+  <data name="ReportMessageHint" xml:space="preserve">
+    <value>Qu'avez-vous fait, que s'est-il passé, et à quoi vous attendiez-vous ?</value>
+  </data>
+  <data name="ReportAttached" xml:space="preserve">
+    <value>Les versions de Yeetle et de Windows sont ajoutées. Rien d'autre.</value>
+  </data>
+  <data name="ReportSend" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="ReportSent" xml:space="preserve">
+    <value>Envoyé, merci ! Vous pouvez le suivre ici :</value>
+  </data>
+  <data name="ReportInBrowser" xml:space="preserve">
+    <value>Votre message est prêt sur GitHub dans votre navigateur : cliquez sur Create là-bas pour l'envoyer. Il faut un compte GitHub gratuit ; sinon, envoyez un e-mail (onglet Contact).</value>
+  </data>
+  <data name="ReportPaste" xml:space="preserve">
+    <value>Il était trop long pour le lien, il est donc copié : collez-le (Ctrl+V) dans la description sur GitHub.</value>
+  </data>
+  <data name="ContactIntro" xml:space="preserve">
+    <value>Yeetle est fait par ZiL. Dites bonjour !</value>
+  </data>
+  <data name="ContactEmail" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="ContactTwitter" xml:space="preserve">
+    <value>Twitter / X</value>
+  </data>
+  <data name="ContactGitHub" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="ContactIssues" xml:space="preserve">
+    <value>Suivi des tickets</value>
+  </data>
+  <data name="ContactReleases" xml:space="preserve">
+    <value>Nouveautés</value>
+  </data>
+  <data name="ContactPayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="ContactSupport" xml:space="preserve">
+    <value>Cette app a pris environ {0} heures à faire, et elle est gratuite. Si elle vous fait gagner du temps, un petit soutien fait très plaisir.</value>
+  </data>
+  <data name="ContactSupportButton" xml:space="preserve">
+    <value>Soutenir Yeetle</value>
+  </data>
 </root>

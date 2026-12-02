@@ -334,6 +334,8 @@ Settings are reachable at any time, including during a session; anything configu
 | Your stats | Share usage statistics on/off (on by default), with what is shared; then the user's own numbers as a plain list: time in each state, clips, sessions, top games and tags (#21) |
 | Appearance | Colour theme (Suki blue by default, Neon violet, Ember; Keep stays green, Yeet red and Skip grey in every theme), animated background (on by default), reduce motion (no drifting background, press motion or decision flash); all apply at once (#69) |
 | General | Language (English, French; Windows' language until one is picked), check for updates now (with its result) and at startup (on by default), keep running in the background (on by default) and start with Windows (off by default, #125) |
+| Report / Feedback | Second to last: a small form (bug, idea or something else; a title; a description) that becomes a public issue on GitHub (#119) |
+| Contact | Always last: email, Twitter, GitHub, issue tracker, releases and PayPal, and a line asking for support with a rough estimate of the hours Yeetle took (`YeetleLinks.HoursSpent`) |
 
 ## 12. Telemetry, donations, updates and license
 
@@ -351,6 +353,8 @@ Yeetle is free, open source under GPL-3.0, funded by PayPal donations, and updat
 - Because the install ID makes the data pseudonymous under GDPR, a short privacy notice is needed before v1.0.
 
 **Support question (ZiL, 2026-12-03).** Every 30 days or every 100 clips decided, whichever comes first, with more than 5 days between two questions; at app start or after a session, never mid-session and never from the tray. Short and casual: "Yeetle is 100% free. No ads…", with three answers: "I'll tell a friend" (shows the download link with a Copy button, and nothing else), "I'd rather throw you some cash" (opens PayPal's donation page in the browser), and "Nope". The answers are counted.
+
+**Report form (ZiL, 2026-12-03, #119).** Sent only when the user presses Send. Yeetle's server makes the GitHub issue, with the Yeetle and Windows versions and nothing else added; the GitHub token is only on the server. Without a server, or when it fails, the browser opens GitHub's own form filled in, which needs a GitHub account. The form says the issue is public.
 
 **Updates (MVP).** Velopack with GitHub Releases. Yeetle checks in the background at startup and never updates during a session. A version found is asked about once no session is running (and after any first-scan question): "Update from 0.0.1 to 0.0.2 was found. Would you like to update now?" with Yes (download and restart), Skip this version (not offered again at startup; Settings' Check now still finds it) and Later. Outside sessions the top bar also shows "Update to X.Y.Z" until the next startup; one click downloads and restarts, and a session started during the download is paused first, as when closing. A failed check is only logged. Installation is per-user and needs no administrator rights. The app installs to `%LOCALAPPDATA%\YeetleApp\`, apart from the user's data in `%LOCALAPPDATA%\Yeetle\` (section 10), so updates and uninstalling never touch the data.
 

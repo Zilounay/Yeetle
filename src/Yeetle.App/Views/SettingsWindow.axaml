@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Yeetle.App.ViewModels"
+        xmlns:feedback="using:Yeetle.Application.Feedback"
         xmlns:res="using:Yeetle.App.Resources"
         xmlns:controls="using:Yeetle.App.Controls"
         x:Class="Yeetle.App.Views.SettingsWindow"
@@ -469,6 +470,69 @@
                             </ItemsControl>
                             <TextBlock Classes="hint" Text="{res:Tr StatsTimeSince}" />
                         </StackPanel>
+                        </Panel>
+                        <!-- Report / Feedback (#119). -->
+                        <Panel IsVisible="{Binding IsReport}">
+                            <Border Classes="glass" Padding="22" DataContext="{Binding Report}">
+                                <StackPanel Classes="card" Spacing="8">
+                                    <TextBlock FontSize="15" TextWrapping="Wrap" Text="{res:Tr ReportIntro}" />
+                                    <TextBlock Classes="label" Text="{res:Tr ReportKindLabel}" />
+                                    <Border Classes="segmented" HorizontalAlignment="Left">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <Button Classes="segment" Classes.chosen="{Binding IsBug}" Content="{res:Tr ReportBug}"
+                                                    Command="{Binding UseKindCommand}" CommandParameter="{x:Static feedback:FeedbackKind.Bug}" />
+                                            <Button Classes="segment" Classes.chosen="{Binding IsIdea}" Content="{res:Tr ReportIdea}"
+                                                    Command="{Binding UseKindCommand}" CommandParameter="{x:Static feedback:FeedbackKind.Idea}" />
+                                            <Button Classes="segment" Classes.chosen="{Binding IsOther}" Content="{res:Tr ReportOther}"
+                                                    Command="{Binding UseKindCommand}" CommandParameter="{x:Static feedback:FeedbackKind.Other}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <TextBlock Classes="label" Text="{res:Tr ReportTitleLabel}" />
+                                    <TextBox Text="{Binding Title}" MaxLength="120" PlaceholderText="{res:Tr ReportTitleHint}" />
+                                    <TextBlock Classes="label" Text="{res:Tr ReportMessageLabel}" />
+                                    <TextBox Text="{Binding Message}" MaxLength="5000" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="140"
+                                             MaxHeight="300" VerticalContentAlignment="Top" PlaceholderText="{res:Tr ReportMessageHint}" />
+                                    <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr ReportAttached}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <Button Classes="primary" Content="{res:Tr ReportSend}" Command="{Binding SendCommand}" />
+                                        <ProgressBar Classes="busy on" Width="100" VerticalAlignment="Center" IsVisible="{Binding SendCommand.IsRunning}" />
+                                    </StackPanel>
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding Outcome}"
+                                               IsVisible="{Binding Outcome, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                    <Button Classes="link" HorizontalAlignment="Left" Content="{Binding IssueUrl}" Command="{Binding OpenIssueCommand}"
+                                            IsVisible="{Binding IssueUrl, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                </StackPanel>
+                            </Border>
+                        </Panel>
+
+                        <!-- Contact, always the last section. -->
+                        <Panel IsVisible="{Binding IsContact}">
+                            <StackPanel Spacing="20" DataContext="{Binding Contact}">
+                                <Border Classes="glass" Padding="22">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Classes="h2" Text="{res:Tr ContactIntro}" />
+                                        <ItemsControl ItemsSource="{Binding Rows}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:ContactRow">
+                                                    <Grid ColumnDefinitions="200,*" Margin="0,2">
+                                                        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{Binding Label}" />
+                                                        <Button Grid.Column="1" Classes="link" HorizontalAlignment="Left" Content="{Binding Text}"
+                                                                Command="{Binding $parent[ItemsControl].((vm:ContactViewModel)DataContext).OpenCommand}"
+                                                                CommandParameter="{Binding Link}" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                                <Border Classes="glass" Padding="22">
+                                    <StackPanel Spacing="12">
+                                        <TextBlock FontSize="15" TextWrapping="Wrap" Text="{Binding SupportText}" />
+                                        <Button Classes="primary" HorizontalAlignment="Left" Content="{res:Tr ContactSupportButton}"
+                                                Command="{Binding SupportCommand}" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
                         </Panel>
                     </StackPanel>
                 </ScrollViewer>

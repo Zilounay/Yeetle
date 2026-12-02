@@ -26,6 +26,8 @@ public enum SettingsSection
     Appearance,
     General,
     Statistics,
+    Report,
+    Contact,
 }
 
 // Read aloud by screen readers by its label.
@@ -58,7 +60,8 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsLibrary), nameof(IsHotkeys), nameof(IsPlayer), nameof(IsReview),
-        nameof(IsLibraryView), nameof(IsData), nameof(IsAppearance), nameof(IsGeneral), nameof(IsStatistics))]
+        nameof(IsLibraryView), nameof(IsData), nameof(IsAppearance), nameof(IsGeneral), nameof(IsStatistics), nameof(IsReport),
+        nameof(IsContact))]
     private SettingsSectionItem _selectedSection;
 
     // Library
@@ -175,8 +178,11 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
 
     public SettingsViewModel(SettingsService settings, IDialogs dialogs, ScanScheduler scans, ExplorerViewModel explorer,
         MainWindowViewModel main, IBackups backups, IShell shell, IAppRestart restart, IDatabaseStartup database,
-        HotkeysViewModel hotkeys, IStartWithWindows startWithWindows, StatisticsViewModel statistics)
+        HotkeysViewModel hotkeys, IStartWithWindows startWithWindows, StatisticsViewModel statistics,
+        ReportViewModel report, ContactViewModel contact)
     {
+        Report = report;
+        Contact = contact;
         Statistics = statistics;
         _startWithWindows = startWithWindows;
         Hotkeys = hotkeys;
@@ -224,6 +230,10 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
 
     public StatisticsViewModel Statistics { get; }
 
+    public ReportViewModel Report { get; }
+
+    public ContactViewModel Contact { get; }
+
     public IReadOnlyList<SpeedOptionViewModel> Speeds { get; }
 
     public IReadOnlyList<ColourThemeOption> ColourThemes { get; }
@@ -237,6 +247,8 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
     public bool IsAppearance => SelectedSection.Section == SettingsSection.Appearance;
     public bool IsGeneral => SelectedSection.Section == SettingsSection.General;
     public bool IsStatistics => SelectedSection.Section == SettingsSection.Statistics;
+    public bool IsReport => SelectedSection.Section == SettingsSection.Report;
+    public bool IsContact => SelectedSection.Section == SettingsSection.Contact;
 
     // A backup cannot replace the database under a running session.
     public bool CanRestoreNow => !_main.Session.IsActive;
@@ -280,6 +292,7 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
         OnPropertyChanged(nameof(IsFrench));
         OnPropertyChanged(nameof(Version));
         UpdateResult = string.Empty;
+        Contact.Relocalize();
         Hotkeys.Relocalize();
         Speeds.ToList().ForEach(s => s.Relocalize());
         foreach (var theme in ColourThemes)
@@ -301,6 +314,8 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
         new(SettingsSection.Appearance, Strings.SettingsAppearance),
         new(SettingsSection.General, Strings.SettingsGeneral),
         new(SettingsSection.Statistics, Strings.SettingsStatistics),
+        new(SettingsSection.Report, Strings.SettingsReport),
+        new(SettingsSection.Contact, Strings.SettingsContact),
     ];
 
     // The colours change at once, in every window (#69).
