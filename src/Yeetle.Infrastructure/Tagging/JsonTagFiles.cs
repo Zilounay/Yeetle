@@ -33,6 +33,10 @@ public sealed class JsonTagFiles(AppPaths paths) : ITagFiles
     private const string RequiredKey = "required";
     private const string TagsKey = "tags";
     private const string TagKey = "tag";
+    // How a game is recognized for pre-tagging (#127): { "detect": { "programs": [...], "names": [...] } }.
+    private const string DetectKey = "detect";
+    private const string ProgramsKey = "programs";
+    private const string NamesKey = "names";
     private const string PickOne = "one";
     private const string PickMany = "many";
 
@@ -251,12 +255,72 @@ public sealed class JsonTagFiles(AppPaths paths) : ITagFiles
             throw Problem(place, $"A tag must be a name in quotes, or {{ \"{TagKey}\": \"Name\", \"{TagsKey}\": [ ... ] }}.");
         var name = Name(element, TagKey, place);
         List<string> tagPlace = [.. place, name];
-        CheckKeys(element, [TagKey, TagsKey, BoxesKey], Describe(tagPlace));
+        CheckKeys(element, [TagKey, TagsKey, BoxesKey, DetectKey], Describe(tagPlace));
+        if (element.TryGetProperty(DetectKey, out var detect))
+            Detect(detect, tagPlace);
         var boxes = new List<TemplateBox>();
         if (element.TryGetProperty(TagsKey, out _))
             boxes.Add(TemplateBox.Unnamed(Items(element, TagsKey, tagPlace).Select(e => Tag(e, tagPlace)).ToList()));
         boxes.AddRange(Boxes(element, BoxesKey, tagPlace));
         return new TemplateTag(name, boxes);
+    }
+
+    // The programs and other names of a game tag (#127). Checked when the file is read, used only by
+    // LoadGameSignatures: a tags file adds no detection to the library.
+    private static (List<string> Programs, List<string> Names) Detect(JsonElement detect, IReadOnlyList<string> place)
+    {
+        if (detect.ValueKind != JsonValueKind.Object)
+            throw Problem(place, $"\"{DetectKey}\" must be {{ \"{ProgramsKey}\": [ ... ], \"{NamesKey}\": [ ... ] }}.");
+        List<string> detectPlace = [.. place, DetectKey];
+        CheckKeys(detect, [ProgramsKey, NamesKey], Describe(detectPlace));
+        return (Items(detect, ProgramsKey, detectPlace).Select(p => CheckName(p.ValueKind == JsonValueKind.String ? p.GetString() : null, detectPlace)).ToList(),
+            Items(detect, NamesKey, detectPlace).Select(n => CheckName(n.ValueKind == JsonValueKind.String ? n.GetString() : null, detectPlace)).ToList());
+    }
+
+    // The games of a file's top Game box that say how to recognize them.
+    public static IReadOnlyList<GameSignature> GameSignatures(string text)
+    {
+        Parse(text);
+        using var document = JsonDocument.Parse(text, Options);
+        return Items(document.RootElement, BoxesKey, [])
+            .Where(b => b.TryGetProperty(BoxKey, out var box) && box.GetString() == StarterTags.GameBox)
+            .SelectMany(b => Items(b, TagsKey, []))
+            .Where(t => t.ValueKind == JsonValueKind.Object && t.TryGetProperty(DetectKey, out _))
+            .Select(t =>
+            {
+                var name = Name(t, TagKey, []);
+                var (programs, names) = Detect(t.GetProperty(DetectKey), [name]);
+                return new GameSignature(name, programs, names);
+            })
+            .ToList();
+    }
+
+    // Every way to recognize a game (#127): the starter files, then the user's tags file, merged by
+    // game. A file that cannot be read adds nothing.
+    public IReadOnlyList<GameSignature> LoadGameSignatures()
+    {
+        var texts = typeof(JsonTagFiles).Assembly.GetManifestResourceNames()
+            .Where(n => n.StartsWith(StarterPrefix, StringComparison.Ordinal) && n.EndsWith(JsonExtension, StringComparison.Ordinal))
+            .Select(Resource)
+            .ToList();
+        if (File.Exists(paths.Tags))
+            texts.Add(File.ReadAllText(paths.Tags));
+        var signatures = new List<GameSignature>();
+        foreach (var text in texts)
+        {
+            try
+            {
+                signatures.AddRange(GameSignatures(text));
+            }
+            catch (TagFileException)
+            {
+                // Reported where the file is imported; here it only recognizes nothing.
+            }
+        }
+        return signatures.GroupBy(s => s.Game, StringComparer.OrdinalIgnoreCase)
+            .Select(g => new GameSignature(g.Key, g.SelectMany(s => s.Programs).Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
+                g.SelectMany(s => s.Names).Distinct(StringComparer.OrdinalIgnoreCase).ToList()))
+            .ToList();
     }
 
     // The array under key, or nothing when the key is absent.

@@ -117,7 +117,8 @@ A session runs through every New clip, oldest recording first, one clip at a tim
 
 **Deciding.** Enter keeps, Del yeets, Shift+Right moves on without deciding (a skip), Shift+Left goes back. Keep and Yeet move to the next clip. Any decision can be changed until the session ends. Ctrl+Z undoes the last actions (decisions, tags, markers) step by step.
 
-**Sticky tags.** When the next clip has no tags yet, the tags of the previous clip are applied to it automatically and shown as carried over, so a run of Dota clips needs no re-tagging. Removing one is a single click.
+**Sticky tags.** When the next clip has no tags yet, the tags of the previous clip are applied to it automatically and shown as carried over, so a run of Dota clips needs no re-tagging. Removing one is a single click. A clip Yeetle pre-tagged with its game (see Pre-tagging, section 6) and nothing else still gets the previous clip's tags when that clip has the same game; from another game nothing carries over. Pre-applied tags look like carried-over ones, with their own hint ("Yeetle pre-tagged the game it found"); Keep confirms them.
+
 
 **Required boxes (soft).** If a visible required box is empty when the user presses Keep, the box flashes red and the clip is not kept; pressing Keep again keeps it anyway.
 
@@ -197,6 +198,8 @@ Boxes (in brackets) are never put on a clip or in a filename; everything else is
 - "Reset tags..." (#69 review) is the one exception, asked for by the user: after a warning and a backup, the vocabulary becomes exactly the picked file (`default-tags.json` for the shipped tags). Boxes and tags the file does not have are deleted (retired, so clips keep them), deleted ones it has come back, and names, order and rules follow the file. A node is found again by its remembered path, then by name under the same parent, so clips keep their tags and tags keep their hotkeys and colours.
 - Every box and tag a file brings is remembered by its path (its names from the top). A path seen before is never created again, so a tag renamed or deleted in the Tag Manager stays renamed or deleted. A path seen for the first time reuses a box or tag of the same name (ignoring case) under the same parent, so tags made by hand are not doubled; a deleted one of that name counts as deleted.
 - `tags.json` is not rewritten by Yeetle once it exists, so it does not follow Tag Manager changes. Exporting the vocabulary to a file is a later idea (`docs/IDEAS.md`).
+
+**Pre-tagging (#127, #130; decided 2026-12-02).** New clips get their game's tag before the user sees them, logic only (AI auto-tagging stays a non-goal). Settings › Library › "Enable pre-tagging of clips", on by default, with an ⓘ that says how it works. After each scan (not while live, see section 4), every New clip with no tags, not looked at yet, is looked at once. The game comes from, most reliable first: the programs running when a fresh clip (under 2 minutes old) is scanned; the capture app's folder and file names (ShadowPlay, Medal, AMD sort by game); the OBS scene at the clip's time; the programs OBS capture sources point at then. OBS's past is read from its own logs (`%APPDATA%\obs-studio\logs`: scene switches, capture sources' executables and hooked processes, with their times), locally and read-only, so it also works on two-PC setups through scene names. The first source naming any game decides; if it names several, the next ones narrow them down; never a guess. The tag is the game's tag in the top Game box, applied as automatic (`ClipTags.Auto`) and never to a clip already decided or already tagged; committing a session confirms it. Each starter game says how to recognize it in its file: `"detect": { "programs": [...], "names": [...] }` (looked up, not guessed; names under 4 letters only match a whole folder or scene name); the user's tags file can add its own. Only the game is kept, as a tag; nothing about the user's programs is stored.
 
 **Names and filenames.** Tag names can use any characters and alphabets, Cyrillic included. Only when renaming files does Yeetle build a filename-safe version: it removes the characters Windows forbids (`\ / : * ? " < > |`), control characters and trailing dots or spaces, avoids reserved names such as CON or NUL, and keeps letters as they are. Box names never appear in filenames. Case-insensitive search is done in C#, since SQLite only folds A–Z.
 
@@ -320,7 +323,7 @@ Settings are reachable at any time, including during a session; anything configu
 
 | Area | Settings |
 | --- | --- |
-| Library | Source folders (a window: add, remove, include subfolders), supported extensions, Rescan, scan while live (off by default, #141) |
+| Library | Source folders (a window: add, remove, include subfolders), supported extensions, Rescan, pre-tagging of clips (on by default, #130), scan while live (off by default, #141) |
 | Hotkeys | Every action's keys (add with "+ Key" then the key, remove with ×), tag hotkeys listed (set in the Tag Manager), rejects duplicates (one key = one action), restore defaults |
 | Player | Default speed, default volume, seek steps (default 5 s, and 30 s with Ctrl), volume step (default 5), theatre mode, background preparation of neighbouring clips (on/off, for low-memory PCs) |
 | Review | Sticky tags on/off, marker offset (default 1 s before the key press) |

@@ -9,6 +9,7 @@
       "tags": [
         {
           "tag": "Battlefield 6",
+          "detect": { "programs": ["bf6.exe"], "names": ["BF6", "Battlefield6"] },
           "boxes": [
             {
               "box": "Map",

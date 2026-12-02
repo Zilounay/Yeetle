@@ -57,6 +57,9 @@ public sealed class LibrarySettings
     // Scan while live streaming (#141): off by default, so a stream never shares the disk with Yeetle.
     // On, clips come in during the stream and are ready when it ends.
     public bool ScanWhileLive { get; set; }
+
+    // Pre-tagging (#127, #130): new clips get their game's tag before the user sees them. On by default.
+    public bool PreTagClips { get; set; } = true;
 }
 
 // Defaults from spec §11.

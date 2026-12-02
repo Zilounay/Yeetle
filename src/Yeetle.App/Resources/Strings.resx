@@ -1438,4 +1438,10 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="AutoTagsHint" xml:space="preserve">
     <value>Yeetle pre-tagged the game it found. One click removes it; Keep confirms it.</value>
   </data>
+  <data name="PreTagLabel" xml:space="preserve">
+    <value>Enable pre-tagging of clips</value>
+  </data>
+  <data name="PreTagInfo" xml:space="preserve">
+    <value>New clips get their game's tag before you see them. Yeetle reads which game you were playing from the game running, the folders and file names of capture apps, and OBS (its scenes and capture sources, from its log). Nothing leaves your PC and your videos are never changed. One click removes a pre-applied tag.</value>
+  </data>
 </root>

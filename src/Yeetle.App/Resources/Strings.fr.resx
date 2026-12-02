@@ -1438,4 +1438,10 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="AutoTagsHint" xml:space="preserve">
     <value>Yeetle a pré-tagué le jeu trouvé. Un clic le retire ; Garder le confirme.</value>
   </data>
+  <data name="PreTagLabel" xml:space="preserve">
+    <value>Activer le pré-tag des clips</value>
+  </data>
+  <data name="PreTagInfo" xml:space="preserve">
+    <value>Les nouveaux clips reçoivent le tag de leur jeu avant que vous les voyiez. Yeetle sait à quoi vous jouiez grâce au jeu lancé, aux dossiers et noms de fichiers des applis de capture, et à OBS (ses scènes et sources de capture, lues dans son journal). Rien ne quitte votre PC et vos vidéos ne sont jamais modifiées. Un clic retire un tag pré-appliqué.</value>
+  </data>
 </root>

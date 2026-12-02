@@ -9,6 +9,7 @@
       "tags": [
         {
           "tag": "Rob Run",
+          "detect": { "programs": ["ROB RUN.exe"], "names": ["RobRun"] },
           "boxes": [
             {
               "box": "Location",

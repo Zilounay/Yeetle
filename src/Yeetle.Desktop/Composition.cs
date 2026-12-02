@@ -54,6 +54,7 @@ internal static class Composition
             .AddSingleton<TagFileImport>()
             .AddSingleton<UpdateChecker>()
             .AddSingleton<RecordingFolderFinder>()
+            .AddSingleton<PreTagger>()
             // Infrastructure
             .AddSingleton<ILog, FileLog>()
             .AddSingleton<SqliteConnectionFactory>()
@@ -63,6 +64,9 @@ internal static class Composition
             .AddSingleton<ILibraryStore, SqliteLibraryStore>()
             .AddSingleton<IClipFiles, FileSystemClipFiles>()
             .AddSingleton<ILiveCheck, ObsLiveCheck>()
+            .AddSingleton<IObsHistory>(_ => new ObsLogHistory())
+            .AddSingleton<IRunningPrograms, RunningPrograms>()
+            .AddSingleton<IPreTagStore, SqlitePreTagStore>()
             .AddSingleton<IRecordingFolderSources, CaptureAppFolders>()
             .AddSingleton<ISessionStore, SqliteSessionStore>()
             .AddSingleton<SqliteTagStore>()

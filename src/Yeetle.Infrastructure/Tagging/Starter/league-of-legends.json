@@ -9,6 +9,7 @@
       "tags": [
         {
           "tag": "League of Legends",
+          "detect": { "programs": ["League of Legends.exe"], "names": ["LoL"] },
           "boxes": [
             {
               "box": "Champion",

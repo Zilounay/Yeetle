@@ -88,6 +88,16 @@
                                 <TextBlock Classes="hint" Text="{res:Tr ExtensionsHint}" />
                                 <TextBlock Classes="problem" Text="{Binding ExtensionsProblem}"
                                            IsVisible="{Binding ExtensionsProblem, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                <!-- Pre-tagging (#127, #130): on by default; the ⓘ says how it works. -->
+                                <Grid Classes="setting" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <TextBlock Classes="h3" TextWrapping="Wrap" Text="{res:Tr PreTagLabel}" />
+                                        <TextBlock Classes="hint" FontSize="15" VerticalAlignment="Center" Text="ⓘ"
+                                                   ToolTip.Tip="{res:Tr PreTagInfo}" AutomationProperties.Name="{res:Tr PreTagInfo}" />
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding PreTagClips}"
+                                                  AutomationProperties.Name="{res:Tr PreTagLabel}" />
+                                </Grid>
                                 <!-- Scanning while live streaming (#141): off by default. -->
                                 <Grid Classes="setting" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
                                     <StackPanel Spacing="2">

@@ -9,6 +9,7 @@
       "tags": [
         {
           "tag": "Escape from Tarkov",
+          "detect": { "programs": ["EscapeFromTarkov.exe"], "names": ["Tarkov", "EFT", "EscapeFromTarkov"] },
           "boxes": [
             {
               "box": "Map",

@@ -9,8 +9,9 @@ public enum ScanTrigger
     Rescan,
 }
 
-// Decides when scans run (spec §4) and tells listeners what each one found.
-public sealed class ScanScheduler(LibraryScanner scanner, TimeProvider clock)
+// Decides when scans run (spec §4), pre-tags what they brought in (#127), and tells listeners what
+// each one found. Without a pre-tagger (tests), clips stay as scanned.
+public sealed class ScanScheduler(LibraryScanner scanner, TimeProvider clock, PreTagger? preTagger = null)
 {
     public static readonly TimeSpan FocusInterval = TimeSpan.FromMinutes(1);
 
@@ -26,6 +27,8 @@ public sealed class ScanScheduler(LibraryScanner scanner, TimeProvider clock)
             return null;
         _lastScan = now;
         var report = await scanner.ScanAsync();
+        if (!report.PausedWhileLive)
+            await PreTagAsync();
         Scanned?.Invoke(this, report);
         return report;
     }
@@ -33,7 +36,15 @@ public sealed class ScanScheduler(LibraryScanner scanner, TimeProvider clock)
     public async Task<ScanReport> CompleteFirstScanAsync(long folderId, FirstScanChoice choice)
     {
         var report = await scanner.CompleteFirstScanAsync(folderId, choice);
+        await PreTagAsync();
         Scanned?.Invoke(this, report);
         return report;
+    }
+
+    // Between scans, so it never sees a clip halfway through being imported.
+    private async Task PreTagAsync()
+    {
+        if (preTagger is not null)
+            await scanner.WhileNotScanningAsync(preTagger.Run);
     }
 }

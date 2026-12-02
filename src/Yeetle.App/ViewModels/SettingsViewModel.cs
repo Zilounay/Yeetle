@@ -93,6 +93,10 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     private bool _scanWhileLive;
 
+    // Library: pre-tagging of new clips (#127, #130).
+    [ObservableProperty]
+    private bool _preTagClips;
+
     // Review
     [ObservableProperty]
     private bool _stickyTags;
@@ -358,6 +362,7 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
         PrepareNeighbours = values.Player.PrepareNeighbours;
         StickyTags = values.Review.StickyTags;
         ScanWhileLive = values.Library.ScanWhileLive;
+        PreTagClips = values.Library.PreTagClips;
         MarkerOffsetSeconds = (decimal)values.Review.MarkerOffsetSeconds;
         var view = values.LibraryView;
         (DefaultKept, DefaultNew, DefaultYeeted) = (view.DefaultDecisions.Contains(Decision.Kept),
@@ -403,6 +408,9 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
                 break;
             case nameof(PrepareNeighbours):
                 _ = _settings.ChangeAsync(s => s.Player.PrepareNeighbours = PrepareNeighbours);
+                break;
+            case nameof(PreTagClips):
+                _ = _settings.ChangeAsync(s => s.Library.PreTagClips = PreTagClips);
                 break;
             case nameof(ScanWhileLive):
                 _ = _settings.ChangeAsync(s => s.Library.ScanWhileLive = ScanWhileLive);

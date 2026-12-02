@@ -4327,5 +4327,23 @@ namespace Yeetle.App.Resources {
                 return ResourceManager.GetString("AutoTagsHint", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable pre-tagging of clips.
+        /// </summary>
+        public static string PreTagLabel {
+            get {
+                return ResourceManager.GetString("PreTagLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New clips get their game's tag before you see them. Yeetle reads which game you were playing from the game running, the folders and file names of capture apps, and OBS (its scenes and capture sources, from its log). Nothing leaves your PC and your videos are never changed. One click removes a pre-applied tag..
+        /// </summary>
+        public static string PreTagInfo {
+            get {
+                return ResourceManager.GetString("PreTagInfo", resourceCulture);
+            }
+        }
     }
 }
