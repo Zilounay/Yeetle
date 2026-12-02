@@ -343,7 +343,7 @@ Yeetle is free, open source under GPL-3.0, funded by PayPal donations, and updat
 
 **Usage statistics.**
 
-- On by default. The last screen of the first start says what is collected, and an existing user is asked once at startup ("Fine by me" / "Turn it off"); nothing is sent before that. One switch in Settings › Your stats turns it off.
+- On by default. The last screen of the first start says what is collected, and an existing user is asked once at startup ("Fine by me" / "Turn it off"); nothing is sent before that. One switch in Settings › Your stats turns it off. What is counted while it is off is never sent: turned on again, sharing starts with the next day.
 - Collected, per day: seconds in an active session, in Yeetle outside sessions, open behind another app, and in the tray; app starts; sessions started, committed and discarded; clips kept, yeeted and skipped; tags applied, markers, files deleted and renamed; clips per game and per tag, by name only for the games and tags Yeetle ships (the user's own count together, unnamed); and the answers to the support question. Per committed session: when it ended, its active time, and its clip, tag and marker counts. Plus the app version, Windows version, language, and a random install ID.
 - Never collected: filenames, paths, names of tags or games the user made, marker labels, or anything from the videos.
 - Recorded locally first and sent in the background at startup, then every 6 hours while Yeetle runs. A day is sent again whole when it grows, so nothing counts twice.

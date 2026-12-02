@@ -397,7 +397,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         }
         if (answer is not { } send)
             return;
-        await _settingsService.ChangeAsync(s => (s.Statistics.Send, s.Statistics.NoticeShown) = (send, true));
+        await _statistics.SetSendingAsync(send);
         await _statistics.UploadAsync();
     }
 

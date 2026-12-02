@@ -1546,9 +1546,6 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="StatsSendLabel" xml:space="preserve">
     <value>Share usage statistics</value>
   </data>
-  <data name="StatsSendHint" xml:space="preserve">
-    <value>Helps ZiL see what to improve: counts and durations of sessions, clips, tags and time in the app, the games and tags that come with Yeetle, what you click in the support question, and the Yeetle and Windows versions and language, under a random ID. Never file names, folders, videos, or tags you made.</value>
-  </data>
   <data name="StatsNoticeTitle" xml:space="preserve">
     <value>Usage statistics</value>
   </data>
@@ -1587,5 +1584,8 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   </data>
   <data name="SupportClose" xml:space="preserve">
     <value>Close</value>
+  </data>
+  <data name="StatsSendHint" xml:space="preserve">
+    <value>Helps ZiL see what to improve. Shared, under a random ID: how often and how long Yeetle is used, sessions, clips kept, yeeted and skipped, tags, markers, files deleted or renamed, the games and tags that come with Yeetle, your clicks in the support question and links, whether you used the report form, and the Yeetle and Windows versions and language. Never file names, folders, videos, or the names of tags and games you made.</value>
   </data>
 </root>

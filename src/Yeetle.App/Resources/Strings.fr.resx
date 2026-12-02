@@ -1546,9 +1546,6 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="StatsSendLabel" xml:space="preserve">
     <value>Partager les statistiques d'utilisation</value>
   </data>
-  <data name="StatsSendHint" xml:space="preserve">
-    <value>Aide ZiL à voir quoi améliorer : nombres et durées des sessions, clips, tags et temps passé, les jeux et tags fournis avec Yeetle, vos clics dans la question de soutien, et les versions de Yeetle et Windows et la langue, sous un identifiant aléatoire. Jamais les noms de fichiers, les dossiers, les vidéos ni les tags que vous créez.</value>
-  </data>
   <data name="StatsNoticeTitle" xml:space="preserve">
     <value>Statistiques d'utilisation</value>
   </data>
@@ -1587,5 +1584,8 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   </data>
   <data name="SupportClose" xml:space="preserve">
     <value>Fermer</value>
+  </data>
+  <data name="StatsSendHint" xml:space="preserve">
+    <value>Aide ZiL à voir quoi améliorer. Partagé, sous un identifiant aléatoire : combien de fois et combien de temps Yeetle est utilisé, les sessions, les clips gardés, yeetés et passés, les tags, les marqueurs, les fichiers supprimés ou renommés, les jeux et tags fournis avec Yeetle, vos clics dans la question et les liens de soutien, si vous avez utilisé le formulaire d'avis, et les versions de Yeetle et Windows et la langue. Jamais les noms de fichiers, les dossiers, les vidéos, ni les noms des tags et jeux que vous créez.</value>
   </data>
 </root>

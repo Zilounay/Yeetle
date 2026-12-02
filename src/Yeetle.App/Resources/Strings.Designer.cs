@@ -4653,15 +4653,6 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Helps ZiL see what to improve: counts and durations of sessions, clips, tags and time in the app, the games and tags that come with Yeetle, what you click in the support question, and the Yeetle and Windows versions and language, under a random ID. Never file names, folders, videos, or tags you made..
-        /// </summary>
-        public static string StatsSendHint {
-            get {
-                return ResourceManager.GetString("StatsSendHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Usage statistics.
         /// </summary>
         public static string StatsNoticeTitle {
@@ -4775,6 +4766,15 @@ namespace Yeetle.App.Resources {
         public static string SupportClose {
             get {
                 return ResourceManager.GetString("SupportClose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Helps ZiL see what to improve. Shared, under a random ID: how often and how long Yeetle is used, sessions, clips kept, yeeted and skipped, tags, markers, files deleted or renamed, the games and tags that come with Yeetle, your clicks in the support question and links, whether you used the report form, and the Yeetle and Windows versions and language. Never file names, folders, videos, or the names of tags and games you made..
+        /// </summary>
+        public static string StatsSendHint {
+            get {
+                return ResourceManager.GetString("StatsSendHint", resourceCulture);
             }
         }
     }

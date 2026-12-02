@@ -83,6 +83,9 @@ public interface IUsageStore
 
     // Everything up to that day is on the server; the day itself is sent again next time, as it may grow.
     void MarkSent(DateTime day);
+
+    // Days before this one are never sent, whatever MarkSent says.
+    void NeverSendBefore(DateTime day);
 }
 
 // Yeetle's own server (server/README.md), which keeps the statistics and the dashboard.

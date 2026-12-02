@@ -12,6 +12,7 @@ public sealed class SqliteUsageStore(AppPaths paths) : IUsageStore
 {
     private const string DayFormat = "yyyy-MM-dd";
     private const string SentThroughKey = "SentThrough";
+    private const string SendFromKey = "SendFrom";
 
     private const string Schema =
         """
@@ -79,18 +80,24 @@ public sealed class SqliteUsageStore(AppPaths paths) : IUsageStore
     public (IReadOnlyList<UsageCounter> Counters, IReadOnlyList<StoredSession> Sessions) Unsent()
     {
         using var connection = Open();
-        var since = connection.ExecuteScalar<string?>("SELECT Value FROM State WHERE Key = @key;", new { key = SentThroughKey }) ?? string.Empty;
+        // Days are text that sorts in time order: the later of the two limits counts.
+        var since = connection.ExecuteScalar<string?>("SELECT MAX(Value) FROM State WHERE Key IN (@SentThroughKey, @SendFromKey);",
+            new { SentThroughKey, SendFromKey }) ?? string.Empty;
         var counters = connection.Query<(string Day, string Name, long Value)>(
                 "SELECT Day, Name, Value FROM Counters WHERE Day >= @since ORDER BY Day, Name;", new { since })
             .Select(c => new UsageCounter(c.Day, c.Name, c.Value)).ToList();
         return (counters, SessionsSince(connection, since));
     }
 
-    public void MarkSent(DateTime day)
+    public void MarkSent(DateTime day) => Remember(SentThroughKey, day);
+
+    public void NeverSendBefore(DateTime day) => Remember(SendFromKey, day);
+
+    private void Remember(string key, DateTime day)
     {
         using var connection = Open();
         connection.Execute("INSERT INTO State (Key, Value) VALUES (@key, @value) ON CONFLICT (Key) DO UPDATE SET Value = @value;",
-            new { key = SentThroughKey, value = Day(day) });
+            new { key, value = Day(day) });
     }
 
     // Dates are text that sorts in time order, so "2026-12-03 21:…" comes after "2026-12-03".

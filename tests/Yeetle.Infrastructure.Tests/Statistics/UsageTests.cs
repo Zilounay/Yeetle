@@ -107,6 +107,26 @@ public class UsageTests : IDisposable
     }
 
     [Fact]
+    public async Task What_was_counted_while_sharing_was_off_is_never_sent()
+    {
+        await _statistics.SetSendingAsync(false);
+        _statistics.Count(UsageNames.ClipsKept, 5);
+        await _statistics.FlushAsync();
+        await _statistics.SetSendingAsync(true);
+        _statistics.Count(UsageNames.AppStarts);
+        await _statistics.UploadAsync();
+        Assert.Empty(_server.Received);
+
+        Pass(24 * 3600);
+        _statistics.Count(UsageNames.MarkersAdded);
+        await _statistics.UploadAsync();
+        await _statistics.UploadAsync();
+
+        Assert.All(_server.Received, u => Assert.Equal(UsageNames.MarkersAdded, Assert.Single(u.Counters).Name));
+        Assert.NotEmpty(_server.Received);
+    }
+
+    [Fact]
     public void The_library_numbers_read_an_empty_library()
     {
         _data.Startup.Prepare();

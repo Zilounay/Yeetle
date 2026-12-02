@@ -101,6 +101,26 @@ public sealed class UsageStatistics(
         store.Add(clock.GetLocalNow().DateTime, counts);
     });
 
+    // The user's choice, made after reading what is shared. What was counted while sharing was off is
+    // never sent: turned on again, it starts with the next day, as a day is sent whole.
+    public async Task SetSendingAsync(bool send)
+    {
+        if (send && !settings.Values.Statistics.Send)
+        {
+            try
+            {
+                await Task.Run(() => store.NeverSendBefore(clock.GetLocalNow().DateTime.AddDays(1)));
+            }
+            catch (Exception e)
+            {
+                // Sharing stays off rather than sending those days.
+                log.Error("Sharing statistics could not be turned on.", e);
+                return;
+            }
+        }
+        await settings.ChangeAsync(s => (s.Statistics.Send, s.Statistics.NoticeShown) = (send, true));
+    }
+
     // Sends the unsent days when the user was told about it and left it on. Offline: next time.
     public async Task UploadAsync()
     {

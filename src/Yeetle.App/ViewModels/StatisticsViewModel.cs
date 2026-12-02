@@ -32,10 +32,14 @@ public sealed partial class StatisticsViewModel(
         {
             if (value == Send)
                 return;
-            // Deciding here is having read what is shared.
-            _ = settings.ChangeAsync(s => (s.Statistics.Send, s.Statistics.NoticeShown) = (value, true));
-            OnPropertyChanged();
+            _ = SetSendAsync(value);
         }
+    }
+
+    private async Task SetSendAsync(bool send)
+    {
+        await statistics.SetSendingAsync(send);
+        OnPropertyChanged(nameof(Send));
     }
 
     public async Task LoadAsync()
