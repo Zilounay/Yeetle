@@ -1,9 +1,12 @@
 namespace Yeetle.Application.Onboarding;
 
-// The first-time experience (#103) is turned off for now (ZiL, 2026-12-02): no setup window, no
-// intro tips, no "Replay the intro". The code stays; set this to true to bring it all back. Not a
-// const, so the code it turns off still compiles without unreachable-code warnings.
+// Which parts of the first-time experience (#103) are on. Not consts, so the code turned off still
+// compiles without unreachable-code warnings.
 public static class OnboardingSwitch
 {
-    public static readonly bool Enabled = false;
+    // The slideshow at first start (#107), on since 2026-12-03.
+    public static readonly bool Setup = true;
+
+    // The intro tips (#108, #109) and "Replay the intro": off (ZiL, 2026-12-02), code kept.
+    public static readonly bool Tips = false;
 }

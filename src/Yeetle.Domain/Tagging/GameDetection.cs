@@ -62,6 +62,17 @@ public static class GameDetector
         return null;
     }
 
+    // Folders capture apps make for what is not a game (ShadowPlay files desktop recordings there).
+    private static readonly IReadOnlySet<string> NotGames = new HashSet<string> { "desktop" };
+
+    // The game a capture app's folder is named after (Videos\NVIDIA\World Of Warcraft), exactly; null
+    // when it is no known game (#107).
+    public static string? GameOfFolder(IReadOnlyList<GameSignature> games, string folder)
+    {
+        var name = Normalize(folder);
+        return name.Length == 0 || NotGames.Contains(name) ? null : games.FirstOrDefault(g => NamesOf(g).Contains(name))?.Game;
+    }
+
     // The games among running programs: by program file, or by the name Windows shows for it.
     public static IReadOnlySet<string> GamesIn(IReadOnlyList<GameSignature> games, IReadOnlyCollection<RunningApp> apps)
     {

@@ -157,6 +157,10 @@ public sealed class OnboardingSettings
     // The setup step reached, so closing the app midway reopens it there (#107).
     public int SetupStep { get; set; }
 
+    // Games picked in the setup that have no starter tags (found from the recording folders): each gets
+    // its tag in the Game box at the end.
+    public List<string> OtherGames { get; set; } = [];
+
     // "Skip intro" was answered: no tip is shown again until "Replay the intro" (#108).
     public bool IntroSkipped { get; set; }
 

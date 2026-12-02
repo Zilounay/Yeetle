@@ -305,8 +305,8 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
     [RelayCommand]
     private Task OpenSourceFoldersAsync() => _dialogs.ShowSourceFoldersAsync();
 
-    // "Replay the intro" shows only while the first-time experience is on (OnboardingSwitch).
-    public bool ShowsIntro => OnboardingSwitch.Enabled;
+    // "Replay the intro" shows only while the intro tips are on (OnboardingSwitch).
+    public bool ShowsIntro => OnboardingSwitch.Tips;
 
     // The intro tips start again from the first (#108).
     [RelayCommand]
