@@ -25,6 +25,7 @@ public enum SettingsSection
     Data,
     Appearance,
     General,
+    Statistics,
 }
 
 // Read aloud by screen readers by its label.
@@ -36,7 +37,7 @@ public sealed record SettingsSectionItem(SettingsSection Section, string Label)
 public sealed record BackupChoice(BackupInfo Backup, string Label);
 
 // The Settings window (spec §11, decided in #20): sections on the left, each change applied and
-// saved at once, with no OK or Cancel. Privacy comes with usage statistics (#21).
+// saved at once, with no OK or Cancel. Sharing usage statistics is in Your stats (#21).
 public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
 {
     private const string ExtensionSeparators = ", ;";
@@ -57,7 +58,7 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsLibrary), nameof(IsHotkeys), nameof(IsPlayer), nameof(IsReview),
-        nameof(IsLibraryView), nameof(IsData), nameof(IsAppearance), nameof(IsGeneral))]
+        nameof(IsLibraryView), nameof(IsData), nameof(IsAppearance), nameof(IsGeneral), nameof(IsStatistics))]
     private SettingsSectionItem _selectedSection;
 
     // Library
@@ -174,8 +175,9 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
 
     public SettingsViewModel(SettingsService settings, IDialogs dialogs, ScanScheduler scans, ExplorerViewModel explorer,
         MainWindowViewModel main, IBackups backups, IShell shell, IAppRestart restart, IDatabaseStartup database,
-        HotkeysViewModel hotkeys, IStartWithWindows startWithWindows)
+        HotkeysViewModel hotkeys, IStartWithWindows startWithWindows, StatisticsViewModel statistics)
     {
+        Statistics = statistics;
         _startWithWindows = startWithWindows;
         Hotkeys = hotkeys;
         _settings = settings;
@@ -220,6 +222,8 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
 
     public HotkeysViewModel Hotkeys { get; }
 
+    public StatisticsViewModel Statistics { get; }
+
     public IReadOnlyList<SpeedOptionViewModel> Speeds { get; }
 
     public IReadOnlyList<ColourThemeOption> ColourThemes { get; }
@@ -232,6 +236,7 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
     public bool IsData => SelectedSection.Section == SettingsSection.Data;
     public bool IsAppearance => SelectedSection.Section == SettingsSection.Appearance;
     public bool IsGeneral => SelectedSection.Section == SettingsSection.General;
+    public bool IsStatistics => SelectedSection.Section == SettingsSection.Statistics;
 
     // A backup cannot replace the database under a running session.
     public bool CanRestoreNow => !_main.Session.IsActive;
@@ -254,6 +259,8 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
             _ = LoadBackupsAsync();
         if (value.Section == SettingsSection.Hotkeys)
             _ = Hotkeys.LoadTagKeysAsync();
+        if (value.Section == SettingsSection.Statistics)
+            _ = Statistics.LoadAsync();
     }
 
     // The language applies at once, everywhere, and is saved (#20).
@@ -279,6 +286,8 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
             theme.Relocalize();
         if (shown == SettingsSection.Data)
             _ = LoadBackupsAsync();
+        if (shown == SettingsSection.Statistics)
+            _ = Statistics.LoadAsync();
     }
 
     private static IReadOnlyList<SettingsSectionItem> MakeSections() =>
@@ -291,6 +300,7 @@ public sealed partial class SettingsViewModel : ViewModelBase, IDisposable
         new(SettingsSection.Data, Strings.SettingsData),
         new(SettingsSection.Appearance, Strings.SettingsAppearance),
         new(SettingsSection.General, Strings.SettingsGeneral),
+        new(SettingsSection.Statistics, Strings.SettingsStatistics),
     ];
 
     // The colours change at once, in every window (#69).

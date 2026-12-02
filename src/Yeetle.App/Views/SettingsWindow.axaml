@@ -429,6 +429,47 @@
                                 </Grid>
                             </StackPanel>
                         </Border>
+                        <!-- Your stats (#21): the user's own numbers, and the switch that shares the counts. -->
+                        <Panel IsVisible="{Binding IsStatistics}">
+                        <StackPanel Spacing="20" DataContext="{Binding Statistics}">
+                            <Border Classes="glass" Padding="22,8">
+                                <Grid Classes="setting" ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Classes="h3" Text="{res:Tr StatsSendLabel}" />
+                                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr StatsSendHint}" />
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding Send}"
+                                                  AutomationProperties.Name="{res:Tr StatsSendLabel}" />
+                                </Grid>
+                            </Border>
+                            <StackPanel Spacing="12" IsVisible="{Binding IsLoading}">
+                                <Border Classes="skeleton" Height="150" />
+                                <Border Classes="skeleton" Height="150" />
+                            </StackPanel>
+                            <ItemsControl ItemsSource="{Binding Groups}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:StatGroup">
+                                        <Border Classes="glass" Padding="22,16" Margin="0,0,0,16">
+                                            <StackPanel Spacing="8">
+                                                <TextBlock Classes="h2" Text="{Binding Title}" />
+                                                <ItemsControl ItemsSource="{Binding Rows}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate x:DataType="vm:StatRow">
+                                                            <Grid ColumnDefinitions="320,*" Margin="0,4">
+                                                                <TextBlock Classes="secondary" Text="{Binding Label}" />
+                                                                <TextBlock Grid.Column="1" FontWeight="SemiBold" Text="{Binding Value}" />
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Classes="hint" Text="{res:Tr StatsTimeSince}" />
+                        </StackPanel>
+                        </Panel>
                     </StackPanel>
                 </ScrollViewer>
             </Grid>

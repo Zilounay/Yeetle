@@ -4399,5 +4399,383 @@ namespace Yeetle.App.Resources {
                 return ResourceManager.GetString("SetupFinish", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your stats.
+        /// </summary>
+        public static string SettingsStatistics {
+            get {
+                return ResourceManager.GetString("SettingsStatistics", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not enough data yet..
+        /// </summary>
+        public static string StatsNotReady {
+            get {
+                return ResourceManager.GetString("StatsNotReady", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time.
+        /// </summary>
+        public static string StatsTimeTitle {
+            get {
+                return ResourceManager.GetString("StatsTimeTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reviewing clips.
+        /// </summary>
+        public static string StatsTimeSession {
+            get {
+                return ResourceManager.GetString("StatsTimeSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In Yeetle, outside sessions.
+        /// </summary>
+        public static string StatsTimeFocus {
+            get {
+                return ResourceManager.GetString("StatsTimeFocus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open, but ignored.
+        /// </summary>
+        public static string StatsTimeOpen {
+            get {
+                return ResourceManager.GetString("StatsTimeOpen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waiting in the tray.
+        /// </summary>
+        public static string StatsTimeTray {
+            get {
+                return ResourceManager.GetString("StatsTimeTray", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Times opened.
+        /// </summary>
+        public static string StatsStarts {
+            get {
+                return ResourceManager.GetString("StatsStarts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clips.
+        /// </summary>
+        public static string StatsClipsTitle {
+            get {
+                return ResourceManager.GetString("StatsClipsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In your library.
+        /// </summary>
+        public static string StatsClipsTotal {
+            get {
+                return ResourceManager.GetString("StatsClipsTotal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kept.
+        /// </summary>
+        public static string StatsClipsKept {
+            get {
+                return ResourceManager.GetString("StatsClipsKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yeeted.
+        /// </summary>
+        public static string StatsClipsYeeted {
+            get {
+                return ResourceManager.GetString("StatsClipsYeeted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waiting for review.
+        /// </summary>
+        public static string StatsClipsNew {
+            get {
+                return ResourceManager.GetString("StatsClipsNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total length.
+        /// </summary>
+        public static string StatsClipsLength {
+            get {
+                return ResourceManager.GetString("StatsClipsLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Markers.
+        /// </summary>
+        public static string StatsMarkers {
+            get {
+                return ResourceManager.GetString("StatsMarkers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sessions.
+        /// </summary>
+        public static string StatsSessionsTitle {
+            get {
+                return ResourceManager.GetString("StatsSessionsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sessions finished.
+        /// </summary>
+        public static string StatsSessionsCount {
+            get {
+                return ResourceManager.GetString("StatsSessionsCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Biggest session.
+        /// </summary>
+        public static string StatsSessionsLargest {
+            get {
+                return ResourceManager.GetString("StatsSessionsLargest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clips per session, on average.
+        /// </summary>
+        public static string StatsSessionsAverage {
+            get {
+                return ResourceManager.GetString("StatsSessionsAverage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Session length, on average.
+        /// </summary>
+        public static string StatsSessionsLength {
+            get {
+                return ResourceManager.GetString("StatsSessionsLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Longest session.
+        /// </summary>
+        public static string StatsSessionsLongest {
+            get {
+                return ResourceManager.GetString("StatsSessionsLongest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Top games.
+        /// </summary>
+        public static string StatsGamesTitle {
+            get {
+                return ResourceManager.GetString("StatsGamesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Top tags.
+        /// </summary>
+        public static string StatsTagsTitle {
+            get {
+                return ResourceManager.GetString("StatsTagsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} min.
+        /// </summary>
+        public static string StatsMinutesFormat {
+            get {
+                return ResourceManager.GetString("StatsMinutesFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} h {1:00} min.
+        /// </summary>
+        public static string StatsHoursFormat {
+            get {
+                return ResourceManager.GetString("StatsHoursFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} clips.
+        /// </summary>
+        public static string StatsClipsFormat {
+            get {
+                return ResourceManager.GetString("StatsClipsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Times are counted since this version of Yeetle..
+        /// </summary>
+        public static string StatsTimeSince {
+            get {
+                return ResourceManager.GetString("StatsTimeSince", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Share usage statistics.
+        /// </summary>
+        public static string StatsSendLabel {
+            get {
+                return ResourceManager.GetString("StatsSendLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Usage statistics.
+        /// </summary>
+        public static string StatsNoticeTitle {
+            get {
+                return ResourceManager.GetString("StatsNoticeTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fine by me.
+        /// </summary>
+        public static string StatsNoticeOk {
+            get {
+                return ResourceManager.GetString("StatsNoticeOk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn it off.
+        /// </summary>
+        public static string StatsNoticeOff {
+            get {
+                return ResourceManager.GetString("StatsNoticeOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can change this at any time in Settings › Your stats..
+        /// </summary>
+        public static string StatsNoticeLater {
+            get {
+                return ResourceManager.GetString("StatsNoticeLater", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Psst….
+        /// </summary>
+        public static string SupportTitle {
+            get {
+                return ResourceManager.GetString("SupportTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yeetle is 100% free. No ads. You've gone through {0} clips with it. Help me out?.
+        /// </summary>
+        public static string SupportClips {
+            get {
+                return ResourceManager.GetString("SupportClips", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yeetle is 100% free. No ads. It's been a month or more. Help me out?.
+        /// </summary>
+        public static string SupportDays {
+            get {
+                return ResourceManager.GetString("SupportDays", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I'll tell a friend.
+        /// </summary>
+        public static string SupportShare {
+            get {
+                return ResourceManager.GetString("SupportShare", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I'd rather throw you some cash.
+        /// </summary>
+        public static string SupportCash {
+            get {
+                return ResourceManager.GetString("SupportCash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nope.
+        /// </summary>
+        public static string SupportNope {
+            get {
+                return ResourceManager.GetString("SupportNope", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send them this link, that's all it takes:.
+        /// </summary>
+        public static string SupportShareText {
+            get {
+                return ResourceManager.GetString("SupportShareText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy the link.
+        /// </summary>
+        public static string SupportCopy {
+            get {
+                return ResourceManager.GetString("SupportCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close.
+        /// </summary>
+        public static string SupportClose {
+            get {
+                return ResourceManager.GetString("SupportClose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Helps ZiL see what to improve. Shared, under a random ID: how often and how long Yeetle is used, sessions, clips kept, yeeted and skipped, tags, markers, files deleted or renamed, the games and tags that come with Yeetle, your clicks in the support question and links, whether you used the report form, and the Yeetle and Windows versions and language. Never file names, folders, videos, or the names of tags and games you made..
+        /// </summary>
+        public static string StatsSendHint {
+            get {
+                return ResourceManager.GetString("StatsSendHint", resourceCulture);
+            }
+        }
     }
 }

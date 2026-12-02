@@ -22,6 +22,9 @@ public interface ITagFiles
     // The shipped games, in the order they are offered.
     IReadOnlyList<StarterGame> LoadStarterGames();
 
+    // Blocking. The names of every game Yeetle itself knows: the shipped starter games and known games.
+    IReadOnlySet<string> LoadShippedGameNames();
+
     // Blocking. How each game is recognized for pre-tagging (#127): the starter files and the user's file.
     IReadOnlyList<GameSignature> LoadGameSignatures();
 

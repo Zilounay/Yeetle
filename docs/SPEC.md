@@ -297,7 +297,7 @@ The database holds the user's work, so it is backed up automatically, upgraded c
 | App settings | JSON file (`settings.json`, beside the database) | Kept outside the database so a broken database does not also lose the source folders. For testing, the `YEETLE_DATA_FOLDER` environment variable moves everything in this table to another folder |
 | Tags file | JSON file (`tags.json`, beside the database) | Written from the starter vocabulary at first start; editable by hand; only ever adds tags (section 6) |
 | Default tags file | JSON file (`default-tags.json`, beside the database) | The starter vocabulary of this Yeetle, written at every start, for "Reset tags..." (section 6) |
-| Telemetry | Separate SQLite file | So restoring a backup does not roll it back, and a telemetry problem never blocks the app |
+| Statistics | Separate SQLite file (`statistics.db`) | So restoring a backup does not roll it back, and a problem with it never blocks the app |
 | Backups | SQLite copies | See below |
 | Logs | Text files | Keep full file paths locally; paths are removed only if logs are ever sent |
 
@@ -321,7 +321,7 @@ Counts are adjustable in Settings. Only the database is backed up, never video f
 
 Settings are reachable at any time, including during a session; anything configurable elsewhere in this document lives here.
 
-**Window and saving (decided in #20).** Settings is its own window, like the Tag Manager, opened from the top bar or Ctrl+, (sections on the left). Every change applies at once and is saved to `settings.json`; there is no OK or Cancel, and invalid input (a key already used) is refused on the spot. The language switches live, without a restart. Privacy appears with usage statistics (#21).
+**Window and saving (decided in #20).** Settings is its own window, like the Tag Manager, opened from the top bar or Ctrl+, (sections on the left). Every change applies at once and is saved to `settings.json`; there is no OK or Cancel, and invalid input (a key already used) is refused on the spot. The language switches live, without a restart.
 
 | Area | Settings |
 | --- | --- |
@@ -331,7 +331,7 @@ Settings are reachable at any time, including during a session; anything configu
 | Review | Sticky tags on/off, marker offset (default 1 s before the key press) |
 | Library view | Default decision and file-state filters of the Explorer (every decision ticked by default, #134); once filters are changed in the Explorer, the last ones used are remembered instead, and changing the defaults (or Clear filters) brings them back |
 | Data | Backup counts per pool, open the data folder, restore a backup: a safety backup of the current database is taken, then Yeetle restarts and puts the chosen one in place before opening it (the replaced files are kept); not during a session |
-| Privacy | Usage statistics on/off |
+| Your stats | Share usage statistics on/off (on by default), with what is shared; then the user's own numbers as a plain list: time in each state, clips, sessions, top games and tags (#21) |
 | Appearance | Colour theme (Suki blue by default, Neon violet, Ember; Keep stays green, Yeet red and Skip grey in every theme), animated background (on by default), reduce motion (no drifting background, press motion or decision flash); all apply at once (#69) |
 | General | Language (English, French; Windows' language until one is picked), check for updates now (with its result) and at startup (on by default), keep running in the background (on by default) and start with Windows (off by default, #125) |
 
@@ -339,17 +339,18 @@ Settings are reachable at any time, including during a session; anything configu
 
 Yeetle is free, open source under GPL-3.0, funded by PayPal donations, and updates itself in one click.
 
-**When (decided 2026-11-28, #21).** Usage statistics and donation prompts are built before the public v1.0, not for the betas: those go to close friends for testing. #21, #23 and #24 carry the `release blocker` label, so no public release goes out without them unless ZiL decides otherwise.
+**When.** Built on 2026-12-03 at ZiL's request, for the betas too (until then planned for v1.0 only). #21, #23 and #24 keep the `release blocker` label until the server is deployed and the PayPal link is checked.
 
 **Usage statistics.**
 
-- On by default. A notice at first start explains what is collected; one switch in Settings turns it off.
-- Collected: counts and durations only (sessions, clips reviewed, kept, yeeted, skipped, tags applied, markers created, drags out, deletes, renames, time in app, playback time), app version, Windows version, and a random install ID.
-- Never collected: filenames, paths, tag names, marker labels, or anything from the videos.
-- Recorded locally first and uploaded in the background when online, so startup is never delayed.
+- On by default. The last screen of the first start says what is collected, and an existing user is asked once at startup ("Fine by me" / "Turn it off"); nothing is sent before that. One switch in Settings › Your stats turns it off. What is counted while it is off is never sent: turned on again, sharing starts with the next day.
+- Collected, per day: seconds in an active session, in Yeetle outside sessions, open behind another app, and in the tray; app starts; sessions started, committed and discarded; clips kept, yeeted and skipped; tags applied, markers, files deleted and renamed; clips per game and per tag, by name only for the games and tags Yeetle ships (the user's own count together, unnamed); and the answers to the support question. Per committed session: when it ended, its active time, and its clip, tag and marker counts. Plus the app version, Windows version, language, and a random install ID.
+- Never collected: filenames, paths, names of tags or games the user made, marker labels, or anything from the videos.
+- Recorded locally first and sent in the background at startup, then every 6 hours while Yeetle runs. A day is sent again whole when it grows, so nothing counts twice.
+- Sent to Yeetle's own server (`server/`, a Cloudflare Worker with a D1 database), which stores no IP address and shows ZiL a dashboard behind a password. While no address is set in `YeetleServer.cs`, nothing is sent.
 - Because the install ID makes the data pseudonymous under GDPR, a short privacy notice is needed before v1.0.
 
-**Donations.** PayPal only, to ZiL's account, through a donation link rather than a raw email address in the code. A prompt appears only at app start or on the session summary, never mid-session, at milestones such as 30 days of actual use or 1,000 clips yeeted. Yeetle remembers the last prompt and waits at least 14 days before another one. Each prompt offers Donate / Not now / Don't ask again.
+**Support question (ZiL, 2026-12-03).** Every 30 days or every 100 clips decided, whichever comes first, with more than 5 days between two questions; at app start or after a session, never mid-session and never from the tray. Short and casual: "Yeetle is 100% free. No ads…", with three answers: "I'll tell a friend" (shows the download link with a Copy button, and nothing else), "I'd rather throw you some cash" (opens PayPal's donation page in the browser), and "Nope". The answers are counted.
 
 **Updates (MVP).** Velopack with GitHub Releases. Yeetle checks in the background at startup and never updates during a session. A version found is asked about once no session is running (and after any first-scan question): "Update from 0.0.1 to 0.0.2 was found. Would you like to update now?" with Yes (download and restart), Skip this version (not offered again at startup; Settings' Check now still finds it) and Later. Outside sessions the top bar also shows "Update to X.Y.Z" until the next startup; one click downloads and restarts, and a session started during the download is paused first, as when closing. A failed check is only logged. Installation is per-user and needs no administrator rights. The app installs to `%LOCALAPPDATA%\YeetleApp\`, apart from the user's data in `%LOCALAPPDATA%\Yeetle\` (section 10), so updates and uninstalling never touch the data.
 
@@ -485,7 +486,7 @@ Gate: choose the player, and with it whether buttons can sit over the video.
 9. Session end: summary, commit/discard, delete and rename prompts, restore names.
 10. Explorer: list, filters, search, editing, wipe data, Windows context menu, drag out, marker window.
 11. Settings and EN/FR translations.
-12. Usage statistics and donation prompts: moved to v1.0 (#21).
+12. Usage statistics and support question (#21): built on 2026-12-03.
 13. Installer and one-click updates; first beta build to testers.
 
 **v1.0**
@@ -530,8 +531,8 @@ No product question blocks the start; these are decided at the step noted (each 
 - [x] Screen layouts for the session screen, Explorer and Tag Manager — decided in #9 (sections 5, 6, 8); tags own the number row and F-keys, speed moved to numpad + / − (section 14).
 - [x] Which chips show by default during review — decided in #62: every tag of each visible box, last used first, then most used (section 6).
 - [x] Player choice (A, B or C) — POC gate. Option A, see section 13.
-- [ ] Service that receives usage statistics (Aptabase or a small own endpoint) — before v1.0 (#21).
-- [ ] PayPal donation link to use in the app — before v1.0 (#21).
+- [ ] Service that receives usage statistics: a small own server is built (`server/`), to be deployed by ZiL (#23).
+- [ ] PayPal donation link: built from ZiL's PayPal address (`YeetleLinks.Donate`), to be checked with a real click (#24).
 - [ ] SignPath Foundation eligibility for free signing — before v1.0.
 - [ ] Check that "Yeetle" is free as a trademark and Microsoft Store name — before any logo work.
 - [x] Hotkey changes versus the earlier chat — confirmed by ZiL on 2026-11-27 (#26): marker on K (M stays Mute, as in VLC) and audio track on B (as in VLC), as in section 14.

@@ -9,6 +9,7 @@ using Yeetle.Application.Files;
 using Yeetle.Application.Library;
 using Yeetle.Application.Onboarding;
 using Yeetle.Application.Settings;
+using Yeetle.Application.Statistics;
 using Yeetle.Application.Updates;
 
 namespace Yeetle.App.ViewModels;
@@ -42,6 +43,8 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
     private readonly HashSet<long> _answered = [];
     private bool _isAsking;
     private readonly Func<SetupViewModel> _createSetup;
+    private readonly UsageStatistics _statistics;
+    private readonly IYeetleServer _server;
 
     // The first-start slideshow (#107), laid over the whole screen while it runs; null otherwise.
     [ObservableProperty]
@@ -120,8 +123,17 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         EditorViewModel editor, ScanScheduler scans, IDialogs dialogs, LoadedSettings settings, FileOperations files,
         ClipDurations durations, ClipLibrary library, UpdateChecker updates, SettingsService settingsService, LibraryLinks links,
         SourceFolders folders, ILiveCheck live, IObsActivity activity, IFolderWatcher watcher, GameActivity games,
-        Func<SetupViewModel> createSetup)
+        Func<SetupViewModel> createSetup, UsageStatistics statistics, IYeetleServer server)
     {
+        _statistics = statistics;
+        _server = server;
+        files.Done += (_, kind) =>
+        {
+            if (kind == FileOperationKind.Delete)
+                statistics.Count(UsageNames.FilesDeleted);
+            else if (kind == FileOperationKind.Rename)
+                statistics.Count(UsageNames.FilesRenamed);
+        };
         _createSetup = createSetup;
         // Which games run, noted every half minute off the UI thread, for pre-tagging (#127).
         _ = Task.Run(games.Tidy);
@@ -211,7 +223,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         explorer.OpenRequested += (_, clip) => _ = OpenClipAsync(clip);
         editor.Closed += (_, _) => _ = ShowExplorerAsync();
         // A paused or ended session goes back to the library (#69 review).
-        session.Left += (_, _) => _ = ShowExplorerPageAsync();
+        session.Left += (_, _) => _ = LeaveSessionAsync();
         // "Find clips with this tag" in the Tag Manager (#69 review).
         links.FindClipsRequested += (_, tag) => _ = FindClipsAsync(tag);
         _isTheatre = settings.Values.Player.TheatreMode;
@@ -354,7 +366,63 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         }
         await _scans.RequestAsync(ScanTrigger.Startup);
         await Session.RefreshHomeAsync();
+        await AskStatisticsAsync();
+        await AskSupportAsync();
     }
+
+    private async Task LeaveSessionAsync()
+    {
+        await ShowExplorerPageAsync();
+        await AskSupportAsync();
+    }
+
+    // Once, when statistics can be sent and the setup did not say it already (#21). Closed without an
+    // answer, nothing is sent and the next start asks again.
+    private async Task AskStatisticsAsync()
+    {
+        var values = _settings.Values.Statistics;
+        if (!_server.IsSetUp || values.NoticeShown || !values.Send || !CanAskNow)
+            return;
+        _isAsking = true;
+        bool? answer;
+        try
+        {
+            answer = await _dialogs.ChooseAsync(Resources.Strings.StatsNoticeTitle,
+                Resources.Strings.StatsSendHint + Environment.NewLine + Environment.NewLine + Resources.Strings.StatsNoticeLater,
+                [(Resources.Strings.StatsNoticeOk, true), (Resources.Strings.StatsNoticeOff, false)]);
+        }
+        finally
+        {
+            _isAsking = false;
+        }
+        if (answer is not { } send)
+            return;
+        await _statistics.SetSendingAsync(send);
+        await _statistics.UploadAsync();
+    }
+
+    // At start or after a session, never during one (#21, SupportPrompt).
+    private async Task AskSupportAsync()
+    {
+        if (await _statistics.FindSupportAskAsync() is not { } ask || !CanAskNow)
+            return;
+        _isAsking = true;
+        try
+        {
+            await _statistics.SupportAskedAsync();
+            await _dialogs.ShowSupportAsync(ask.Reason == SupportReason.Clips
+                ? string.Format(Resources.Strings.SupportClips, ask.Clips)
+                : Resources.Strings.SupportDays, name => _statistics.Count(name));
+        }
+        finally
+        {
+            _isAsking = false;
+        }
+        await AskQueuedAsync();
+    }
+
+    // One question at a time, over a window the user sees.
+    private bool CanAskNow => !_isAsking && Setup is null && !Session.IsActive && _dialogs.IsMainWindowShown;
 
     // Before the window opens, so a first start never shows the main screen first.
     public async Task PrepareAsync()

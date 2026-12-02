@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="using:Yeetle.App.Resources"
+        x:Class="Yeetle.App.Views.SupportWindow"
+        Title="{res:Tr SupportTitle}"
+        Width="620" SizeToContent="Height"
+        CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        RequestedThemeVariant="Dark" Classes="dialog">
+    <!-- The support question (#21): tell a friend, some cash, or nope. -->
+    <Panel Margin="28">
+        <StackPanel x:Name="Question" Spacing="20">
+            <TextBlock x:Name="MessageText" FontSize="17" LineHeight="26" TextWrapping="Wrap" />
+            <WrapPanel ItemSpacing="8" LineSpacing="8">
+                <Button x:Name="ShareButton" Classes="primary" Content="{res:Tr SupportShare}" />
+                <Button x:Name="CashButton" Classes="primary" Content="{res:Tr SupportCash}" />
+                <Button x:Name="NopeButton" Classes="ghost" Content="{res:Tr SupportNope}" IsCancel="True" />
+            </WrapPanel>
+        </StackPanel>
+        <StackPanel x:Name="Share" Spacing="16" IsVisible="False">
+            <TextBlock FontSize="17" TextWrapping="Wrap" Text="{res:Tr SupportShareText}" />
+            <SelectableTextBlock x:Name="LinkText" Classes="hint" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="CopyButton" Classes="primary" Content="{res:Tr SupportCopy}" />
+                <Button x:Name="CloseButton" Classes="ghost" Content="{res:Tr SupportClose}" />
+                <TextBlock x:Name="CopiedText" Classes="hint" VerticalAlignment="Center" />
+            </StackPanel>
+        </StackPanel>
+    </Panel>
+</Window>

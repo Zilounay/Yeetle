@@ -19,6 +19,8 @@ public sealed class WindowsShell(ILog log) : IShell
 
     public void OpenWithDefaultApp(string path) => Start(new ProcessStartInfo(path) { UseShellExecute = true }, path);
 
+    public void OpenLink(string url) => Start(new ProcessStartInfo(url) { UseShellExecute = true }, url);
+
     public int? ShowFileMenu(nint window, int screenX, int screenY, IReadOnlyList<string> paths, IReadOnlyList<string> ownEntries)
     {
         if (!OperatingSystem.IsWindows())

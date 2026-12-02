@@ -55,7 +55,8 @@ internal static class Program
                     services.GetRequiredService<Application.Diagnostics.IAppActivation>(),
                     services.GetRequiredService<MainWindowViewModel>,
                     services.GetRequiredService<RecoveryViewModel>,
-                    services.GetRequiredService<SettingsService>()),
+                    services.GetRequiredService<SettingsService>(),
+                    services.GetRequiredService<Application.Statistics.UsageStatistics>()),
             })
             .UsePlatformDetect()
             .LogToTrace();

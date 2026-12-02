@@ -9,6 +9,7 @@ using Yeetle.Application.Playback;
 using Yeetle.Application.Sessions;
 using Yeetle.Application.Settings;
 using Yeetle.Application.Shell;
+using Yeetle.Application.Statistics;
 using Yeetle.Application.Tagging;
 using Yeetle.Application.Updates;
 using Yeetle.Infrastructure;
@@ -16,8 +17,10 @@ using Yeetle.Infrastructure.Clips;
 using Yeetle.Infrastructure.Data;
 using Yeetle.Infrastructure.Diagnostics;
 using Yeetle.Infrastructure.Files;
+using Yeetle.Infrastructure.Online;
 using Yeetle.Infrastructure.Settings;
 using Yeetle.Infrastructure.Shell;
+using Yeetle.Infrastructure.Statistics;
 using Yeetle.Infrastructure.Tagging;
 using Yeetle.Infrastructure.Updates;
 using Yeetle.Media.Vlc;
@@ -56,6 +59,7 @@ internal static class Composition
             .AddSingleton<RecordingFolderFinder>()
             .AddSingleton<GameActivity>()
             .AddSingleton<PreTagger>()
+            .AddSingleton<UsageStatistics>()
             // Infrastructure
             .AddSingleton<ILog, FileLog>()
             .AddSingleton<SqliteConnectionFactory>()
@@ -84,6 +88,9 @@ internal static class Composition
             .AddSingleton<IFileOperationStore, SqliteFileOperationStore>()
             .AddSingleton<IFileSystem, WindowsFileSystem>()
             .AddSingleton<IAppUpdates, VelopackUpdates>()
+            .AddSingleton<IUsageStore, SqliteUsageStore>()
+            .AddSingleton<ILibraryNumbers, SqliteLibraryNumbers>()
+            .AddSingleton<IYeetleServer, YeetleServer>()
             // Media
             .AddSingleton<IClipPlayer, VlcClipPlayer>()
             .AddSingleton<IDurationReader, VlcDurationReader>()
@@ -96,6 +103,7 @@ internal static class Composition
             .AddTransient<TagManagerViewModel>()
             .AddTransient<SettingsViewModel>()
             .AddTransient<HotkeysViewModel>()
+            .AddTransient<StatisticsViewModel>()
             .AddSingleton<IAppRestart, DesktopRestart>()
             .AddTransient<SourceFoldersViewModel>()
             .AddSingleton<PlayerViewModel>()

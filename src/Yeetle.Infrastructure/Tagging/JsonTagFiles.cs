@@ -315,6 +315,9 @@ public sealed class JsonTagFiles(AppPaths paths) : ITagFiles
             .ToList();
     }
 
+    public IReadOnlySet<string> LoadShippedGameNames() =>
+        LoadStarterGames().Select(g => g.Name).Concat(KnownGames().Select(g => g.Game)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
     private static IReadOnlyList<GameSignature> KnownGames() => KnownGames(Resource(KnownGamesResource));
 
     private static IReadOnlyList<GameSignature> Merge(IEnumerable<GameSignature> signatures) =>

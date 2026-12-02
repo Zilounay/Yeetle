@@ -45,6 +45,12 @@ public interface IDialogs
     Task<bool> ShowFileResultsAsync(string title, IReadOnlyList<FileOutcome> outcomes, bool canRestoreNames,
         string? showInFolder = null);
 
+    // Whether the main window is on screen, rather than in the tray.
+    bool IsMainWindowShown { get; }
+
+    // The support question (#21); count gets the counter name of each answer.
+    Task ShowSupportAsync(string message, Action<string> count);
+
     // A question with a few answers and Cancel; null on Cancel.
     Task<T?> ChooseAsync<T>(string title, string message, IReadOnlyList<(string Label, T Value)> choices) where T : struct;
 }

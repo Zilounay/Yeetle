@@ -27,6 +27,9 @@ public sealed class AppPaths(string root)
     // "Reset tags..." can pick it (#69 review).
     public string DefaultTags => Path.Combine(Root, "default-tags.json");
 
+    // Usage statistics (spec §10), apart from the library.
+    public string Statistics => Path.Combine(Root, "statistics.db");
+
     public string Backups => Path.Combine(Root, "Backups");
 
     public string Logs => Path.Combine(Root, "Logs");
