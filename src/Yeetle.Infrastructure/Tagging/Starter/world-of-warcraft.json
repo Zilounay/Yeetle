@@ -1,0 +1,55 @@
+// Starter tags for World of Warcraft. The format is described in README.md beside this file.
+// Raids and Mythic+ dungeons are those of Midnight Season 2 (patch 12.1.5), checked on 2026-12-02
+// (Wowhead, Ten Ton Hammer, Conquest Capped). They change every season: update them with it.
+
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "World of Warcraft",
+          "detect": { "programs": ["Wow.exe", "WowClassic.exe"], "names": ["WoW", "WorldOfWarcraft"] },
+          "boxes": [
+            {
+              "box": "Content",
+              "pick": "one",
+              "tags": [
+                { "tag": "Raid", "tags": ["The Venomous Abyss", "Kith'ix"] },
+                {
+                  "tag": "Mythic+",
+                  "tags": [
+                    "Altar of Fangs", "Murder Row", "Den of Nalorakk", "The Blinding Vale", "Voidscar Arena",
+                    "King's Rest", "Temple of Sethraliss", "Ruby Life Pools"
+                  ]
+                },
+                "Delves",
+                { "tag": "PvP", "tags": ["Arena", "Solo Shuffle", "Battleground", "World PvP"] },
+                "Open world"
+              ]
+            },
+            {
+              "box": "Class",
+              "pick": "one",
+              "tags": [
+                "Death Knight", "Demon Hunter", "Druid", "Evoker", "Hunter", "Mage", "Monk",
+                "Paladin", "Priest", "Rogue", "Shaman", "Warlock", "Warrior"
+              ]
+            },
+            {
+              "box": "Role",
+              "pick": "one",
+              "tags": ["Tank", "Healer", "DPS"]
+            },
+            {
+              "box": "WoW moment",
+              "tags": ["Boss kill", "Wipe", "Clutch save", "Bad pull", "Timed key", "Depleted key", "Loot", "World first"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
