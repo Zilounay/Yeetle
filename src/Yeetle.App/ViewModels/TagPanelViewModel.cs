@@ -84,6 +84,10 @@ public sealed partial class TagPanelViewModel : ViewModelBase
     [ObservableProperty]
     private bool _hasCarriedOver;
 
+    // Yeetle pre-tagged the clip (#127): its tags look carried over, with their own hint.
+    [ObservableProperty]
+    private bool _hasAuto;
+
     [ObservableProperty]
     private bool _isEmpty;
 
@@ -184,7 +188,7 @@ public sealed partial class TagPanelViewModel : ViewModelBase
         if (!ReferenceEquals(catalog, _groupsCatalog))
             Groups.Clear();
         _groupsCatalog = catalog;
-        var wanted = TagChips.For(catalog, review.Tags, review.CarriedOver).Select(group =>
+        var wanted = TagChips.For(catalog, review.Tags, review.CarriedOver.Union(review.Auto)).Select(group =>
         {
             var warning = _showRequiredWarning && group.IsMissingRequired;
             if (Groups.FirstOrDefault(g => g.Matches(group)) is { } kept)
@@ -201,6 +205,7 @@ public sealed partial class TagPanelViewModel : ViewModelBase
         Sync(Groups, wanted);
         SelectedChips = Groups.SelectMany(g => g.Chips).Where(c => c.IsSelected).ToList();
         HasCarriedOver = !review.CarriedOver.IsEmpty;
+        HasAuto = !review.Auto.IsEmpty;
         IsEmpty = catalog.Vocabulary.InManagerOrder.Count == 0;
     }
 

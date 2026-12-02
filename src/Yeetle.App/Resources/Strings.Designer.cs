@@ -4318,5 +4318,14 @@ namespace Yeetle.App.Resources {
                 return ResourceManager.GetString("ScanWhileLiveHint", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yeetle pre-tagged the game it found. One click removes it; Keep confirms it..
+        /// </summary>
+        public static string AutoTagsHint {
+            get {
+                return ResourceManager.GetString("AutoTagsHint", resourceCulture);
+            }
+        }
     }
 }

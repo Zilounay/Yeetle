@@ -114,6 +114,53 @@ public class ReviewSessionTests
         Assert.Equal([Dota2], session.Current.CarriedOver);
     }
 
+    // Clips pre-tagged by Yeetle (#127): the second and third carry the given game.
+    private static ReviewSession StartPreTagged(TagId second, TagId third) =>
+        new(new TagRules(Create()),
+        [
+            new ClipReview(new ClipId(1), Decision.New, [], [], Visited: false),
+            new ClipReview(new ClipId(2), Decision.New, [second], [], Visited: false) { Auto = [second] },
+            new ClipReview(new ClipId(3), Decision.New, [third], [], Visited: false) { Auto = [third] },
+        ], position: 0);
+
+    [Fact]
+    public void A_clip_pre_tagged_with_the_same_game_still_gets_the_carried_over_tags()
+    {
+        var session = StartPreTagged(Dota2, Dota2);
+        session.SelectTag(Pudge);
+        session.SelectTag(Funny);
+
+        session.Keep();
+
+        Assert.Equal([Dota2, Pudge, Funny], session.Current!.Tags.OrderBy(t => t.Value));
+        Assert.Equal([Dota2], session.Current.Auto);
+        Assert.DoesNotContain(Dota2, session.Current.CarriedOver);
+    }
+
+    [Fact]
+    public void Nothing_carries_over_to_a_clip_pre_tagged_with_another_game()
+    {
+        var session = StartPreTagged(Dota2, Cs2);
+        session.Skip();
+        session.SelectTag(Pudge);
+
+        session.Keep();
+
+        Assert.Equal([Cs2], session.Current!.Tags);
+    }
+
+    [Fact]
+    public void Removing_a_pre_applied_tag_drops_its_mark()
+    {
+        var session = StartPreTagged(Dota2, Cs2);
+        session.Skip();
+
+        session.DeselectTag(Dota2);
+
+        Assert.Empty(session.Current!.Tags);
+        Assert.Empty(session.Current.Auto);
+    }
+
     [Fact]
     public void Tags_do_not_carry_over_to_a_clip_already_seen()
     {

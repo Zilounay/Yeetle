@@ -1435,4 +1435,7 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="ScanWhileLiveHint" xml:space="preserve">
     <value>Off: Yeetle waits for your stream (OBS) to end before looking for new clips. On: clips come in during the stream, ready when it ends.</value>
   </data>
+  <data name="AutoTagsHint" xml:space="preserve">
+    <value>Yeetle pre-tagged the game it found. One click removes it; Keep confirms it.</value>
+  </data>
 </root>

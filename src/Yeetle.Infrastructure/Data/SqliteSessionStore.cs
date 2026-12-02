@@ -122,9 +122,17 @@ public sealed class SqliteSessionStore(SqliteConnectionFactory connections, Time
                 new { id = clip.Clip.Value, decision = clip.Decision.ToString(), now = DbTime.Write(now) }, transaction);
             // Retired tags already on the clip stay; one retired after the snapshot was taken is skipped.
             connection.Execute(DeleteActiveTags, new { id = clip.Clip.Value }, transaction);
+            // A decided clip confirms its pre-applied tags; a skipped one, still New, keeps them marked (#127).
             connection.Execute(
-                "INSERT INTO ClipTags (ClipId, TagId) SELECT @clipId, Id FROM Nodes WHERE Id = @tagId AND Kind = 'Tag' AND Retired = 0;",
-                clip.Tags.Select(t => new { clipId = clip.Clip.Value, tagId = t.Value }), transaction);
+                """
+                INSERT INTO ClipTags (ClipId, TagId, Auto)
+                SELECT @clipId, Id, @auto FROM Nodes WHERE Id = @tagId AND Kind = 'Tag' AND Retired = 0;
+                """,
+                clip.Tags.Select(t => new
+                {
+                    clipId = clip.Clip.Value, tagId = t.Value,
+                    auto = clip.Decision == Decision.New && clip.Auto.Contains(t),
+                }), transaction);
             connection.Execute("DELETE FROM Markers WHERE ClipId = @id;", new { id = clip.Clip.Value }, transaction);
             connection.Execute("INSERT INTO Markers (ClipId, PositionMs, Label) VALUES (@clipId, @positionMs, @label);",
                 clip.Markers.Select(m => new
@@ -173,20 +181,21 @@ public sealed class SqliteSessionStore(SqliteConnectionFactory connections, Time
     private static List<SessionClip> WithTags(SqliteConnection connection, List<ClipRow> rows)
     {
         // Retired tags cannot be picked, so a session leaves them out (and its commit leaves them be).
-        var tags = connection.Query<(long ClipId, long TagId)>(
+        var tags = connection.Query<(long ClipId, long TagId, bool Auto)>(
                 """
-                SELECT ct.ClipId, ct.TagId FROM ClipTags ct JOIN Nodes n ON n.Id = ct.TagId
+                SELECT ct.ClipId, ct.TagId, ct.Auto FROM ClipTags ct JOIN Nodes n ON n.Id = ct.TagId
                 WHERE ct.ClipId IN @ids AND n.Retired = 0;
                 """, new { ids = rows.Select(r => r.Id).ToList() })
-            .ToLookup(t => t.ClipId, t => new TagId(t.TagId));
+            .ToLookup(t => t.ClipId);
         // Markers get numbers 1, 2, 3... in position order, as stored rows have none.
         var markers = connection.Query<(long ClipId, long PositionMs, string Label)>(
                 "SELECT ClipId, PositionMs, Label FROM Markers WHERE ClipId IN @ids ORDER BY PositionMs, Id;",
                 new { ids = rows.Select(r => r.Id).ToList() })
             .ToLookup(m => m.ClipId);
         return rows.Select(r => new SessionClip(new ClipId(r.Id), Path.Combine(r.FolderPath, r.RelativePath),
-            DbTime.Read(r.RecordedAt), tags[r.Id].ToImmutableHashSet())
+            DbTime.Read(r.RecordedAt), tags[r.Id].Select(t => new TagId(t.TagId)).ToImmutableHashSet())
         {
+            Auto = tags[r.Id].Where(t => t.Auto).Select(t => new TagId(t.TagId)).ToImmutableHashSet(),
             Markers = markers[r.Id].Select((m, i) => new Marker(i + 1, TimeSpan.FromMilliseconds(m.PositionMs), m.Label))
                 .ToImmutableList(),
         }).ToList();
@@ -208,7 +217,8 @@ public sealed class SqliteSessionStore(SqliteConnectionFactory connections, Time
             snapshot.Clips.Select(c => new ClipDto(c.Clip.Value, c.Decision.ToString(),
                 c.Tags.Select(t => t.Value).ToList(), c.CarriedOver.Select(t => t.Value).ToList(), c.Visited,
                 c.Markers.Select(m => new MarkerDto(m.Number, (long)m.Position.TotalMilliseconds, m.Label)).ToList(),
-                c.ReviewedAt is { } at ? DbTime.Write(at) : null)).ToList()));
+                c.ReviewedAt is { } at ? DbTime.Write(at) : null,
+                c.Auto.Select(t => t.Value).ToList())).ToList()));
 
         public static SessionSnapshot Read(string json)
         {
@@ -224,6 +234,8 @@ public sealed class SqliteSessionStore(SqliteConnectionFactory connections, Time
                     .ToImmutableList(),
                 // Journals written before decision times were kept have none (#72).
                 ReviewedAt = c.ReviewedAt is { } at ? DbTime.Read(at) : null,
+                // Journals written before pre-tagging have none (#127).
+                Auto = (c.Auto ?? []).Select(t => new TagId(t)).ToImmutableHashSet(),
             }).ToList());
         }
 
@@ -231,7 +243,7 @@ public sealed class SqliteSessionStore(SqliteConnectionFactory connections, Time
 
         private sealed record ClipDto(
             long Id, string Decision, List<long> Tags, List<long> CarriedOver, bool Visited, List<MarkerDto>? Markers,
-            string? ReviewedAt = null);
+            string? ReviewedAt = null, List<long>? Auto = null);
 
         private sealed record MarkerDto(int Number, long PositionMs, string Label);
     }

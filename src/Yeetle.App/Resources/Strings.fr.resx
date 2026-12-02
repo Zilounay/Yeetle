@@ -1435,4 +1435,7 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="ScanWhileLiveHint" xml:space="preserve">
     <value>Désactivé : Yeetle attend la fin de votre stream (OBS) pour chercher les nouveaux clips. Activé : les clips arrivent pendant le stream, prêts à la fin.</value>
   </data>
+  <data name="AutoTagsHint" xml:space="preserve">
+    <value>Yeetle a pré-tagué le jeu trouvé. Un clic le retire ; Garder le confirme.</value>
+  </data>
 </root>
