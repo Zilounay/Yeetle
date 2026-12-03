@@ -341,7 +341,7 @@ Settings are reachable at any time, including during a session; anything configu
 
 Yeetle is free, open source under GPL-3.0, funded by PayPal donations, and updates itself in one click.
 
-**When.** Built on 2026-12-03 at ZiL's request, for the betas too (until then planned for v1.0 only). #21, #23 and #24 keep the `release blocker` label until the server is deployed and the PayPal link is checked.
+**When.** Built on 2026-12-03 at ZiL's request, for the betas too (until then planned for v1.0 only). The server has run since 2026-12-03; #21, #23 and #24 keep the `release blocker` label until ZiL has seen the dashboard and closes them.
 
 **Usage statistics.**
 
@@ -349,7 +349,7 @@ Yeetle is free, open source under GPL-3.0, funded by PayPal donations, and updat
 - Collected, per day: seconds in an active session, in Yeetle outside sessions, open behind another app, and in the tray; app starts; sessions started, committed and discarded; clips kept, yeeted and skipped; tags applied, markers, files deleted and renamed; clips per game and per tag, by name only for the games and tags Yeetle ships (the user's own count together, unnamed); and the answers to the support question. Per committed session: when it ended, its active time, and its clip, tag and marker counts. Plus the app version, Windows version, language, and a random install ID.
 - Never collected: filenames, paths, names of tags or games the user made, marker labels, or anything from the videos.
 - Recorded locally first and sent in the background at startup, then every 6 hours while Yeetle runs. A day is sent again whole when it grows, so nothing counts twice.
-- Sent to Yeetle's own server (`server/`, a Cloudflare Worker with a D1 database), which stores no IP address and shows ZiL a dashboard behind a password. While no address is set in `YeetleServer.cs`, nothing is sent.
+- Sent to Yeetle's own server (`server/`, a Cloudflare Worker with a D1 database), which stores no IP address and shows ZiL a dashboard behind a password. The database stays in the EU and the worker's request logs are off. Without an address in `YeetleServer.cs`, nothing is sent.
 - Because the install ID makes the data pseudonymous under GDPR, a short privacy notice is needed before v1.0.
 
 **Support question (ZiL, 2026-12-03).** Every 30 days or every 100 clips decided, whichever comes first, with more than 5 days between two questions; at app start or after a session, never mid-session and never from the tray. Short and casual: "Yeetle is 100% free. No ads…", with three answers: "I'll tell a friend" (shows the download link with a Copy button, and nothing else), "I'd rather throw you some cash" (opens PayPal's donation page in the browser), and "Nope". The answers are counted.
@@ -535,7 +535,7 @@ No product question blocks the start; these are decided at the step noted (each 
 - [x] Screen layouts for the session screen, Explorer and Tag Manager — decided in #9 (sections 5, 6, 8); tags own the number row and F-keys, speed moved to numpad + / − (section 14).
 - [x] Which chips show by default during review — decided in #62: every tag of each visible box, last used first, then most used (section 6).
 - [x] Player choice (A, B or C) — POC gate. Option A, see section 13.
-- [ ] Service that receives usage statistics: a small own server is built (`server/`), to be deployed by ZiL (#23).
+- [ ] Service that receives usage statistics: a small own server (`server/`), deployed on 2026-12-03 (#23).
 - [ ] PayPal donation link: built from ZiL's PayPal address (`YeetleLinks.Donate`), to be checked with a real click (#24).
 - [ ] SignPath Foundation eligibility for free signing — before v1.0.
 - [ ] Check that "Yeetle" is free as a trademark and Microsoft Store name — before any logo work.
