@@ -16,15 +16,14 @@ public sealed class SourceFolders(ILibraryStore store, TimeProvider clock)
         {
             if (known.Status != FolderStatus.Hidden)
                 return null;
-            var back = known with { Status = FolderStatus.Active };
-            store.UpdateFolder(back);
-            return back;
+            store.SetFolderStatus(known.Id, FolderStatus.Active);
+            return known with { Status = FolderStatus.Active };
         }
         return (SourceFolder?)store.AddFolder(full, includeSubfolders, clock.GetLocalNow().DateTime);
     });
 
     public Task SetIncludeSubfoldersAsync(SourceFolder folder, bool include) =>
-        Task.Run(() => store.UpdateFolder(folder with { IncludeSubfolders = include }));
+        Task.Run(() => store.SetIncludeSubfolders(folder.Id, include));
 
     // Without a question (#135): a folder without clips is deleted; one with clips is hidden, so its
     // clips leave the library but keep their data in case the folder is added again.
@@ -33,6 +32,6 @@ public sealed class SourceFolders(ILibraryStore store, TimeProvider clock)
         if (store.CountClips(folder.Id) == 0)
             store.DeleteFolder(folder.Id);
         else
-            store.UpdateFolder(folder with { Status = FolderStatus.Hidden });
+            store.SetFolderStatus(folder.Id, FolderStatus.Hidden);
     });
 }

@@ -27,16 +27,28 @@ public sealed class SqliteLibraryStore(SqliteConnectionFactory connections) : IL
         return new SourceFolder(id, path, includeSubfolders, FolderStatus.Active, IsOffline: false, FirstScanDone: false);
     }
 
-    public void UpdateFolder(SourceFolder folder)
+    public void SetIncludeSubfolders(long folderId, bool include)
     {
         using var connection = connections.Open();
-        connection.Execute(
-            """
-            UPDATE SourceFolders
-            SET IncludeSubfolders = @IncludeSubfolders, Status = @status, IsOffline = @IsOffline, FirstScanDone = @FirstScanDone
-            WHERE Id = @Id;
-            """,
-            new { folder.Id, folder.IncludeSubfolders, status = folder.Status.ToString(), folder.IsOffline, folder.FirstScanDone });
+        connection.Execute("UPDATE SourceFolders SET IncludeSubfolders = @include WHERE Id = @folderId;", new { folderId, include });
+    }
+
+    public void SetFolderStatus(long folderId, FolderStatus status)
+    {
+        using var connection = connections.Open();
+        connection.Execute("UPDATE SourceFolders SET Status = @status WHERE Id = @folderId;", new { folderId, status = status.ToString() });
+    }
+
+    public void SetFolderOffline(long folderId, bool offline)
+    {
+        using var connection = connections.Open();
+        connection.Execute("UPDATE SourceFolders SET IsOffline = @offline WHERE Id = @folderId;", new { folderId, offline });
+    }
+
+    public void SetFirstScanDone(long folderId)
+    {
+        using var connection = connections.Open();
+        connection.Execute("UPDATE SourceFolders SET FirstScanDone = 1 WHERE Id = @folderId;", new { folderId });
     }
 
     public void DeleteFolder(long id)

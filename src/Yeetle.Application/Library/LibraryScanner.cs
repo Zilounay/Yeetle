@@ -56,12 +56,15 @@ public sealed class LibraryScanner(
         {
             // An unreachable folder leaves its clips alone: they are not Missing (spec §4).
             if (!folder.IsOffline)
-                store.UpdateFolder(folder with { IsOffline = true });
+                store.SetFolderOffline(folder.Id, true);
             log.Info($"Source folder offline: {folder.Path}");
             return ScanReport.Empty with { Offline = [folder] };
         }
         if (folder.IsOffline)
-            store.UpdateFolder(folder = folder with { IsOffline = false });
+        {
+            folder = folder with { IsOffline = false };
+            store.SetFolderOffline(folder.Id, false);
+        }
 
         IReadOnlyList<DiskFile> onDisk;
         try
@@ -114,7 +117,7 @@ public sealed class LibraryScanner(
         if (!changes.IsEmpty)
             store.Apply(folder.Id, changes, now);
         if (!folder.FirstScanDone)
-            store.UpdateFolder(folder with { FirstScanDone = true });
+            store.SetFirstScanDone(folder.Id);
         if (!changes.IsEmpty)
             log.Info($"Scanned {folder.Path}: {added.Count} new, {refreshed.Count} changed, {missing.Count} missing, {found.Count} back.");
 

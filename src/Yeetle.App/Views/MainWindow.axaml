@@ -32,10 +32,11 @@
             <Setter Property="Margin" Value="24,20,24,24" />
         </Style>
         <!-- Home page: the video area takes no room, which hides its native windows without
-             removing them (see MainWindowViewModel.CollapsePlayer). -->
+             removing them (see MainWindowViewModel.CollapsePlayer). Windows keeps such a window 1 pixel
+             high, a black line over everything: the margin moves it far outside the main window. -->
         <Style Selector="Grid.player.collapsed">
             <Setter Property="Height" Value="0" />
-            <Setter Property="Margin" Value="0" />
+            <Setter Property="Margin" Value="-20000,0,20000,0" />
             <Setter Property="VerticalAlignment" Value="Top" />
         </Style>
         <Style Selector="Border.videoFrame">
@@ -97,7 +98,9 @@
 
     <Panel>
         <controls:GlowBackground />
-        <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Disabled behind the slideshow, so the keyboard cannot reach it. -->
+        <Grid RowDefinitions="Auto,*,Auto"
+              IsEnabled="{Binding Setup, Converter={x:Static ObjectConverters.IsNull}}">
             <!-- Top bar: the app, Session | Explorer, the progress, the library actions, Stop. -->
             <Border Classes="header">
                 <StackPanel Spacing="10">
