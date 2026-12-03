@@ -9,7 +9,14 @@ public interface ILibraryStore
 
     SourceFolder AddFolder(string path, bool includeSubfolders, DateTime now);
 
-    void UpdateFolder(SourceFolder folder);
+    // One field each: a window or a scan with an older copy of the folder never undoes another change.
+    void SetIncludeSubfolders(long folderId, bool include);
+
+    void SetFolderStatus(long folderId, FolderStatus status);
+
+    void SetFolderOffline(long folderId, bool offline);
+
+    void SetFirstScanDone(long folderId);
 
     // Only for a folder without clips; one with clips is hidden or stops scanning instead.
     void DeleteFolder(long id);

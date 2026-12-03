@@ -200,6 +200,21 @@ public class ScannerTests : IDisposable
         Assert.False((await _folders.ListAsync()).Single(f => f.Id == folder.Id).FirstScanDone);
     }
 
+    // The Source folders window still holds the folder as it was before the question was answered.
+    [Fact]
+    public async Task An_older_copy_of_a_folder_does_not_undo_the_first_scan()
+    {
+        AddFile("a.mp4");
+        var older = (await _folders.AddAsync(_clips, includeSubfolders: false))!;
+        await _scanner.CompleteFirstScanAsync(older.Id, new FirstScanChoice(FirstScanKind.ReviewAll));
+
+        await _folders.SetIncludeSubfoldersAsync(older, include: true);
+
+        var now = (await _folders.ListAsync()).Single(f => f.Id == older.Id);
+        Assert.True(now.FirstScanDone);
+        Assert.True(now.IncludeSubfolders);
+    }
+
     [Fact]
     public async Task First_scan_can_keep_everything()
     {

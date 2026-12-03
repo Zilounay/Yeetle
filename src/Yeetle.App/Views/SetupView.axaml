@@ -140,7 +140,7 @@
                             <ItemsControl ItemsSource="{Binding Folders}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="vm:SetupFolderItem">
-                                        <CheckBox IsChecked="{Binding IsChecked}" Margin="0,6">
+                                        <CheckBox IsChecked="{Binding IsChecked}" Margin="0,6" AutomationProperties.Name="{Binding Path}">
                                             <StackPanel>
                                                 <TextBlock Text="{Binding Path}" TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding Path}" />
                                                 <TextBlock Classes="hint" Text="{Binding Detail}" />
