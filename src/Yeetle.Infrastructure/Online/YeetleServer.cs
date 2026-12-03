@@ -4,12 +4,12 @@ using Yeetle.Application.Statistics;
 
 namespace Yeetle.Infrastructure.Online;
 
-// Yeetle's own small server (server/README.md). Until it is deployed and its address is set here,
-// nothing is sent anywhere.
+// Yeetle's own small server (server/README.md). Without an address here, nothing is sent
+// anywhere.
 public sealed class YeetleServer : IYeetleServer, IDisposable
 {
-    // Set once ZiL has deployed the server, e.g. "https://yeetle.example.workers.dev".
-    private const string Address = "";
+    // ZiL's Cloudflare Worker, without a slash at the end (server/README.md).
+    private const string Address = "https://yeetle.gsand-be.workers.dev";
 
     // For testing: another server for this run.
     private const string AddressVariable = "YEETLE_SERVER";
