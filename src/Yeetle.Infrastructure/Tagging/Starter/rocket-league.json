@@ -1,0 +1,32 @@
+// Starter tags for Rocket League. The format is described in README.md beside this file.
+// Checked on 2026-12-04; the fan wikis could not be read, so playlists and plays are the long-standing
+// ones. Arenas are left out: there are many variants and few clips are about them.
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Rocket League",
+          "detect": { "programs": ["RocketLeague.exe"], "names": ["RL"] },
+          "boxes": [
+            {
+              "box": "Mode",
+              "pick": "one",
+              "tags": ["Duel", "Doubles", "Standard", "Chaos", "Hoops", "Rumble", "Dropshot", "Snow Day", "Heatseeker", "Tournament"]
+            },
+            {
+              "box": "Moment",
+              "tags": [
+                "Goal", "Save", "Ceiling shot", "Flip reset", "Musty flick", "Air dribble", "Double tap", "Demo", "Own goal",
+                "Overtime winner", "Whiff"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

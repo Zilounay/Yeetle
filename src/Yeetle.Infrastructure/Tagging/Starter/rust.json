@@ -1,0 +1,47 @@
+// Starter tags for Rust. The format is described in README.md beside this file.
+// Checked on 2026-12-04 (program name from Facepunch support); the wiki could not be read, so
+// monuments and weapons are the long-standing ones, with their in-game names.
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Rust",
+          "detect": { "programs": ["RustClient.exe"] },
+          "boxes": [
+            {
+              "box": "Monument",
+              "pick": "one",
+              "tags": [
+                "Launch Site", "Oil Rig", "Large Oil Rig", "Cargo Ship", "Outpost", "Bandit Camp", "Military Tunnels", "Airfield",
+                "Dome", "Train Yard", "Water Treatment Plant", "Power Plant", "Harbor", "Excavator", "Missile Silo", "Arctic Research Base"
+              ]
+            },
+            {
+              "box": "Weapon",
+              "tags": [
+                { "tag": "Rifle", "tags": ["Assault Rifle", "LR-300", "M39 Rifle", "Semi-Automatic Rifle", "Bolt Action Rifle", "L96 Rifle"] },
+                { "tag": "SMG", "tags": ["Thompson", "Custom SMG", "MP5A4"] },
+                { "tag": "Pistol", "tags": ["Python Revolver", "Revolver", "Semi-Automatic Pistol", "M92 Pistol"] },
+                { "tag": "Shotgun", "tags": ["Pump Shotgun", "Spas-12 Shotgun", "Double Barrel Shotgun", "Waterpipe Shotgun"] },
+                { "tag": "Primitive", "tags": ["Bow", "Compound Bow", "Crossbow", "Eoka Pistol", "Nailgun"] },
+                "M249",
+                "Explosives"
+              ]
+            },
+            {
+              "box": "Moment",
+              "tags": [
+                "Online raid", "Offline raid", "Raid defense", "Roam", "Door camp", "Patrol Helicopter", "Bradley", "Zerg fight",
+                "Base build", "Monument run"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

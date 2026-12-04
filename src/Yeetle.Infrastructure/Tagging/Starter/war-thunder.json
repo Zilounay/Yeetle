@@ -1,0 +1,28 @@
+// Starter tags for War Thunder. The format is described in README.md beside this file.
+// Checked on 2026-12-04 (program name from Gaijin's forum and Steam); the wiki could not be read, so
+// branches, modes and nations are the long-standing ones.
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "War Thunder",
+          "detect": { "programs": ["aces.exe"], "names": ["WT"] },
+          "boxes": [
+            { "box": "Branch", "pick": "one", "tags": ["Aviation", "Ground forces", "Helicopters", "Bluewater fleet", "Coastal fleet"] },
+            { "box": "Mode", "pick": "one", "tags": ["Arcade", "Realistic", "Simulator"] },
+            {
+              "box": "Nation",
+              "pick": "one",
+              "tags": ["USA", "Germany", "USSR", "Great Britain", "Japan", "China", "Italy", "France", "Sweden", "Israel"]
+            },
+            { "box": "Moment", "tags": ["Nuke", "Multi-kill", "One-shot", "Ram", "Bomb hit", "Crash", "Close call"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

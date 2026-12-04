@@ -71,6 +71,8 @@ public class ObsLogHistoryTests
         Assert.Equal(signatures.Count, signatures.Select(s => s.Game).Distinct(StringComparer.OrdinalIgnoreCase).Count());
         Assert.All(starter, name => Assert.Contains(name, signatures.Select(s => s.Game)));
         Assert.True(signatures.Count > 100);
-        Assert.All(signatures.Where(s => s.Game != "Wardogs"), s => Assert.NotEmpty(s.Programs));
+        // Recognized by name only: Wardogs is not out, GTA VI has no PC version, TFT runs in League's program.
+        string[] namesOnly = ["Wardogs", "Grand Theft Auto VI", "Teamfight Tactics"];
+        Assert.All(signatures.Where(s => !namesOnly.Contains(s.Game)), s => Assert.NotEmpty(s.Programs));
     }
 }

@@ -1,0 +1,34 @@
+// Starter tags for Deadlock. The format is described in README.md beside this file.
+// The 44 heroes, modes and objectives from deadlock.wiki (version of 2026-11-30), checked on
+// 2026-12-04. Valve still adds heroes: update the list with them.
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Deadlock",
+          "detect": { "programs": ["deadlock.exe", "project8.exe"] },
+          "boxes": [
+            {
+              "box": "Hero",
+              "pick": "one",
+              "tags": [
+                "Abrams", "Apollo", "Baba", "Bebop", "Billy", "Calico", "Celeste", "Deadman Danny", "The Doorman", "Drifter",
+                "Dynamo", "Graves", "Grey Talon", "Haze", "Holliday", "Infernus", "Ivy", "Kelvin", "Lady Geist", "Lash",
+                "McGinnis", "Mina", "Mirage", "Mo & Krill", "Nurse Harrow", "Paige", "Paradox", "Pocket", "Rat King", "Rem",
+                "Seven", "Shiv", "Silver", "Sinclair", "Solomon", "Venator", "Victor", "Vindicta", "Violet", "Viscous",
+                "Vyper", "Warden", "Wraith", "Yamato"
+              ]
+            },
+            { "box": "Mode", "pick": "one", "tags": ["Standard", "Ranked", "Street Brawl"] },
+            { "box": "Objective", "tags": ["Patron", "Walker", "Guardian", "Shrine", "Midboss", "Rejuvenator", "Soul Urn"] },
+            { "box": "Moment", "tags": ["Team wipe", "Pick", "Gank", "Punish", "Backdoor", "Steal", "Outplay"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+// Starter tags for Minecraft. The format is described in README.md beside this file.
+// Game modes, dimensions, bosses and mobs from minecraft.wiki, checked on 2026-12-04.
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Minecraft",
+          "detect": { "programs": ["Minecraft.exe", "Minecraft.Windows.exe"], "names": ["MC"] },
+          "boxes": [
+            { "box": "Mode", "pick": "one", "tags": ["Survival", "Hardcore", "Creative", "Adventure"] },
+            { "box": "Dimension", "pick": "one", "tags": ["Overworld", "The Nether", "The End"] },
+            {
+              "box": "Mob",
+              "tags": ["Ender Dragon", "Wither", "Warden", "Elder Guardian", "Ravager", "Creeper", "Breeze", "Creaking", "Ghast", "Piglin Brute"]
+            },
+            {
+              "box": "Moment",
+              "tags": ["Death", "Close call", "Build", "Redstone", "PvP", "Diamonds", "Speedrun", "Raid"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

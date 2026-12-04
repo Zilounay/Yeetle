@@ -1,0 +1,43 @@
+// Starter tags for Path of Exile. The format is described in README.md beside this file.
+// Classes and ascendancies from pathofexile.com, league modes from its ladders (Covens league),
+// checked on 2026-12-04. Path of Exile 2 uses the same program names, so pre-tagging may pick this
+// game for it too.
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Path of Exile",
+          "detect": {
+            "programs": ["PathOfExile.exe", "PathOfExile_x64.exe", "PathOfExileSteam.exe", "PathOfExile_x64Steam.exe", "PathOfExileEGS.exe"],
+            "names": ["PoE"]
+          },
+          "boxes": [
+            {
+              "box": "Class",
+              "pick": "one",
+              "tags": [
+                { "tag": "Duelist", "tags": ["Slayer", "Gladiator", "Champion"] },
+                { "tag": "Shadow", "tags": ["Assassin", "Saboteur", "Trickster"] },
+                { "tag": "Marauder", "tags": ["Juggernaut", "Berserker", "Chieftain"] },
+                { "tag": "Witch", "tags": ["Necromancer", "Occultist", "Elementalist"] },
+                { "tag": "Ranger", "tags": ["Deadeye", "Warden", "Pathfinder"] },
+                { "tag": "Templar", "tags": ["Inquisitor", "Hierophant", "Guardian"] },
+                { "tag": "Scion", "tags": ["Ascendant", "Reliquarian", "Luminary"] }
+              ]
+            },
+            { "box": "League", "pick": "one", "tags": ["Softcore", "Hardcore", "SSF", "Ruthless"] },
+            {
+              "box": "Boss",
+              "tags": ["The Shaper", "The Elder", "Uber Elder", "Sirus", "The Maven", "The Searing Exarch", "The Eater of Worlds", "Uber boss"]
+            },
+            { "box": "Moment", "tags": ["Mirror drop", "Divine drop", "Big drop", "Death", "Boss kill", "Craft", "One-shot"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+// Starter tags for Call of Duty. The format is described in README.md beside this file.
+// Warzone maps and modes (Season 1, from 2026-11-06), Modern Warfare 4 maps and weapon classes from
+// Dexerto's Warzone news and Modern Warfare 4 wiki, checked on 2026-12-04. They change every season.
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Call of Duty",
+          "detect": { "programs": ["cod.exe", "cod26-cod.exe", "sp26-cod.exe"], "names": ["CoD", "Warzone"] },
+          "boxes": [
+            {
+              "box": "Title",
+              "pick": "one",
+              "tags": [
+                {
+                  "tag": "Warzone",
+                  "boxes": [
+                    { "box": "Map", "pick": "one", "tags": ["Hajin", "Zodiac", "Verdansk", "Rebirth Island"] },
+                    { "box": "Mode", "pick": "one", "tags": ["Battle Royale", "Resurgence"] }
+                  ]
+                },
+                {
+                  "tag": "Modern Warfare 4",
+                  "boxes": [
+                    {
+                      "box": "Map",
+                      "pick": "one",
+                      "tags": [
+                        "Kill Block", "Lotus", "Rooftops", "Silkworm", "Transit 213", "Cachette", "Mumbai", "Lithium", "Coal", "Nautical",
+                        "Sentry", "Reactor U92", "Munition", "Shipment", "Imjin Farmland", "Wolves Stadium", "Forest", "Cafe", "Library",
+                        "NYC", "Smuggler", "Shoot House"
+                      ]
+                    },
+                    {
+                      "box": "Mode",
+                      "pick": "one",
+                      "tags": ["Team Deathmatch", "Domination", "Search and Destroy", "Hardpoint", "Kill Confirmed", "DMZ"]
+                    }
+                  ]
+                },
+                "Black Ops 7"
+              ]
+            },
+            {
+              "box": "Weapon",
+              "tags": ["Assault rifle", "SMG", "Shotgun", "LMG", "Marksman rifle", "Sniper rifle", "Pistol", "Launcher", "Melee", "Killstreak"]
+            },
+            { "box": "Moment", "tags": ["Win", "Squad wipe", "Clutch", "Quickscope", "Collateral", "Nuke", "Final circle"] }
+          ]
+        }
+      ]
+    }
+  ]
+}
