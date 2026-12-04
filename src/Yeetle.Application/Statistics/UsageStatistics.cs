@@ -26,6 +26,7 @@ public sealed class UsageStatistics(
     private DateTimeOffset? _lastTick;
     private double _sessionSeconds;
     private HashSet<string>? _shippedTags;
+    private HashSet<string>? _shippedBoxes;
     private IReadOnlySet<string>? _shippedGames;
 
     public void Count(string name, long by = 1)
@@ -183,12 +184,14 @@ public sealed class UsageStatistics(
         return clips;
     }
 
-    // Games and tags Yeetle ships count by name; the user's own count together, unnamed: they may be
-    // people's names.
+    // Games and tags Yeetle ships count by name. The user's own are never named (they may be people's
+    // names): they count as "(custom)" under the shipped tags and boxes above them (#153), e.g.
+    // "tag:Valorant › Agent › (custom)", so the dashboard still shows where people add their own.
     private void CountTags(IReadOnlyList<ClipReview> clips, TagVocabulary vocabulary)
     {
-        _shippedTags ??= ShippedTags();
         _shippedGames ??= tagFiles.LoadShippedGameNames();
+        _shippedTags ??= ShippedNames(boxes: false);
+        _shippedBoxes ??= ShippedNames(boxes: true);
         // Deleted tags are no longer part of the vocabulary.
         var live = vocabulary.InManagerOrder.ToHashSet();
         foreach (var tag in clips.SelectMany(c => c.Tags).Where(live.Contains))
@@ -197,23 +200,48 @@ public sealed class UsageStatistics(
             var isGame = vocabulary.ParentOf(tag) is null && vocabulary.BoxOf(tag).Name == StarterTags.GameBox;
             Count(isGame
                 ? UsageNames.GamePrefix + (_shippedGames.Contains(name) ? name : UsageNames.Custom)
-                : UsageNames.TagPrefix + (_shippedTags.Contains(name) ? name : UsageNames.Custom));
+                : UsageNames.TagPrefix + (_shippedTags.Contains(name) ? name : CustomPlace(tag, vocabulary)));
         }
     }
 
-    private HashSet<string> ShippedTags()
+    // A custom tag's place: the shipped names on its way up, top first, then "(custom)". The top-level
+    // Game box is left out: the game tag under it already says it.
+    private string CustomPlace(TagId tag, TagVocabulary vocabulary)
+    {
+        var path = new List<string> { UsageNames.Custom };
+        for (var box = vocabulary.BoxOf(tag); ; box = vocabulary.BoxOf(box.ParentTag.Value))
+        {
+            if (box.IsNamed && _shippedBoxes!.Contains(box.Name) && !(box.ParentTag is null && box.Name == StarterTags.GameBox))
+                path.Add(box.Name);
+            if (box.ParentTag is not { } parent)
+                break;
+            var parentName = vocabulary.Tag(parent).Name;
+            if (_shippedTags!.Contains(parentName) || _shippedGames!.Contains(parentName))
+                path.Add(parentName);
+        }
+        path.Reverse();
+        return string.Join(UsageNames.PlaceSeparator, path);
+    }
+
+    private HashSet<string> ShippedNames(bool boxes)
     {
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var template in tagFiles.LoadStarterGames().Select(g => g.Template).Append(tagFiles.LoadGeneral()))
             Add(template.Boxes);
         return names;
 
-        void Add(IEnumerable<TemplateBox> boxes)
+        void Add(IEnumerable<TemplateBox> list)
         {
-            foreach (var tag in boxes.SelectMany(b => b.Tags))
+            foreach (var box in list)
             {
-                names.Add(tag.Name);
-                Add(tag.Boxes);
+                if (boxes)
+                    names.Add(box.Name);
+                foreach (var tag in box.Tags)
+                {
+                    if (!boxes)
+                        names.Add(tag.Name);
+                    Add(tag.Boxes);
+                }
             }
         }
     }
