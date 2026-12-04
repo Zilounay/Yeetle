@@ -728,6 +728,14 @@ public sealed partial class ExplorerViewModel : ViewModelBase
         Apply();
     }
 
+    // The home's "Last session" card (#96): the Sessions mode with that session picked.
+    public async Task ShowSessionAsync(long session)
+    {
+        IsSessionsMode = true;
+        await LoadAsync();
+        SelectedSession = PastSessions.FirstOrDefault(p => p.Session.Id == session) ?? SelectedSession;
+    }
+
     // Opens every box and tag that holds a ticked tag, so it shows (#134). Whether this node holds one.
     private static bool OpenToChecked(TagFilterItem node)
     {

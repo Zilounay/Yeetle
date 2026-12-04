@@ -96,8 +96,9 @@ public sealed partial class SessionViewModel : ViewModelBase
 
     public SessionViewModel(SessionService sessions, ClipNavigator navigator, PlayerViewModel player, IDialogs dialogs,
         TagPanelViewModel tags, MarkersPanelViewModel markers, TagManager tagManager, FileOperations files,
-        SourceFolders folders, UsageStatistics statistics)
+        SourceFolders folders, UsageStatistics statistics, HomeViewModel home)
     {
+        Home = home;
         _statistics = statistics;
         _folders = folders;
         Markers = markers;
@@ -149,6 +150,9 @@ public sealed partial class SessionViewModel : ViewModelBase
 
     public ActiveSession? Session => _session;
 
+    // The home dashboard's cards under "Ready to review" (#96).
+    public HomeViewModel Home { get; }
+
     // After a language switch (#20): the home text, or the counter, timeline and tag boxes.
     public void Relocalize()
     {
@@ -160,6 +164,7 @@ public sealed partial class SessionViewModel : ViewModelBase
         else
         {
             OnPropertyChanged(nameof(StartText));
+            Home.Relocalize();
             _ = RefreshHomeAsync();
         }
     }
@@ -170,6 +175,8 @@ public sealed partial class SessionViewModel : ViewModelBase
     {
         if (IsActive)
             return;
+        // The other cards fill in on their own, so the count of new clips is never kept waiting.
+        _ = Home.RefreshAsync();
         var paused = _sessions.FindUnfinishedAsync();
         var folders = _folders.ListAsync();
         NewCount = await _sessions.CountNewAsync();

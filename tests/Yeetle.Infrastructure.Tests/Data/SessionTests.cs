@@ -240,6 +240,27 @@ public class SessionTests : IDisposable
     [Fact]
     public async Task No_session_starts_without_new_clips() => Assert.Null(await Service().StartAsync());
 
+    [Fact]
+    public async Task The_home_reads_clips_to_review_the_last_session_and_the_kept_clips()
+    {
+        await AddClips("a", "b", "c", "d");
+        var session = (await Service().StartAsync())!;
+        session.Yeet();  // a
+        session.Skip();  // b
+        session.Keep();  // c
+        await Service().CommitAsync(session.Id, session.Reviews);
+
+        var home = new SqliteHomeStore(_data.Connections).Read(Recorded, recentlyKept: 5);
+
+        // b and d (on screen at commit) were skipped: both still New, in the one folder.
+        Assert.Equal((2, 1, Recorded.AddHours(1)), (home.Ready.Clips, home.Ready.Folders, home.Ready.Oldest));
+        Assert.Equal((1, 1, 2, 0, 0), (home.LastSession!.Kept, home.LastSession.Yeeted, home.LastSession.Skipped,
+            home.LastSession.Deleted, home.LastSession.Renamed));
+        Assert.Equal(["c.mp4"], home.RecentlyKept.Select(k => k.FileName));
+        Assert.Equal(2, home.ReviewedSince.Count);
+        Assert.Empty(home.KeptPerTag);
+    }
+
     private sealed class NotRecording : ILiveCheck
     {
         public bool IsLive() => false;

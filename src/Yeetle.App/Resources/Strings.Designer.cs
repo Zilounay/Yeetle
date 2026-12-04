@@ -5029,5 +5029,122 @@ namespace Yeetle.App.Resources {
                 return ResourceManager.GetString("ContactShareCopied", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to From {0} folder(s), oldest recorded {1}. About {2} to review at {3}x..
+        /// </summary>
+        public static string HomeReadyDetail {
+            get {
+                return ResourceManager.GetString("HomeReadyDetail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last session.
+        /// </summary>
+        public static string HomeLastSessionTitle {
+            get {
+                return ResourceManager.GetString("HomeLastSessionTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Then {0} deleted, {1} renamed.
+        /// </summary>
+        public static string HomeLastSessionFiles {
+            get {
+                return ResourceManager.GetString("HomeLastSessionFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No session yet. Your first one shows up here..
+        /// </summary>
+        public static string HomeNoSession {
+            get {
+                return ResourceManager.GetString("HomeNoSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recently kept.
+        /// </summary>
+        public static string HomeRecentlyKeptTitle {
+            get {
+                return ResourceManager.GetString("HomeRecentlyKeptTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing kept yet..
+        /// </summary>
+        public static string HomeNoKept {
+            get {
+                return ResourceManager.GetString("HomeNoKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open Explorer.
+        /// </summary>
+        public static string HomeOpenExplorer {
+            get {
+                return ResourceManager.GetString("HomeOpenExplorer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clips reviewed per week.
+        /// </summary>
+        public static string HomeWeeksTitle {
+            get {
+                return ResourceManager.GetString("HomeWeeksTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} this week.
+        /// </summary>
+        public static string HomeThisWeek {
+            get {
+                return ResourceManager.GetString("HomeThisWeek", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Week of {0}: {1} clip(s).
+        /// </summary>
+        public static string HomeWeekTip {
+            get {
+                return ResourceManager.GetString("HomeWeekTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No clips reviewed in the last 8 weeks..
+        /// </summary>
+        public static string HomeNoWeeks {
+            get {
+                return ResourceManager.GetString("HomeNoWeeks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Most used tags.
+        /// </summary>
+        public static string HomeTopTagsTitle {
+            get {
+                return ResourceManager.GetString("HomeTopTagsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The tags of your kept clips show up here..
+        /// </summary>
+        public static string HomeNoTags {
+            get {
+                return ResourceManager.GetString("HomeNoTags", resourceCulture);
+            }
+        }
     }
 }

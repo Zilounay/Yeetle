@@ -62,6 +62,7 @@ internal static class Composition
             .AddSingleton<PreTagger>()
             .AddSingleton<UsageStatistics>()
             .AddSingleton<FeedbackSender>()
+            .AddSingleton<HomeDashboard>()
             // Infrastructure
             .AddSingleton<ILog, FileLog>()
             .AddSingleton<SqliteConnectionFactory>()
@@ -81,6 +82,7 @@ internal static class Composition
             .AddSingleton<IPreTagStore, SqlitePreTagStore>()
             .AddSingleton<IRecordingFolderSources, CaptureAppFolders>()
             .AddSingleton<ISessionStore, SqliteSessionStore>()
+            .AddSingleton<IHomeStore, SqliteHomeStore>()
             .AddSingleton<SqliteTagStore>()
             .AddSingleton<IExplorerStore, SqliteExplorerStore>()
             .AddSingleton<ITagStore>(s => s.GetRequiredService<SqliteTagStore>())
@@ -116,6 +118,7 @@ internal static class Composition
             .AddTransient<TagPanelViewModel>()
             .AddTransient<MarkersPanelViewModel>()
             .AddSingleton<LibraryLinks>()
+            .AddSingleton<HomeViewModel>()
             .AddSingleton<ExplorerViewModel>()
             .AddSingleton<EditorViewModel>()
             .AddSingleton<SessionViewModel>()

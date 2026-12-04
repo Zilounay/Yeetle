@@ -1672,4 +1672,43 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="ContactShareCopied" xml:space="preserve">
     <value>Link copied! Ctrl+V it to every friend who could use Yeetle :)</value>
   </data>
+  <data name="HomeReadyDetail" xml:space="preserve">
+    <value>From {0} folder(s), oldest recorded {1}. About {2} to review at {3}x.</value>
+  </data>
+  <data name="HomeLastSessionTitle" xml:space="preserve">
+    <value>Last session</value>
+  </data>
+  <data name="HomeLastSessionFiles" xml:space="preserve">
+    <value>Then {0} deleted, {1} renamed</value>
+  </data>
+  <data name="HomeNoSession" xml:space="preserve">
+    <value>No session yet. Your first one shows up here.</value>
+  </data>
+  <data name="HomeRecentlyKeptTitle" xml:space="preserve">
+    <value>Recently kept</value>
+  </data>
+  <data name="HomeNoKept" xml:space="preserve">
+    <value>Nothing kept yet.</value>
+  </data>
+  <data name="HomeOpenExplorer" xml:space="preserve">
+    <value>Open Explorer</value>
+  </data>
+  <data name="HomeWeeksTitle" xml:space="preserve">
+    <value>Clips reviewed per week</value>
+  </data>
+  <data name="HomeThisWeek" xml:space="preserve">
+    <value>{0} this week</value>
+  </data>
+  <data name="HomeWeekTip" xml:space="preserve">
+    <value>Week of {0}: {1} clip(s)</value>
+  </data>
+  <data name="HomeNoWeeks" xml:space="preserve">
+    <value>No clips reviewed in the last 8 weeks.</value>
+  </data>
+  <data name="HomeTopTagsTitle" xml:space="preserve">
+    <value>Most used tags</value>
+  </data>
+  <data name="HomeNoTags" xml:space="preserve">
+    <value>The tags of your kept clips show up here.</value>
+  </data>
 </root>
