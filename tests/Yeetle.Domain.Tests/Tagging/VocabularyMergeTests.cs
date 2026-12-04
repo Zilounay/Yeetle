@@ -174,4 +174,17 @@ public class VocabularyMergeTests
             Nodes[index] = change(Nodes[index]);
         }
     }
+
+    [Fact]
+    public void A_template_lists_every_path_it_brings_parents_first()
+    {
+        var template = new VocabularyTemplate([
+            new TemplateBox("Game", BoxRule.PickOne, true, [
+                new TemplateTag("CS2", [new TemplateBox("Map", BoxRule.PickOne, false, [new TemplateTag("Dust2", [])])]),
+            ]),
+        ]);
+
+        Assert.Equal(["Game", "Game/CS2", "Game/CS2/Map", "Game/CS2/Map/Dust2"],
+            VocabularyMerge.PathsOf(template).Select(p => p.Replace(VocabularyMerge.PathSeparator, '/')));
+    }
 }

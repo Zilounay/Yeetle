@@ -44,6 +44,25 @@ public static class VocabularyMerge
 
     public static string PathOf(IEnumerable<string> names) => string.Join(PathSeparator, names);
 
+    // Every box and tag path a template brings, parents first (#104: a game added again).
+    public static IEnumerable<string> PathsOf(VocabularyTemplate template) => PathsOf(template.Boxes, []);
+
+    private static IEnumerable<string> PathsOf(IEnumerable<TemplateBox> boxes, IReadOnlyList<string> above)
+    {
+        foreach (var box in boxes)
+        {
+            var boxPath = above.Append(box.Name).ToList();
+            yield return PathOf(boxPath);
+            foreach (var tag in box.Tags)
+            {
+                var tagPath = boxPath.Append(tag.Name).ToList();
+                yield return PathOf(tagPath);
+                foreach (var below in PathsOf(tag.Boxes, tagPath))
+                    yield return below;
+            }
+        }
+    }
+
     public static VocabularyMergePlan Plan(VocabularyTemplate template, IReadOnlyCollection<VocabularyNode> nodes,
         IReadOnlyDictionary<string, long> knownPaths)
     {

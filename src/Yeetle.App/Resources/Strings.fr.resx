@@ -1711,4 +1711,13 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="HomeNoTags" xml:space="preserve">
     <value>Les tags de vos clips gardés apparaîtront ici.</value>
   </data>
+  <data name="AddGame" xml:space="preserve">
+    <value>Ajouter un jeu…</value>
+  </data>
+  <data name="AddGameTip" xml:space="preserve">
+    <value>Ajoute les tags que Yeetle a pour un jeu que vous n'avez pas choisi : cartes, personnages, armes…</value>
+  </data>
+  <data name="GameAdded" xml:space="preserve">
+    <value>{0} ajouté : {1} tags.</value>
+  </data>
 </root>

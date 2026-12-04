@@ -22,6 +22,22 @@ public sealed class SqliteVocabularyImportStore(SqliteConnectionFactory connecti
         return new LibraryGames(isEmpty, names);
     }
 
+    public IReadOnlySet<string> RetiredPaths(IReadOnlyCollection<string> paths)
+    {
+        using var connection = connections.Open();
+        return connection.Query<string>(
+            "SELECT p.Path FROM ImportedPaths p JOIN Nodes n ON n.Id = p.NodeId WHERE n.Retired = 1 AND p.Path IN @paths;",
+            new { paths }).ToHashSet(StringComparer.OrdinalIgnoreCase);
+    }
+
+    public void Revive(IReadOnlyCollection<string> paths)
+    {
+        using var connection = connections.Open();
+        connection.Execute(
+            "UPDATE Nodes SET Retired = 0 WHERE Retired = 1 AND Id IN (SELECT NodeId FROM ImportedPaths WHERE Path IN @paths);",
+            new { paths });
+    }
+
     public int AddMissing(VocabularyTemplate template)
     {
         using var connection = connections.Open();

@@ -1711,4 +1711,13 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="HomeNoTags" xml:space="preserve">
     <value>The tags of your kept clips show up here.</value>
   </data>
+  <data name="AddGame" xml:space="preserve">
+    <value>Add a game…</value>
+  </data>
+  <data name="AddGameTip" xml:space="preserve">
+    <value>Adds the tags Yeetle has for a game you didn't pick: maps, characters, weapons…</value>
+  </data>
+  <data name="GameAdded" xml:space="preserve">
+    <value>{0} added: {1} tags.</value>
+  </data>
 </root>

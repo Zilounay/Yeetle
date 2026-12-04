@@ -50,6 +50,13 @@ public interface IVocabularyImportStore
 
     // Blocking. Whether the library has any box or tag, and the live tags of its top Game box (#104).
     LibraryGames Games(string gameBox);
+
+    // Blocking. Of these paths, those imported once whose box or tag was deleted since (#104).
+    IReadOnlySet<string> RetiredPaths(IReadOnlyCollection<string> paths);
+
+    // Blocking. Brings back the deleted boxes and tags imported once at these paths: a game added
+    // again in the Tag Manager (#104). Hotkeys freed by the delete stay free.
+    void Revive(IReadOnlyCollection<string> paths);
 }
 
 // AddedTags were added to the library and RetiredBoxesAndTags deleted from it (a reset); Problem is
@@ -109,7 +116,7 @@ public sealed class TagFileImport(ITagFiles files, IVocabularyImportStore store,
         }
         var result = Import(() => starter, "starter tags")
             + Import(() => StarterTags.WithoutUnchosen(files.LoadUserFile(starter), shipped, chosen), files.UserFilePath);
-        return new StartImport(result, chosen, inferred);
+        return new StartImport(result, StillChosen(chosen, shipped), inferred);
     }
 
     // Blocking. The games Yeetle ships, for the setup's "What do you play?" (#107): empty when the
@@ -126,6 +133,40 @@ public sealed class TagFileImport(ITagFiles files, IVocabularyImportStore store,
             return [];
         }
     }
+
+    // Blocking. "Add a game" (#104): the shipped games not chosen, or chosen and deleted since, by name.
+    public IReadOnlyList<StarterGame> GamesToAdd(IReadOnlyList<string> chosen)
+    {
+        var shipped = StarterGames();
+        var kept = StillChosen(chosen, shipped).ToHashSet();
+        return shipped.Where(g => !kept.Contains(g.Id)).OrderBy(g => g.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+    }
+
+    // Blocking. Imports a shipped game's tags, bringing back those deleted before, and returns the
+    // chosen games with it, for the caller to save.
+    public StartImport AddGame(string id, IReadOnlyList<string> chosen)
+    {
+        var shipped = StarterGames();
+        if (shipped.FirstOrDefault(g => g.Id == id) is not { } game)
+            return new StartImport(new TagImportResult(0), chosen, false);
+        var result = Read(game.Name, () =>
+        {
+            store.Revive(VocabularyMerge.PathsOf(game.Template).ToList());
+            return new TagImportResult(0);
+        }) + Import(() => game.Template, game.Name);
+        return new StartImport(result, [.. StillChosen(chosen, shipped).Append(id).Distinct()], false);
+    }
+
+    // A chosen game whose tag the user deleted leaves the choice, so it is not imported again (#104).
+    // A rename keeps it: the tag is found by the path it was imported at.
+    private List<string> StillChosen(IReadOnlyList<string> chosen, IReadOnlyList<StarterGame> shipped)
+    {
+        var byId = shipped.ToDictionary(g => g.Id);
+        var retired = store.RetiredPaths(shipped.Select(GamePath).ToList());
+        return chosen.Where(id => !byId.TryGetValue(id, out var game) || !retired.Contains(GamePath(game))).ToList();
+    }
+
+    private static string GamePath(StarterGame game) => VocabularyMerge.PathOf([StarterTags.GameBox, game.Name]);
 
     // Blocking. The user's file, as it is: what they wrote there is theirs.
     public TagImportResult ImportUserFile() => Import(() => files.Load(files.UserFilePath), files.UserFilePath);

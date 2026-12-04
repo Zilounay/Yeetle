@@ -160,6 +160,50 @@ public class TagFilesTests : IDisposable
         Assert.Contains(vocabulary.InManagerOrder, t => vocabulary.Tag(t).Name == "Vandal");
     }
 
+    [Fact]
+    public void Add_a_game_lists_the_games_not_chosen_and_imports_one()
+    {
+        _import.ImportAtStart(["arc-raiders"]);
+
+        var toAdd = _import.GamesToAdd(["arc-raiders"]);
+        Assert.DoesNotContain(toAdd, g => g.Id == "arc-raiders");
+        Assert.Contains(toAdd, g => g.Id == "valorant");
+
+        var added = _import.AddGame("valorant", ["arc-raiders"]);
+
+        Assert.Equal(["arc-raiders", "valorant"], added.ChosenGames);
+        var vocabulary = _tags.LoadCatalog().Vocabulary;
+        Assert.Contains(vocabulary.InManagerOrder, t => vocabulary.Tag(t).Name == "Vandal");
+    }
+
+    [Fact]
+    public void A_deleted_game_leaves_the_choice_and_comes_back_whole_when_added_again()
+    {
+        _import.ImportAtStart(["arc-raiders", "valorant"]);
+        var vocabulary = _tags.LoadCatalog().Vocabulary;
+        _tags.DeleteTag(vocabulary.InManagerOrder.Single(t => vocabulary.Tag(t).Name == "Valorant"));
+
+        var start = _import.ImportAtStart(["arc-raiders", "valorant"]);
+        Assert.Equal(["arc-raiders"], start.ChosenGames);
+        Assert.Contains(_import.GamesToAdd(start.ChosenGames), g => g.Id == "valorant");
+
+        _import.AddGame("valorant", start.ChosenGames);
+
+        vocabulary = _tags.LoadCatalog().Vocabulary;
+        Assert.Contains(vocabulary.InManagerOrder, t => vocabulary.Tag(t).Name == "Valorant");
+        Assert.Contains(vocabulary.InManagerOrder, t => vocabulary.Tag(t).Name == "Vandal");
+    }
+
+    [Fact]
+    public void A_renamed_game_stays_chosen()
+    {
+        _import.ImportAtStart(["valorant"]);
+        var vocabulary = _tags.LoadCatalog().Vocabulary;
+        _tags.RenameTag(vocabulary.InManagerOrder.Single(t => vocabulary.Tag(t).Name == "Valorant"), "Valo");
+
+        Assert.Equal(["valorant"], _import.ImportAtStart(["valorant"]).ChosenGames);
+    }
+
     private static List<string> Flatten(VocabularyTemplate template) =>
         template.Boxes.SelectMany(b => Flatten(b, string.Empty)).ToList();
 
