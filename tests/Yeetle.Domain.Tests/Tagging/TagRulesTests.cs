@@ -57,6 +57,11 @@ public class TagRulesTests
     }
 
     [Fact]
+    public void Boxes_under_a_picked_tag_come_right_after_its_box() =>
+        Assert.Equal([Game, Map, Weapon, People, Moments, UnderFunny],
+            _rules.VisibleBoxes(Pick(Cs2, Funny)).Select(b => b.Id));
+
+    [Fact]
     public void Required_boxes_report_only_while_visible()
     {
         Assert.Equal([Game], _rules.MissingRequired(Pick()).Select(b => b.Id));

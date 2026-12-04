@@ -5002,5 +5002,32 @@ namespace Yeetle.App.Resources {
                 return ResourceManager.GetString("ContactSupportButton", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Do you want to track your own stats (usage, time spent, etc.)? A few anonymous numbers also help me improve Yeetle..
+        /// </summary>
+        public static string StatsNoticeQuestion {
+            get {
+                return ResourceManager.GetString("StatsNoticeQuestion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Share the app.
+        /// </summary>
+        public static string ContactShareButton {
+            get {
+                return ResourceManager.GetString("ContactShareButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Link copied! Ctrl+V it to every friend who could use Yeetle :).
+        /// </summary>
+        public static string ContactShareCopied {
+            get {
+                return ResourceManager.GetString("ContactShareCopied", resourceCulture);
+            }
+        }
     }
 }

@@ -663,6 +663,13 @@
         <Setter Property="Margin" Value="0,1" />
     </Style>
 
+    <!-- Tooltips wrap into a block rather than run as one very wide line: 360 is about 55 characters
+         at the tooltip's font size, a comfortable line length. -->
+    <Style Selector="ToolTip">
+        <Setter Property="MaxWidth" Value="360" />
+        <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
+    </Style>
+
     <!-- Placeholders: a bar in the shape of the text it stands for, that slowly pulses until the
          content arrives (#78). Height and width are set where it is used. -->
     <Style Selector="Border.skeleton">
