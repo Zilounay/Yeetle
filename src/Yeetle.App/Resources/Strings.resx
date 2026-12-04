@@ -1720,4 +1720,13 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="GameAdded" xml:space="preserve">
     <value>{0} added: {1} tags.</value>
   </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Copy diagnostics</value>
+  </data>
+  <data name="CopyDiagnosticsTip" xml:space="preserve">
+    <value>Copies Yeetle's version, your Windows version, where the log is and its last lines, to paste in a report. Nothing is sent. The log may show your folder names.</value>
+  </data>
+  <data name="DiagnosticsCopied" xml:space="preserve">
+    <value>Diagnostics copied. Paste them in your report or message.</value>
+  </data>
 </root>

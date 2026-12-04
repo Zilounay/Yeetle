@@ -490,6 +490,8 @@
                                     <StackPanel Orientation="Horizontal" Spacing="12">
                                         <Button Classes="primary" Content="{res:Tr ReportSend}" Command="{Binding SendCommand}" />
                                         <ProgressBar Classes="busy on" Width="100" VerticalAlignment="Center" IsVisible="{Binding SendCommand.IsRunning}" />
+                                        <Button Classes="ghost" Content="{res:Tr CopyDiagnostics}" ToolTip.Tip="{res:Tr CopyDiagnosticsTip}"
+                                                Command="{Binding CopyDiagnosticsCommand}" />
                                     </StackPanel>
                                     <TextBlock TextWrapping="Wrap" Text="{Binding Outcome}"
                                                IsVisible="{Binding Outcome, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />

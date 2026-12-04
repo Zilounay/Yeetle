@@ -64,7 +64,10 @@ internal static class Composition
             .AddSingleton<FeedbackSender>()
             .AddSingleton<HomeDashboard>()
             // Infrastructure
-            .AddSingleton<ILog, FileLog>()
+            .AddSingleton<FileLog>()
+            .AddSingleton<ILog>(s => s.GetRequiredService<FileLog>())
+            .AddSingleton<ILogFiles>(s => s.GetRequiredService<FileLog>())
+            .AddSingleton<DiagnosticsText>()
             .AddSingleton<SqliteConnectionFactory>()
             .AddSingleton<IBackups, SqliteBackups>()
             .AddSingleton<IDatabaseStartup, SqliteDatabaseStartup>()

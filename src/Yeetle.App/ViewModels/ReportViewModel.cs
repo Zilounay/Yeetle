@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Yeetle.App.Resources;
 using Yeetle.App.Services;
+using Yeetle.Application.Diagnostics;
 using Yeetle.Application.Feedback;
 using Yeetle.Application.Shell;
 using Yeetle.Application.Statistics;
@@ -9,7 +10,8 @@ using Yeetle.Application.Statistics;
 namespace Yeetle.App.ViewModels;
 
 // Settings › Report / Feedback (#119): a small form that becomes an issue on GitHub.
-public sealed partial class ReportViewModel(FeedbackSender sender, IShell shell, UsageStatistics statistics, IClipboardText clipboard) : ViewModelBase
+public sealed partial class ReportViewModel(FeedbackSender sender, IShell shell, UsageStatistics statistics, IClipboardText clipboard,
+    DiagnosticsText diagnostics) : ViewModelBase
 {
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsBug), nameof(IsIdea), nameof(IsOther))]
@@ -43,7 +45,7 @@ public sealed partial class ReportViewModel(FeedbackSender sender, IShell shell,
         Outcome = string.Empty;
         IssueUrl = null;
         var report = new FeedbackReport(Kind, Title.Trim(), Message.Trim(),
-            typeof(ReportViewModel).Assembly.GetName().Version?.ToString(3) ?? string.Empty, Environment.OSVersion.Version.ToString());
+            Version, Environment.OSVersion.Version.ToString());
         var result = await Task.Run(() => sender.SendAsync(report));
         if (result.IssueUrl is { } url)
         {
@@ -61,6 +63,17 @@ public sealed partial class ReportViewModel(FeedbackSender sender, IShell shell,
     }
 
     private bool CanSend() => !string.IsNullOrWhiteSpace(Title) && !string.IsNullOrWhiteSpace(Message);
+
+    // Version, Windows, the log file and its last lines, to paste anywhere (#119). Only copied.
+    [RelayCommand]
+    private async Task CopyDiagnosticsAsync()
+    {
+        var text = await Task.Run(() => diagnostics.Build(Version, Environment.OSVersion.Version.ToString()));
+        await clipboard.SetAsync(text);
+        (IssueUrl, Outcome) = (null, Strings.DiagnosticsCopied);
+    }
+
+    private static string Version => typeof(ReportViewModel).Assembly.GetName().Version?.ToString(3) ?? string.Empty;
 
     [RelayCommand]
     private void OpenIssue()

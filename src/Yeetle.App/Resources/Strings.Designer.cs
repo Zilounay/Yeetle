@@ -5173,5 +5173,32 @@ namespace Yeetle.App.Resources {
                 return ResourceManager.GetString("GameAdded", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy diagnostics.
+        /// </summary>
+        public static string CopyDiagnostics {
+            get {
+                return ResourceManager.GetString("CopyDiagnostics", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copies Yeetle's version, your Windows version, where the log is and its last lines, to paste in a report. Nothing is sent. The log may show your folder names..
+        /// </summary>
+        public static string CopyDiagnosticsTip {
+            get {
+                return ResourceManager.GetString("CopyDiagnosticsTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Diagnostics copied. Paste them in your report or message..
+        /// </summary>
+        public static string DiagnosticsCopied {
+            get {
+                return ResourceManager.GetString("DiagnosticsCopied", resourceCulture);
+            }
+        }
     }
 }
