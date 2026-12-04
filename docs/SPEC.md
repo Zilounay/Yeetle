@@ -334,7 +334,7 @@ Settings are reachable at any time, including during a session; anything configu
 | Your stats | Share usage statistics on/off (on by default), with a short, reassuring line (anonymous, how the app is used, never videos, file names or folders; tags are not mentioned) rather than a list; then the user's own numbers as a plain list: time in each state, clips, sessions, top games and tags (#21) |
 | Appearance | Colour theme (Suki blue by default, Neon violet, Ember; Keep stays green, Yeet red and Skip grey in every theme), animated background (on by default), reduce motion (no drifting background, press motion or decision flash); all apply at once (#69) |
 | General | Language (English, French; Windows' language until one is picked), check for updates now (with its result) and at startup (on by default), keep running in the background (on by default) and start with Windows (off by default, #125) |
-| Report / Feedback | Second to last: a small form (bug, idea or something else; a title; a description) that becomes a public issue on GitHub (#119) |
+| Report / Feedback | Second to last: a small form (bug, idea or something else; a title; a description) that becomes a public issue on GitHub (#119), and Copy diagnostics: Yeetle's and Windows' versions, where the log is and its last 50 lines, copied to paste anywhere (never sent) |
 | Contact | Always last: "Come say hi!", then email, Twitter, GitHub, issue tracker, releases and PayPal, and a line asking for support with a rough estimate of the hours Yeetle took (`YeetleLinks.HoursSpent`), then Support Yeetle and Share the app (copies the GitHub page and says so in a toast). Texts speak as ZiL, in the first person ("Tell me", never "Tell ZiL") |
 
 ## 12. Telemetry, donations, updates and license

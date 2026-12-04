@@ -7,3 +7,13 @@ public interface ILog
 
     void Error(string message, Exception? exception = null);
 }
+
+// The log as the user sees it (#119, "Copy diagnostics"): today's file and its last lines.
+public interface ILogFiles
+{
+    // The file written last, or null when there is none yet.
+    string? LatestFile();
+
+    // Blocking. The last lines of the latest file, oldest first; empty when it cannot be read.
+    IReadOnlyList<string> LastLines(int count);
+}

@@ -1720,4 +1720,13 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="GameAdded" xml:space="preserve">
     <value>{0} ajouté : {1} tags.</value>
   </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Copier les diagnostics</value>
+  </data>
+  <data name="CopyDiagnosticsTip" xml:space="preserve">
+    <value>Copie la version de Yeetle, votre version de Windows, l'emplacement du journal et ses dernières lignes, à coller dans un signalement. Rien n'est envoyé. Le journal peut montrer les noms de vos dossiers.</value>
+  </data>
+  <data name="DiagnosticsCopied" xml:space="preserve">
+    <value>Diagnostics copiés. Collez-les dans votre signalement ou message.</value>
+  </data>
 </root>

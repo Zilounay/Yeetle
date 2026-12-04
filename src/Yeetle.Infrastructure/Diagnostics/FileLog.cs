@@ -4,7 +4,7 @@ using Yeetle.Application.Diagnostics;
 namespace Yeetle.Infrastructure.Diagnostics;
 
 // One text file per day under Logs, the last few days kept. Logging never throws.
-public sealed class FileLog : ILog
+public sealed class FileLog : ILog, ILogFiles
 {
     private const int DaysKept = 14;
     private const string Prefix = "yeetle-";
@@ -29,6 +29,38 @@ public sealed class FileLog : ILog
 
     public void Error(string message, Exception? exception = null) =>
         Write(ErrorLevel, exception is null ? message : message + Environment.NewLine + exception);
+
+    public string? LatestFile()
+    {
+        try
+        {
+            // The day format sorts by date.
+            return Directory.Exists(_folder)
+                ? Directory.EnumerateFiles(_folder, Prefix + "*" + Extension).OrderDescending(StringComparer.Ordinal).FirstOrDefault()
+                : null;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    public IReadOnlyList<string> LastLines(int count)
+    {
+        if (LatestFile() is not { } file)
+            return [];
+        lock (_lock)
+        {
+            try
+            {
+                return File.ReadLines(file).TakeLast(count).ToList();
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                return [];
+            }
+        }
+    }
 
     private void Write(string level, string message)
     {
