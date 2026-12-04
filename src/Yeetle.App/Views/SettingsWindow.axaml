@@ -528,8 +528,10 @@
                                 <Border Classes="glass" Padding="22">
                                     <StackPanel Spacing="12">
                                         <TextBlock FontSize="15" TextWrapping="Wrap" Text="{Binding SupportText}" />
-                                        <Button Classes="primary" HorizontalAlignment="Left" Content="{res:Tr ContactSupportButton}"
-                                                Command="{Binding SupportCommand}" />
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
+                                            <Button Classes="primary" Content="{res:Tr ContactSupportButton}" Command="{Binding SupportCommand}" />
+                                            <Button Classes="ghost" Content="{res:Tr ContactShareButton}" Command="{Binding ShareCommand}" />
+                                        </StackPanel>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
@@ -538,5 +540,11 @@
                 </ScrollViewer>
             </Grid>
         </DockPanel>
+        <!-- Share the app (Contact): a toast says the link is copied, then goes by itself. -->
+        <Border HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,28" Padding="18,12"
+                Background="{DynamicResource YtDialogBrush}" BorderBrush="{DynamicResource YtDialogBorderBrush}" BorderThickness="1"
+                CornerRadius="{StaticResource YtCardRadius}" IsVisible="{Binding Contact.IsShareToastVisible}">
+            <TextBlock FontSize="15" Text="{res:Tr ContactShareCopied}" />
+        </Border>
     </Panel>
 </Window>

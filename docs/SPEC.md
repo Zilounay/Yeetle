@@ -184,7 +184,7 @@ Boxes (in brackets) are never put on a clip or in a filename; everything else is
 
 **Picking tags during review.**
 
-- Visible chips (decided in #62): every tag of every visible box (top-level boxes, and the boxes under any selected tag), so any tag is one click away. Within a box, tags used on the most recently recorded clips come first, then the most used ones, then the newest. Carried-over tags from the previous clip are selected.
+- Visible chips (decided in #62): every tag of every visible box (top-level boxes, and the boxes under any selected tag), so any tag is one click away. The boxes under a selected tag come right after the box holding it, in Tag Manager order, so they open under the click rather than at the end (#32). Within a box, tags used on the most recently recorded clips come first, then the most used ones, then the newest. Carried-over tags from the previous clip are selected.
 - T or the Search button opens the search box. Typing shows matching existing tags with their path (Dota 2 › Hero › Crystal Maiden); Enter applies the highlighted one (the first match unless the arrows moved it) and a click applies the one clicked. Enter with no match opens the Tag Manager with the typed text ready as a new tag. Tags cannot be created from the box itself.
 
 **Tag Manager.** Reachable from Settings and from the main screens, even during a session. It shows the whole vocabulary visually as nested boxes and chips, with fast creation, rename, delete, colour, hotkey, Exclusive or pick many and Required. Its order is the order used in renamed filenames.
@@ -331,11 +331,11 @@ Settings are reachable at any time, including during a session; anything configu
 | Review | Sticky tags on/off, marker offset (default 1 s before the key press) |
 | Library view | Default decision and file-state filters of the Explorer (every decision ticked by default, #134); once filters are changed in the Explorer, the last ones used are remembered instead, and changing the defaults (or Clear filters) brings them back |
 | Data | Backup counts per pool, open the data folder, restore a backup: a safety backup of the current database is taken, then Yeetle restarts and puts the chosen one in place before opening it (the replaced files are kept); not during a session |
-| Your stats | Share usage statistics on/off (on by default), with what is shared; then the user's own numbers as a plain list: time in each state, clips, sessions, top games and tags (#21) |
+| Your stats | Share usage statistics on/off (on by default), with a short, reassuring line (anonymous, how the app is used, never videos, file names, folders or the user's own tags) rather than a list; then the user's own numbers as a plain list: time in each state, clips, sessions, top games and tags (#21) |
 | Appearance | Colour theme (Suki blue by default, Neon violet, Ember; Keep stays green, Yeet red and Skip grey in every theme), animated background (on by default), reduce motion (no drifting background, press motion or decision flash); all apply at once (#69) |
 | General | Language (English, French; Windows' language until one is picked), check for updates now (with its result) and at startup (on by default), keep running in the background (on by default) and start with Windows (off by default, #125) |
 | Report / Feedback | Second to last: a small form (bug, idea or something else; a title; a description) that becomes a public issue on GitHub (#119) |
-| Contact | Always last: email, Twitter, GitHub, issue tracker, releases and PayPal, and a line asking for support with a rough estimate of the hours Yeetle took (`YeetleLinks.HoursSpent`) |
+| Contact | Always last: "Come say hi!", then email, Twitter, GitHub, issue tracker, releases and PayPal, and a line asking for support with a rough estimate of the hours Yeetle took (`YeetleLinks.HoursSpent`), then Support Yeetle and Share the app (copies the GitHub page and says so in a toast). Texts speak as ZiL, in the first person ("Tell me", never "Tell ZiL") |
 
 ## 12. Telemetry, donations, updates and license
 
@@ -345,8 +345,8 @@ Yeetle is free, open source under GPL-3.0, funded by PayPal donations, and updat
 
 **Usage statistics.**
 
-- On by default. The last screen of the first start says what is collected, and an existing user is asked once at startup ("Fine by me" / "Turn it off"); nothing is sent before that. One switch in Settings › Your stats turns it off. What is counted while it is off is never sent: turned on again, sharing starts with the next day.
-- Collected, per day: seconds in an active session, in Yeetle outside sessions, open behind another app, and in the tray; app starts; sessions started, committed and discarded; clips kept, yeeted and skipped; tags applied, markers, files deleted and renamed; clips per game and per tag, by name only for the games and tags Yeetle ships (the user's own count together, unnamed); and the answers to the support question. Per committed session: when it ended, its active time, and its clip, tag and marker counts. Plus the app version, Windows version, language, and a random install ID.
+- On by default. The last screen of the first start asks in one short line, with a switch: "Do you want to track your own stats (usage, time spent, etc.)?", and an existing user is asked the same once at startup ("Yes" / "No thanks"); nothing is sent before that. One switch in Settings › Your stats turns it off. What is counted while it is off is never sent: turned on again, sharing starts with the next day.
+- Collected, per day: seconds in an active session, in Yeetle outside sessions, open behind another app, and in the tray; app starts; sessions started, committed and discarded; clips kept, yeeted and skipped; tags applied, markers, files deleted and renamed; clips per game and per tag, by name only for the games and tags Yeetle ships (the user's own count together, unnamed); and the answers to the support question, and Share the app clicks. Per committed session: when it ended, its active time, and its clip, tag and marker counts. Plus the app version, Windows version, language, and a random install ID.
 - Never collected: filenames, paths, names of tags or games the user made, marker labels, or anything from the videos.
 - Recorded locally first and sent in the background at startup, then every 6 hours while Yeetle runs. A day is sent again whole when it grows, so nothing counts twice.
 - Sent to Yeetle's own server (`server/`, a Cloudflare Worker with a D1 database), which stores no IP address and shows ZiL a dashboard behind a password. The database stays in the EU and the worker's request logs are off. Without an address in `YeetleServer.cs`, nothing is sent.

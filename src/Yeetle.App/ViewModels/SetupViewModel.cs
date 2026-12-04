@@ -78,6 +78,7 @@ public sealed partial class SetupViewModel : ViewModelBase
     private readonly IStartWithWindows _startWithWindows;
     private readonly GameActivity _activity;
     private readonly IPreTagStore _preTags;
+    private readonly UsageStatistics _statistics;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsLanguage), nameof(IsGames), nameof(IsPreTagging), nameof(IsFolders), nameof(CanGoBack),
@@ -96,9 +97,10 @@ public sealed partial class SetupViewModel : ViewModelBase
 
     public SetupViewModel(SettingsService settings, SourceFolders folders, RecordingFolderFinder finder, TagFileImport tagFiles,
         TagManager tagManager, IFolderPicker picker, IStartWithWindows startWithWindows, GameActivity activity, IPreTagStore preTags,
-        IYeetleServer server)
+        IYeetleServer server, UsageStatistics statistics)
     {
         TellsStatistics = server.IsSetUp;
+        _statistics = statistics;
         _activity = activity;
         _preTags = preTags;
         _settings = settings;
@@ -122,8 +124,26 @@ public sealed partial class SetupViewModel : ViewModelBase
 
     public IReadOnlyList<SetupDot> Dots { get; } = Enum.GetValues<SetupStep>().Select(_ => new SetupDot()).ToList();
 
-    // The notice about usage statistics shows on the last screen, once there is a server to send them to.
+    // The question about usage statistics shows on the last screen, once there is a server to send them to.
     public bool TellsStatistics { get; }
+
+    // Its answer: the same switch as in Settings › Your stats, on by default (#21).
+    public bool ShareStatistics
+    {
+        get => _settings.Values.Statistics.Send;
+        set
+        {
+            if (value == ShareStatistics)
+                return;
+            _ = SetShareStatisticsAsync(value);
+        }
+    }
+
+    private async Task SetShareStatisticsAsync(bool send)
+    {
+        await _statistics.SetSendingAsync(send);
+        OnPropertyChanged(nameof(ShareStatistics));
+    }
 
     public bool HasNoFolders => !IsSearching && Folders.Count == 0;
 

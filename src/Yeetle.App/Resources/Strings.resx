@@ -1547,16 +1547,16 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
     <value>Share usage statistics</value>
   </data>
   <data name="StatsNoticeTitle" xml:space="preserve">
-    <value>Usage statistics</value>
+    <value>Your stats</value>
   </data>
   <data name="StatsNoticeOk" xml:space="preserve">
-    <value>Fine by me</value>
+    <value>Yes</value>
   </data>
   <data name="StatsNoticeOff" xml:space="preserve">
-    <value>Turn it off</value>
+    <value>No thanks</value>
   </data>
   <data name="StatsNoticeLater" xml:space="preserve">
-    <value>You can change this at any time in Settings › Your stats.</value>
+    <value>You can always change it later in Settings › Your stats.</value>
   </data>
   <data name="SupportTitle" xml:space="preserve">
     <value>Psst…</value>
@@ -1586,7 +1586,7 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
     <value>Close</value>
   </data>
   <data name="StatsSendHint" xml:space="preserve">
-    <value>Helps ZiL see what to improve. Shared, under a random ID: how often and how long Yeetle is used, sessions, clips kept, yeeted and skipped, tags, markers, files deleted or renamed, the games and tags that come with Yeetle, your clicks in the support question and links, whether you used the report form, and the Yeetle and Windows versions and language. Never file names, folders, videos, or the names of tags and games you made.</value>
+    <value>A few anonymous numbers are sent so I can see how people use Yeetle and fix bugs and pain points. Nothing personal: never your videos, file names, folders or the tags you made.</value>
   </data>
   <data name="SettingsReport" xml:space="preserve">
     <value>Report / Feedback</value>
@@ -1595,7 +1595,7 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
     <value>Contact</value>
   </data>
   <data name="ReportIntro" xml:space="preserve">
-    <value>Something broken, annoying or missing? Tell ZiL. It becomes a public issue on GitHub, so leave out anything private.</value>
+    <value>Something broken, annoying or missing? Tell me! It becomes a public issue on GitHub, so leave out anything private.</value>
   </data>
   <data name="ReportKindLabel" xml:space="preserve">
     <value>What is it?</value>
@@ -1637,7 +1637,7 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
     <value>It was too long for the link, so it is copied: paste it (Ctrl+V) in the description on GitHub.</value>
   </data>
   <data name="ContactIntro" xml:space="preserve">
-    <value>Yeetle is made by ZiL. Say hi!</value>
+    <value>Come say hi!</value>
   </data>
   <data name="ContactEmail" xml:space="preserve">
     <value>Email</value>
@@ -1662,5 +1662,14 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   </data>
   <data name="ContactSupportButton" xml:space="preserve">
     <value>Support Yeetle</value>
+  </data>
+  <data name="StatsNoticeQuestion" xml:space="preserve">
+    <value>Do you want to track your own stats (usage, time spent, etc.)? A few anonymous numbers also help me improve Yeetle.</value>
+  </data>
+  <data name="ContactShareButton" xml:space="preserve">
+    <value>Share the app</value>
+  </data>
+  <data name="ContactShareCopied" xml:space="preserve">
+    <value>Link copied! Ctrl+V it to every friend who could use Yeetle :)</value>
   </data>
 </root>

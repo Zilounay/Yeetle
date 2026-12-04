@@ -42,6 +42,7 @@ public static class UsageNames
     public const string SupportNope = "support.nope";
 
     public const string SupportContact = "support.contact";
+    public const string ShareContact = "share.contact";
     public const string FeedbackSent = "feedback.sent";
     public const string FeedbackBrowser = "feedback.browser";
 

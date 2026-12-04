@@ -388,7 +388,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         try
         {
             answer = await _dialogs.ChooseAsync(Resources.Strings.StatsNoticeTitle,
-                Resources.Strings.StatsSendHint + Environment.NewLine + Environment.NewLine + Resources.Strings.StatsNoticeLater,
+                Resources.Strings.StatsNoticeQuestion + Environment.NewLine + Environment.NewLine + Resources.Strings.StatsNoticeLater,
                 [(Resources.Strings.StatsNoticeOk, true), (Resources.Strings.StatsNoticeOff, false)]);
         }
         finally

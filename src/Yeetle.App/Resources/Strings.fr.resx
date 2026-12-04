@@ -1547,16 +1547,16 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
     <value>Partager les statistiques d'utilisation</value>
   </data>
   <data name="StatsNoticeTitle" xml:space="preserve">
-    <value>Statistiques d'utilisation</value>
+    <value>Vos stats</value>
   </data>
   <data name="StatsNoticeOk" xml:space="preserve">
-    <value>Ça me va</value>
+    <value>Oui</value>
   </data>
   <data name="StatsNoticeOff" xml:space="preserve">
-    <value>Désactiver</value>
+    <value>Non merci</value>
   </data>
   <data name="StatsNoticeLater" xml:space="preserve">
-    <value>Vous pouvez changer ça à tout moment dans Paramètres › Vos stats.</value>
+    <value>Vous pourrez toujours changer ça dans Paramètres › Vos stats.</value>
   </data>
   <data name="SupportTitle" xml:space="preserve">
     <value>Psst…</value>
@@ -1586,7 +1586,7 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
     <value>Fermer</value>
   </data>
   <data name="StatsSendHint" xml:space="preserve">
-    <value>Aide ZiL à voir quoi améliorer. Partagé, sous un identifiant aléatoire : combien de fois et combien de temps Yeetle est utilisé, les sessions, les clips gardés, yeetés et passés, les tags, les marqueurs, les fichiers supprimés ou renommés, les jeux et tags fournis avec Yeetle, vos clics dans la question et les liens de soutien, si vous avez utilisé le formulaire d'avis, et les versions de Yeetle et Windows et la langue. Jamais les noms de fichiers, les dossiers, les vidéos, ni les noms des tags et jeux que vous créez.</value>
+    <value>Quelques chiffres anonymes sont envoyés pour que je voie comment Yeetle est utilisé et corrige les bugs et ce qui agace. Rien de personnel : jamais vos vidéos, noms de fichiers, dossiers ni les tags que vous avez créés.</value>
   </data>
   <data name="SettingsReport" xml:space="preserve">
     <value>Signaler / Avis</value>
@@ -1595,7 +1595,7 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
     <value>Contact</value>
   </data>
   <data name="ReportIntro" xml:space="preserve">
-    <value>Quelque chose de cassé, d'agaçant ou qui manque ? Dites-le à ZiL. Ça devient un ticket public sur GitHub, donc rien de privé ici.</value>
+    <value>Quelque chose de cassé, d'agaçant ou qui manque ? Dites-le-moi ! Ça devient un ticket public sur GitHub, donc rien de privé ici.</value>
   </data>
   <data name="ReportKindLabel" xml:space="preserve">
     <value>C'est quoi ?</value>
@@ -1637,7 +1637,7 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
     <value>Il était trop long pour le lien, il est donc copié : collez-le (Ctrl+V) dans la description sur GitHub.</value>
   </data>
   <data name="ContactIntro" xml:space="preserve">
-    <value>Yeetle est fait par ZiL. Dites bonjour !</value>
+    <value>Venez dire bonjour !</value>
   </data>
   <data name="ContactEmail" xml:space="preserve">
     <value>E-mail</value>
@@ -1662,5 +1662,14 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   </data>
   <data name="ContactSupportButton" xml:space="preserve">
     <value>Soutenir Yeetle</value>
+  </data>
+  <data name="StatsNoticeQuestion" xml:space="preserve">
+    <value>Voulez-vous suivre vos propres stats (utilisation, temps passé, etc.) ? Quelques chiffres anonymes m'aident aussi à améliorer Yeetle.</value>
+  </data>
+  <data name="ContactShareButton" xml:space="preserve">
+    <value>Partager l'app</value>
+  </data>
+  <data name="ContactShareCopied" xml:space="preserve">
+    <value>Lien copié ! Ctrl+V chez tous les potes à qui Yeetle servirait :)</value>
   </data>
 </root>

@@ -29,10 +29,22 @@ public sealed class TagRules(TagVocabulary vocabulary)
     public ImmutableHashSet<TagId> Deselect(ImmutableHashSet<TagId> current, TagId tag) =>
         current.Except(vocabulary.DescendantsOf(tag).Prepend(tag));
 
-    // Top-level boxes, plus the boxes under each picked tag, in Tag Manager order.
-    public IEnumerable<Box> VisibleBoxes(IReadOnlySet<TagId> current) =>
-        vocabulary.BoxesUnder(null)
-            .Concat(vocabulary.InManagerOrder.Where(current.Contains).SelectMany(t => vocabulary.BoxesUnder(t)));
+    // Top-level boxes, plus the boxes under each picked tag, in Tag Manager order: the boxes under a
+    // picked tag come right after the box holding it, not at the end, so they show under the click.
+    public IEnumerable<Box> VisibleBoxes(IReadOnlySet<TagId> current) => VisibleBoxesUnder(parent: null, current);
+
+    private IEnumerable<Box> VisibleBoxesUnder(TagId? parent, IReadOnlySet<TagId> current)
+    {
+        foreach (var box in vocabulary.BoxesUnder(parent))
+        {
+            yield return box;
+            foreach (var tag in vocabulary.TagsIn(box.Id).Where(t => current.Contains(t.Id)))
+            {
+                foreach (var below in VisibleBoxesUnder(tag.Id, current))
+                    yield return below;
+            }
+        }
+    }
 
     // Required only counts while the box is visible, and only warns (spec §5).
     public IEnumerable<Box> MissingRequired(IReadOnlySet<TagId> current) =>
