@@ -22,12 +22,6 @@
         <Style Selector="StackPanel.card > TextBlock.label">
             <Setter Property="Margin" Value="0,6,0,0" />
         </Style>
-        <Style Selector="Button.plain">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Padding" Value="2,0" />
-            <Setter Property="MinHeight" Value="0" />
-        </Style>
         <!-- The action waiting for its key stands out. -->
         <Style Selector="Grid.capturing">
             <Setter Property="Background" Value="{StaticResource CapturingBrush}" />

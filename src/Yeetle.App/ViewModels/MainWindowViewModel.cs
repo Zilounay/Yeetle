@@ -226,6 +226,11 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         session.Left += (_, _) => _ = LeaveSessionAsync();
         // "Find clips with this tag" in the Tag Manager (#69 review).
         links.FindClipsRequested += (_, tag) => _ = FindClipsAsync(tag);
+        // The home dashboard's cards (#96).
+        session.Home.OpenClipRequested += (_, clip) => _ = OpenClipAsync(clip);
+        session.Home.ShowTagRequested += (_, tag) => _ = FindClipsAsync(tag);
+        session.Home.ShowExplorerRequested += (_, _) => _ = ShowExplorerAsync();
+        session.Home.ShowSessionRequested += (_, past) => _ = ShowPastSessionAsync(past);
         _isTheatre = settings.Values.Player.TheatreMode;
         Resources.Loc.Instance.Changed += (_, _) => Relocalize();
     }
@@ -617,6 +622,15 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         _dialogs.ShowMainWindow();
         await leaving;
         await Explorer.ShowTagAsync(tag);
+    }
+
+    // A past session from the home's "Last session" card, in the Explorer's Sessions mode.
+    private async Task ShowPastSessionAsync(long session)
+    {
+        if (Session.IsActive)
+            return;
+        CurrentPage = Page.Explorer;
+        await Explorer.ShowSessionAsync(session);
     }
 
     private async Task OpenClipAsync(Domain.Clips.ClipId clip)

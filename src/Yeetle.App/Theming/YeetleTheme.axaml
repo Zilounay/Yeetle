@@ -663,6 +663,14 @@
         <Setter Property="Margin" Value="0,1" />
     </Style>
 
+    <!-- A button that looks like what it holds: no background or border (Settings rows, the home's cards). -->
+    <Style Selector="Button.plain">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="2,0" />
+        <Setter Property="MinHeight" Value="0" />
+    </Style>
+
     <!-- Tooltips wrap into a block rather than run as one very wide line: 360 is about 55 characters
          at the tooltip's font size, a comfortable line length. -->
     <Style Selector="ToolTip">

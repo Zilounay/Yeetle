@@ -6,6 +6,8 @@
         xmlns:views="using:Yeetle.App.Views"
         xmlns:res="using:Yeetle.App.Resources"
         xmlns:controls="using:Yeetle.App.Controls"
+        xmlns:library="using:Yeetle.Application.Library"
+        xmlns:domainLibrary="using:Yeetle.Domain.Library"
         mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="720"
         x:Class="Yeetle.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
@@ -213,12 +215,13 @@
                 <views:ExplorerView DataContext="{Binding Explorer}" />
             </Panel>
 
-            <!-- Home: no session running (spec §5). The "Ready to review" card of the canvas; the
-                 full dashboard is #96. -->
-            <Border Grid.Row="1" Grid.RowSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="760"
-                    Margin="24" Padding="32,28" CornerRadius="{StaticResource YtBigCardRadius}"
+            <!-- Home: no session running (spec §5). The dashboard decided in #63 (#96): "Ready to review" on
+                 top, then the last session, the clips recently kept, the weeks and the most used tags. -->
+            <ScrollViewer Grid.Row="1" Grid.RowSpan="2" IsVisible="{Binding ShowHome}">
+            <StackPanel HorizontalAlignment="Center" MaxWidth="980" Margin="24" Spacing="16">
+            <Border Padding="32,28" CornerRadius="{StaticResource YtBigCardRadius}"
                     Background="{DynamicResource YtRowSelectedBrush}" BorderBrush="{StaticResource YtCardBorderBrush}"
-                    BorderThickness="1" IsVisible="{Binding ShowHome}" controls:Spotlight.Target="home">
+                    BorderThickness="1" controls:Spotlight.Target="home">
                 <StackPanel Spacing="20">
                     <StackPanel Spacing="8">
                         <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource YtTagPillTextBrush}"
@@ -249,6 +252,107 @@
                                  HorizontalAlignment="Left" IsVisible="{Binding Session.StartCommand.IsRunning}" />
                 </StackPanel>
             </Border>
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="16" DataContext="{Binding Session.Home}">
+                <!-- Last session: when, the decisions, and what happened to the files after it. A click opens it in the Explorer. -->
+                <Border Classes="glass" Padding="20,16">
+                    <StackPanel Spacing="8">
+                        <TextBlock Classes="h3" Text="{res:Tr HomeLastSessionTitle}" />
+                        <Border Classes="skeleton" Height="56" IsVisible="{Binding !IsLoaded}" />
+                        <Button Classes="plain" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="0"
+                                Command="{Binding ShowLastSessionCommand}" IsVisible="{Binding HasLastSession}"
+                                AutomationProperties.Name="{res:Tr HomeLastSessionTitle}">
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="secondary" Text="{Binding LastSessionDate}" />
+                                <Border Height="8" CornerRadius="4" ClipToBounds="True">
+                                    <controls:DecisionBar Kept="{Binding LastSession.Kept}" Yeeted="{Binding LastSession.Yeeted}"
+                                                          Skipped="{Binding LastSession.Skipped}"
+                                                          Total="{Binding LastSessionTotal}"
+                                                          KeptBrush="{StaticResource YtKeepBarBrush}" YeetedBrush="{StaticResource YtYeetBarBrush}"
+                                                          SkippedBrush="{StaticResource YtSkipBarBrush}" TrackBrush="{StaticResource YtTrackBrush}" />
+                                </Border>
+                                <TextBlock Text="{Binding LastSessionCounts}" />
+                                <TextBlock Classes="secondary" Text="{Binding LastSessionFiles}"
+                                           IsVisible="{Binding LastSessionFiles, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr HomeNoSession}" IsVisible="{Binding NoLastSession}" />
+                    </StackPanel>
+                </Border>
+                <!-- Recently kept: a click opens the clip, as Open does in the Explorer. -->
+                <Border Grid.Column="1" Classes="glass" Padding="20,16">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Classes="h3" Text="{res:Tr HomeRecentlyKeptTitle}" />
+                            <Button Grid.Column="1" Classes="link" Content="{res:Tr HomeOpenExplorer}" Command="{Binding ShowExplorerCommand}" />
+                        </Grid>
+                        <Border Classes="skeleton" Height="56" IsVisible="{Binding !IsLoaded}" />
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr HomeNoKept}" IsVisible="{Binding NoRecentlyKept}" />
+                        <ItemsControl ItemsSource="{Binding RecentlyKept}" IsVisible="{Binding HasRecentlyKept}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="library:KeptClip">
+                                    <Button Classes="link" HorizontalAlignment="Left" Content="{Binding FileName}"
+                                            ToolTip.Tip="{Binding FileName}"
+                                            Command="{Binding $parent[ItemsControl].((vm:HomeViewModel)DataContext).OpenClipCommand}"
+                                            CommandParameter="{Binding}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                <!-- Clips reviewed per week: the last eight weeks, this one last. -->
+                <Border Grid.Row="1" Classes="glass" Padding="20,16">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Classes="h3" Text="{res:Tr HomeWeeksTitle}" />
+                            <TextBlock Grid.Column="1" Classes="secondary" Text="{Binding ThisWeek}" IsVisible="{Binding IsLoaded}" />
+                        </Grid>
+                        <Border Classes="skeleton" Height="64" IsVisible="{Binding !IsLoaded}" />
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr HomeNoWeeks}" IsVisible="{Binding NoWeeks}" />
+                        <ItemsControl ItemsSource="{Binding Weeks}" Height="64" IsVisible="{Binding HasWeeks}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:WeekBar">
+                                    <Border Height="{Binding Height}" VerticalAlignment="Bottom" Margin="3,0" CornerRadius="3"
+                                            Background="{DynamicResource YtPrimaryLightBrush}" ToolTip.Tip="{Binding Tip}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                <!-- Most used tags: on the most kept clips; a click opens the Explorer filtered on it. -->
+                <Border Grid.Row="1" Grid.Column="1" Classes="glass" Padding="20,16">
+                    <StackPanel Spacing="8">
+                        <TextBlock Classes="h3" Text="{res:Tr HomeTopTagsTitle}" />
+                        <Border Classes="skeleton" Height="56" IsVisible="{Binding !IsLoaded}" />
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr HomeNoTags}" IsVisible="{Binding NoTopTags}" />
+                        <ItemsControl ItemsSource="{Binding TopTags}" IsVisible="{Binding HasTopTags}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="domainLibrary:TagCount">
+                                    <Button Classes="ghost" Margin="0,0,6,6"
+                                            Command="{Binding $parent[ItemsControl].((vm:HomeViewModel)DataContext).ShowTagCommand}"
+                                            CommandParameter="{Binding}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="{Binding Name}" />
+                                            <TextBlock Classes="secondary" Text="{Binding Clips}" />
+                                        </StackPanel>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+            </StackPanel>
+            </ScrollViewer>
 
             <Grid Grid.Row="1" Classes="player" Classes.collapsed="{Binding CollapsePlayer}" ColumnDefinitions="*,Auto"
                   IsVisible="{Binding ShowPlayer}">
