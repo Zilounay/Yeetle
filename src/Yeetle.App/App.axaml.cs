@@ -82,7 +82,8 @@ public partial class App : Avalonia.Application
         var waitsForSetup = OnboardingSwitch.Setup && !settings.Values.Onboarding.SetupDone && settings.Values.StarterTags.Games is null;
         IReadOnlyList<string>? games = waitsForSetup ? [] : settings.Values.StarterTags.Games;
         var import = await Task.Run(() => services.TagFiles.ImportAtStart(games));
-        if (import.Inferred)
+        // Also when a chosen game was deleted in the Tag Manager: it leaves the choice (#104).
+        if (import.Inferred || (games is not null && !import.ChosenGames.SequenceEqual(games)))
             await settings.ChangeAsync(s => s.StarterTags.Games = [.. import.ChosenGames]);
         // The intro tips resume where they were left (#108).
         IntroTips.Instance.Attach(settings);

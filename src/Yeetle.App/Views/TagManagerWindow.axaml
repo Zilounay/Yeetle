@@ -3,6 +3,7 @@
         xmlns:vm="using:Yeetle.App.ViewModels"
         xmlns:res="using:Yeetle.App.Resources"
         xmlns:controls="using:Yeetle.App.Controls"
+        xmlns:tagging="using:Yeetle.Domain.Tagging"
         x:Class="Yeetle.App.Views.TagManagerWindow"
         x:DataType="vm:TagManagerViewModel"
         Title="{res:Tr TagManagerTitle}"
@@ -285,6 +286,16 @@
                                 ToolTip.Tip="{res:Tr TagFileHint}" />
                         <Button Classes="ghost small" Content="{res:Tr ResetTags}" Command="{Binding ResetTagsCommand}"
                                 ToolTip.Tip="{res:Tr ResetTagsTip}" />
+                        <!-- A shipped game not chosen yet (#104): picking it imports its tags. -->
+                        <ComboBox PlaceholderText="{res:Tr AddGame}" ToolTip.Tip="{res:Tr AddGameTip}" MinWidth="150"
+                                  ItemsSource="{Binding GamesToAdd}" SelectedItem="{Binding GameToAdd}"
+                                  IsVisible="{Binding HasGamesToAdd}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="tagging:StarterGame">
+                                    <TextBlock Text="{Binding Name}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
                     </StackPanel>
                     <TextBlock Grid.Column="1" Text="{Binding TagFileMessage}" TextWrapping="Wrap" Classes="hint"
                                VerticalAlignment="Center" />

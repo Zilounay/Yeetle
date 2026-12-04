@@ -152,6 +152,7 @@ public sealed partial class TagManagerViewModel : ViewModelBase, IDisposable
     private readonly IDialogs _dialogs;
     private readonly IShell _shell;
     private readonly LibraryLinks _links;
+    private readonly SettingsService _settings;
     private readonly HotkeyMap _actionKeys;
     private readonly DispatcherTimer _nameTimer;
     private readonly DispatcherTimer _fileNameTimer;
@@ -218,6 +219,16 @@ public sealed partial class TagManagerViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     private string _tagFileMessage = string.Empty;
 
+    // "Add a game" (#104): the shipped games not chosen yet. Picking one adds it, then the box empties.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasGamesToAdd))]
+    private IReadOnlyList<StarterGame> _gamesToAdd = [];
+
+    public bool HasGamesToAdd => GamesToAdd.Count > 0;
+
+    [ObservableProperty]
+    private StarterGame? _gameToAdd;
+
     // The search over tag names (#69 review).
     [ObservableProperty]
     private string _searchText = string.Empty;
@@ -225,8 +236,10 @@ public sealed partial class TagManagerViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     private bool _hasNoMatch;
 
-    public TagManagerViewModel(TagManager tags, IDialogs dialogs, IShell shell, LoadedSettings settings, LibraryLinks links)
+    public TagManagerViewModel(TagManager tags, IDialogs dialogs, IShell shell, LoadedSettings settings, LibraryLinks links,
+        SettingsService settingsService)
     {
+        _settings = settingsService;
         _tags = tags;
         _dialogs = dialogs;
         _shell = shell;
@@ -310,6 +323,7 @@ public sealed partial class TagManagerViewModel : ViewModelBase, IDisposable
         // the cards around it stay open.
         var boxParent = SelectedBox is { } before ? _catalog.Vocabulary.Box(before).ParentTag : null;
         _catalog = await _tags.LoadAsync();
+        _ = RefreshGamesToAddAsync();
         var vocabulary = _catalog.Vocabulary;
         if (SelectedTag is { } tag && !vocabulary.InManagerOrder.Contains(tag))
             SelectedTag = null;
@@ -491,6 +505,26 @@ public sealed partial class TagManagerViewModel : ViewModelBase, IDisposable
 
     [RelayCommand]
     private void CancelPendingName() => PendingName = string.Empty;
+
+    // A game deleted here comes back in the list; one added leaves it.
+    private async Task RefreshGamesToAddAsync() =>
+        GamesToAdd = await _tags.GamesToAddAsync(_settings.Values.StarterTags.Games ?? []);
+
+    partial void OnGameToAddChanged(StarterGame? value)
+    {
+        if (value is not null)
+            _ = AddGameAsync(value);
+    }
+
+    private async Task AddGameAsync(StarterGame game)
+    {
+        var import = await _tags.AddGameAsync(game.Id, _settings.Values.StarterTags.Games ?? []);
+        await _settings.ChangeAsync(s => s.StarterTags.Games = [.. import.ChosenGames]);
+        TagFileMessage = import.Result.Problem is { } problem ? string.Format(Strings.TagFileProblem, problem)
+            : string.Format(Strings.GameAdded, game.Name, import.Result.AddedTags);
+        GameToAdd = null;
+        await LoadAsync();
+    }
 
     // Windows opens it with the app it uses for .json files.
     [RelayCommand]

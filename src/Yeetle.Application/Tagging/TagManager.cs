@@ -144,6 +144,17 @@ public sealed class TagManager(ITagStore store, ITagEditor editor, TagFileImport
     public Task<TagImportResult> UseStarterGamesAsync(IReadOnlyList<string> games) =>
         FileEditAsync(() => tagFiles.ImportAtStart(games).Result);
 
+    // "Add a game" (#104): the shipped games not chosen yet.
+    public Task<IReadOnlyList<StarterGame>> GamesToAddAsync(IReadOnlyList<string> chosen) => Task.Run(() => tagFiles.GamesToAdd(chosen));
+
+    // Imports the game's tags; returns the chosen games with it, to save. Not undoable, as a file import.
+    public async Task<StartImport> AddGameAsync(string id, IReadOnlyList<string> chosen)
+    {
+        var import = await EditAsync(() => tagFiles.AddGame(id, chosen));
+        _undo.Clear();
+        return import;
+    }
+
     // A file import or reset changes too much to undo step by step; what came before is forgotten.
     private async Task<TagImportResult> FileEditAsync(Func<TagImportResult> edit)
     {

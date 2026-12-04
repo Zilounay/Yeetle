@@ -5146,5 +5146,32 @@ namespace Yeetle.App.Resources {
                 return ResourceManager.GetString("HomeNoTags", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a game….
+        /// </summary>
+        public static string AddGame {
+            get {
+                return ResourceManager.GetString("AddGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adds the tags Yeetle has for a game you didn't pick: maps, characters, weapons….
+        /// </summary>
+        public static string AddGameTip {
+            get {
+                return ResourceManager.GetString("AddGameTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} added: {1} tags..
+        /// </summary>
+        public static string GameAdded {
+            get {
+                return ResourceManager.GetString("GameAdded", resourceCulture);
+            }
+        }
     }
 }
