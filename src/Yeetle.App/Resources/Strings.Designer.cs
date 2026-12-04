@@ -4770,7 +4770,7 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Helps ZiL see what to improve. Shared, under a random ID: how often and how long Yeetle is used, sessions, clips kept, yeeted and skipped, tags, markers, files deleted or renamed, the games and tags that come with Yeetle, your clicks in the support question and links, whether you used the report form, and the Yeetle and Windows versions and language. Never file names, folders, videos, or the names of tags and games you made..
+        ///   Looks up a localized string similar to A few anonymous numbers are sent so I can see how people use Yeetle and fix bugs and pain points. Nothing personal: never your videos, file names or folders..
         /// </summary>
         public static string StatsSendHint {
             get {

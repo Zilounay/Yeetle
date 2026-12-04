@@ -1586,7 +1586,7 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
     <value>Close</value>
   </data>
   <data name="StatsSendHint" xml:space="preserve">
-    <value>A few anonymous numbers are sent so I can see how people use Yeetle and fix bugs and pain points. Nothing personal: never your videos, file names, folders or the tags you made.</value>
+    <value>A few anonymous numbers are sent so I can see how people use Yeetle and fix bugs and pain points. Nothing personal: never your videos, file names or folders.</value>
   </data>
   <data name="SettingsReport" xml:space="preserve">
     <value>Report / Feedback</value>

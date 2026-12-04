@@ -184,9 +184,9 @@ public sealed class UsageStatistics(
         return clips;
     }
 
-    // Games and tags Yeetle ships count by name. The user's own are never named (they may be people's
-    // names): they count as "(custom)" under the shipped tags and boxes above them (#153), e.g.
-    // "tag:Valorant › Agent › (custom)", so the dashboard still shows where people add their own.
+    // Games and tags Yeetle ships count by name. The user's own count under "(custom)" (#153): a game as
+    // "game:(custom) › My game", a tag after the shipped tags and boxes above it, e.g.
+    // "tag:Valorant › Agent › (custom) › My agent", so the dashboard groups them and still shows them.
     private void CountTags(IReadOnlyList<ClipReview> clips, TagVocabulary vocabulary)
     {
         _shippedGames ??= tagFiles.LoadShippedGameNames();
@@ -199,16 +199,16 @@ public sealed class UsageStatistics(
             var name = vocabulary.Tag(tag).Name;
             var isGame = vocabulary.ParentOf(tag) is null && vocabulary.BoxOf(tag).Name == StarterTags.GameBox;
             Count(isGame
-                ? UsageNames.GamePrefix + (_shippedGames.Contains(name) ? name : UsageNames.Custom)
+                ? UsageNames.GamePrefix + (_shippedGames.Contains(name) ? name : UsageNames.Custom + UsageNames.PlaceSeparator + name)
                 : UsageNames.TagPrefix + (_shippedTags.Contains(name) ? name : CustomPlace(tag, vocabulary)));
         }
     }
 
-    // A custom tag's place: the shipped names on its way up, top first, then "(custom)". The top-level
+    // A custom tag's place: the shipped names on its way up, top first, then "(custom)" and its name. The top-level
     // Game box is left out: the game tag under it already says it.
     private string CustomPlace(TagId tag, TagVocabulary vocabulary)
     {
-        var path = new List<string> { UsageNames.Custom };
+        var path = new List<string> { vocabulary.Tag(tag).Name, UsageNames.Custom };
         for (var box = vocabulary.BoxOf(tag); ; box = vocabulary.BoxOf(box.ParentTag.Value))
         {
             if (box.IsNamed && _shippedBoxes!.Contains(box.Name) && !(box.ParentTag is null && box.Name == StarterTags.GameBox))

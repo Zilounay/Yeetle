@@ -49,8 +49,7 @@ public static class UsageNames
     // Followed by a game's or tag's name: only names Yeetle itself ships, never ones the user typed.
     public const string GamePrefix = "game:";
     public const string TagPrefix = "tag:";
-    // The user's own games count together under this name; their own tags under it too, after the
-    // shipped names above them (#153).
+    // The user's own games and tags count under this name, followed by their own name (#153).
     public const string Custom = "(custom)";
     // Between the parts of a custom tag's place, as in the Tag Manager's paths.
     public const string PlaceSeparator = " › ";

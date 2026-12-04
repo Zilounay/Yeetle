@@ -50,7 +50,7 @@ public class UsageTests : IDisposable
     }
 
     [Fact]
-    public async Task A_committed_session_counts_its_clips_and_names_only_shipped_games_and_tags()
+    public async Task A_committed_session_counts_its_clips_and_files_custom_games_and_tags_under_custom()
     {
         var (catalog, game, mine, myAgent) = Catalog();
         _statistics.SessionOpened(resumed: false);
@@ -70,10 +70,9 @@ public class UsageTests : IDisposable
         Assert.Equal((10, 3, 1, 1, 1, 5), (session.ActiveSeconds, session.Clips, session.Kept, session.Yeeted, session.Skipped, session.Tags));
         var totals = _store.Totals();
         Assert.Equal(1, totals["game:World of Warcraft"]);
-        Assert.Equal(1, totals["tag:People › (custom)"]);
-        Assert.Equal(1, totals["tag:Valorant › Agent › (custom)"]);
+        Assert.Equal(1, totals["tag:People › (custom) › Grandma"]);
+        Assert.Equal(1, totals["tag:Valorant › Agent › (custom) › Grandpa"]);
         Assert.Equal(1, totals["game:Valorant"]);
-        Assert.DoesNotContain(totals.Keys, k => k.Contains("Grandma") || k.Contains("Grandpa"));
         Assert.Empty(_data.Log.Errors);
     }
 
