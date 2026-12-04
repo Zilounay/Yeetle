@@ -71,8 +71,9 @@ public class TagFilesTests : IDisposable
         var games = files.LoadStarterGames();
         var template = StarterTags.Compose(files.LoadGeneral(), games, games.Select(g => g.Id));
 
-        Assert.Equal(["arc-raiders", "battlefield-6", "counter-strike-2", "dota-2", "escape-from-tarkov", "league-of-legends",
-            "rob-run", "valorant", "wardogs", "world-of-warcraft"], games.Select(g => g.Id));
+        Assert.Equal(["arc-raiders", "battlefield-6", "call-of-duty", "counter-strike-2", "deadlock", "dota-2", "escape-from-tarkov",
+            "grand-theft-auto-vi", "league-of-legends", "minecraft", "path-of-exile", "rainbow-six-siege", "rob-run", "rocket-league",
+            "rust", "teamfight-tactics", "valorant", "war-thunder", "wardogs", "world-of-warcraft"], games.Select(g => g.Id));
         Assert.Equal(["Game", "Moment", "Context", "People"], template.Boxes.Select(b => b.Name));
         var game = template.Boxes[0];
         Assert.Equal((BoxRule.PickOne, true), (game.Rule, game.Required));

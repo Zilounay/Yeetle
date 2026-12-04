@@ -1,0 +1,32 @@
+// Starter tags for Grand Theft Auto VI. The format is described in README.md beside this file.
+// Characters and areas from Rockstar's "Only in Leonida" page, checked on 2026-12-04. Out on PS5 and
+// Xbox only (no PC program yet), so it is recognized by name: console clips come through OBS.
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Grand Theft Auto VI",
+          "detect": { "names": ["GTA VI", "GTA 6", "GTA6", "GTAVI"] },
+          "boxes": [
+            { "box": "Character", "pick": "one", "tags": ["Jason", "Lucia"] },
+            {
+              "box": "Area",
+              "pick": "one",
+              "tags": ["Vice City", "Leonida Keys", "Grassrivers", "Port Gellhorn", "Ambrosia", "Mount Kalaga"]
+            },
+            {
+              "box": "Activity",
+              "tags": ["Mission", "Heist", "Police chase", "Shootout", "Street race", "Stunt", "Free roam"]
+            },
+            { "box": "Weapon", "tags": ["Pistol", "SMG", "Shotgun", "Rifle", "Sniper", "Explosive", "Melee", "Vehicle"] },
+            { "box": "Moment", "tags": ["Wasted", "Busted", "Escape", "Five stars", "Crash", "Close call", "Glitch"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

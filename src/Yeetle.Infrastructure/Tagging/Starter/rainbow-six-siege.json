@@ -1,0 +1,44 @@
+// Starter tags for Rainbow Six Siege. The format is described in README.md beside this file.
+// Operators (78) and playlists from ubisoft.com (Operation Vital Signal, Y11S4), checked on
+// 2026-12-04. New operators come every season: add them.
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Rainbow Six Siege",
+          "detect": { "programs": ["RainbowSix.exe", "RainbowSix_BE.exe", "RainbowSix_Vulkan.exe"], "names": ["R6", "Siege", "R6S"] },
+          "boxes": [
+            {
+              "box": "Map",
+              "pick": "one",
+              "tags": [
+                "Bank", "Border", "Chalet", "Clubhouse", "Coastline", "Consulate", "Emerald Plains", "Favela", "Kafe Dostoyevsky",
+                "Kanal", "Lair", "Nighthaven Labs", "Oregon", "Outback", "Skyscraper", "Theme Park", "Tower", "Villa", "Yacht"
+              ]
+            },
+            { "box": "Side", "pick": "one", "tags": ["Attack", "Defense"] },
+            {
+              "box": "Operator",
+              "pick": "one",
+              "tags": [
+                "Ace", "Alibi", "Amaru", "Aruni", "Ash", "Azami", "Bandit", "Blackbeard", "Blitz", "Brava", "Buck", "Capitão",
+                "Castle", "Caveira", "Clash", "Deimos", "Denari", "Doc", "Dokkaebi", "Echo", "Ela", "Fenrir", "Finka", "Flores",
+                "Frost", "Fuze", "Glaz", "Goyo", "Grim", "Gridlock", "Hibana", "Iana", "IQ", "Jackal", "Jäger", "Kaid", "Kali",
+                "Kapkan", "Lesion", "Lion", "Maestro", "Maverick", "Melusi", "Mira", "Montagne", "Mozzie", "Mute", "Nøkk", "Nomad",
+                "Noor", "Oryx", "Osa", "Pulse", "Ram", "Rauora", "Rook", "Sens", "Sentry", "Skopós", "Sledge", "Smoke", "Solid Snake",
+                "Solis", "Striker", "Tachanka", "Thatcher", "Thermite", "Thorn", "Thunderbird", "Tubarão", "Twitch", "Valkyrie",
+                "Vigil", "Wamai", "Warden", "Ying", "Zero", "Zofia"
+              ]
+            },
+            { "box": "Mode", "pick": "one", "tags": ["Ranked Solo/Duo", "Ranked Flex", "Unranked", "Quick Match"] },
+            { "box": "Moment", "tags": ["Ace", "Clutch", "Defuse", "Plant", "Spawn peek", "Runout", "Wallbang", "Flick"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

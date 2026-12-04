@@ -17,4 +17,4 @@ files (the running process, what OBS captures); `names` are other names it goes 
 folders, file names and OBS scenes. Look them up (the game's install folder, official sources);
 never guess. A short name (under 4 letters) only matches a whole folder or scene name. Checked
 2026-12-02: Battlefield 6 `bf6.exe`, Arc Raiders `PioneerGame.exe`, Rob Run `ROB RUN.exe` (forum
-and guide sources); Wardogs is not out yet, so it has names only.
+and guide sources); Wardogs is not out yet, so it has names only. Checked 2026-12-04 (#105): the new games take their programs from `known-games.json` (Discord's detectable list), confirmed for Rust, Rocket League, War Thunder, Siege and Path of Exile on forums; GTA VI (consoles only) and Teamfight Tactics (League's program) have names only.

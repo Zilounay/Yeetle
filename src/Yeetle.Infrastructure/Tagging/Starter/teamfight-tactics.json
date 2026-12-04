@@ -1,0 +1,23 @@
+// Starter tags for Teamfight Tactics. The format is described in README.md beside this file.
+// Set 19 (Prismatic Tour) from teamfighttactics.leagueoflegends.com, checked on 2026-12-04. Add each
+// new set. TFT runs in League of Legends' own program, so it is recognized by name only.
+{
+  "boxes": [
+    {
+      "box": "Game",
+      "pick": "one",
+      "required": true,
+      "tags": [
+        {
+          "tag": "Teamfight Tactics",
+          "detect": { "names": ["TFT"] },
+          "boxes": [
+            { "box": "Set", "pick": "one", "tags": ["Set 19: Prismatic Tour"] },
+            { "box": "Mode", "pick": "one", "tags": ["Ranked", "Normal", "Double Up", "Hyper Roll"] },
+            { "box": "Moment", "tags": ["First place", "3-star 5-cost", "3-star 4-cost", "Highroll", "Comeback", "Lose streak", "Bad luck"] }
+          ]
+        }
+      ]
+    }
+  ]
+}
