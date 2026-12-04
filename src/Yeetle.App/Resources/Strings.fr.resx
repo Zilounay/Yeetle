@@ -1586,7 +1586,7 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
     <value>Fermer</value>
   </data>
   <data name="StatsSendHint" xml:space="preserve">
-    <value>Quelques chiffres anonymes sont envoyés pour que je voie comment Yeetle est utilisé et corrige les bugs et ce qui agace. Rien de personnel : jamais vos vidéos, noms de fichiers, dossiers ni les tags que vous avez créés.</value>
+    <value>Quelques chiffres anonymes sont envoyés pour que je voie comment Yeetle est utilisé et corrige les bugs et ce qui agace. Rien de personnel : jamais vos vidéos, noms de fichiers ni dossiers.</value>
   </data>
   <data name="SettingsReport" xml:space="preserve">
     <value>Signaler / Avis</value>

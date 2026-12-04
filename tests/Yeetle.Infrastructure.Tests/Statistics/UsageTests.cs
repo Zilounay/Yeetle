@@ -50,9 +50,9 @@ public class UsageTests : IDisposable
     }
 
     [Fact]
-    public async Task A_committed_session_counts_its_clips_and_names_only_shipped_games_and_tags()
+    public async Task A_committed_session_counts_its_clips_and_files_custom_games_and_tags_under_custom()
     {
-        var (catalog, game, mine) = Catalog();
+        var (catalog, game, mine, myAgent) = Catalog();
         _statistics.SessionOpened(resumed: false);
         _statistics.Tick(UsageState.Session);
         Pass(10);
@@ -61,17 +61,18 @@ public class UsageTests : IDisposable
         await _statistics.SessionCommittedAsync(
         [
             new ClipReview(new ClipId(1), Decision.Kept, [game, mine, new TagId(99)], [], Visited: true),
-            new ClipReview(new ClipId(2), Decision.Yeeted, [], [], Visited: true),
+            new ClipReview(new ClipId(2), Decision.Yeeted, [new TagId(12), myAgent], [], Visited: true),
             new ClipReview(new ClipId(3), Decision.New, [], [], Visited: true),
             new ClipReview(new ClipId(4), Decision.New, [], [], Visited: false),
         ], catalog);
 
         var session = Assert.Single(_store.Sessions()).Usage;
-        Assert.Equal((10, 3, 1, 1, 1, 3), (session.ActiveSeconds, session.Clips, session.Kept, session.Yeeted, session.Skipped, session.Tags));
+        Assert.Equal((10, 3, 1, 1, 1, 5), (session.ActiveSeconds, session.Clips, session.Kept, session.Yeeted, session.Skipped, session.Tags));
         var totals = _store.Totals();
         Assert.Equal(1, totals["game:World of Warcraft"]);
-        Assert.Equal(1, totals[UsageNames.TagPrefix + UsageNames.Custom]);
-        Assert.DoesNotContain(totals.Keys, k => k.Contains("Grandma"));
+        Assert.Equal(1, totals["tag:People › (custom) › Grandma"]);
+        Assert.Equal(1, totals["tag:Valorant › Agent › (custom) › Grandpa"]);
+        Assert.Equal(1, totals["game:Valorant"]);
         Assert.Empty(_data.Log.Errors);
     }
 
@@ -139,14 +140,17 @@ public class UsageTests : IDisposable
 
     private void Pass(int seconds) => _data.Clock.Now = _data.Clock.Now.AddSeconds(seconds);
 
-    private static (TagCatalog Catalog, TagId Game, TagId Mine) Catalog()
+    private static (TagCatalog Catalog, TagId Game, TagId Mine, TagId MyAgent) Catalog()
     {
         var box = new Box(new BoxId(1), StarterTags.GameBox, BoxRule.PickOne, false, null);
         var people = new Box(new BoxId(2), "People", BoxRule.PickMany, false, null);
         var game = new Tag(new TagId(10), "World of Warcraft", box.Id);
         var mine = new Tag(new TagId(11), "Grandma", people.Id);
-        return (new TagCatalog(new TagVocabulary([box, people], [game, mine]), new Dictionary<TagId, string>(), new Dictionary<TagId, int>()),
-            game.Id, mine.Id);
+        var valorant = new Tag(new TagId(12), "Valorant", box.Id);
+        var agent = new Box(new BoxId(3), "Agent", BoxRule.PickOne, false, valorant.Id);
+        var myAgent = new Tag(new TagId(13), "Grandpa", agent.Id);
+        return (new TagCatalog(new TagVocabulary([box, people, agent], [game, mine, valorant, myAgent]), new Dictionary<TagId, string>(),
+            new Dictionary<TagId, int>()), game.Id, mine.Id, myAgent.Id);
     }
 
     private sealed class FakeServer : IYeetleServer
