@@ -20,7 +20,8 @@ How a version reaches testers and users (spec §12, #22).
    ```
 
 3. The **Release** workflow (`.github/workflows/release.yml`) builds, tests, publishes a self-contained win-x64 build, packs it with Velopack and publishes it on GitHub Releases as "Yeetle 0.0.1".
-4. Testers install with `YeetleApp-win-Setup.exe` from the release page. MVP builds are unsigned, so Windows SmartScreen warns: More info → Run anyway.
+3a. **Once signing is on (#29):** the workflow stops twice for SignPath, first for Yeetle's files, then for the installer. Approve both requests in SignPath (each waits up to an hour, then the release fails and the tag can be pushed again).
+4. Testers install with `YeetleApp-win-Setup.exe` from the release page. MVP builds are unsigned, so Windows SmartScreen warns: More info → Run anyway. Signed releases don't warn.
 
 ## Release gate
 

@@ -22,6 +22,24 @@ Every team member uses multi-factor authentication on GitHub and on SignPath.
 
 This program sends no information to other networked systems unless the user asks for it, with one exception the user can turn off: anonymous usage statistics. Everything that leaves the PC (the update check, the usage statistics and the Report form) is described in the [privacy notice](PRIVACY.md). The installer has no screens of its own, so the first screen Yeetle shows after installing asks about the usage statistics, with an on/off switch and a link to the privacy notice, before anything is sent.
 
+## How it is set up
+
+The release workflow signs in two steps, each waiting for the approver in SignPath:
+
+1. Yeetle's own program files (`Yeetle.exe`, `Yeetle*.dll`), before Velopack packs them. SignPath only accepts the files listed in [`.signpath/yeetle-files.xml`](../.signpath/yeetle-files.xml), and only with the product name "Yeetle".
+2. The installer Velopack makes from them, `YeetleApp-win-Setup.exe` ([`.signpath/installer.xml`](../.signpath/installer.xml)).
+
+In SignPath (names the workflow expects):
+
+| What | Name (slug) |
+| --- | --- |
+| Project | `yeetle`, linked to this repository, with GitHub.com as its trusted build system |
+| Artifact configurations | `yeetle-files` and `installer`, the two files in `.signpath/` pasted as they are |
+| Signing policy | `release-signing`, approval by ZiL on every request |
+| CI user | its API token is the repository secret `SIGNPATH_API_TOKEN` |
+
+On GitHub, the repository variable `SIGNPATH_ORGANIZATION_ID` turns signing on. A variable named `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_POLICY_SLUG`, `SIGNPATH_FILES_CONFIG` or `SIGNPATH_INSTALLER_CONFIG` replaces a name above if SignPath gave another one.
+
 ## Reporting a problem
 
 If something signed with Yeetle's certificate looks wrong, open an [issue](https://github.com/Zilounay/Yeetle/issues) or email sixonetube@gmail.com.
