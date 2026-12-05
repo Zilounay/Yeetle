@@ -432,6 +432,8 @@
                                     <StackPanel Spacing="4">
                                         <TextBlock Classes="h3" Text="{res:Tr StatsSendLabel}" />
                                         <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr StatsSendHint}" />
+                                        <Button Classes="link" HorizontalAlignment="Left" Content="{res:Tr PrivacyNoticeLink}"
+                                                Command="{Binding OpenPrivacyCommand}" />
                                     </StackPanel>
                                     <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding Send}"
                                                   AutomationProperties.Name="{res:Tr StatsSendLabel}" />

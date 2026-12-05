@@ -46,7 +46,7 @@ public static class UsageNames
     public const string FeedbackSent = "feedback.sent";
     public const string FeedbackBrowser = "feedback.browser";
 
-    // Followed by a game's or tag's name: only names Yeetle itself ships, never ones the user typed.
+    // Followed by a game's or tag's name; the user's own come under Custom (#153, docs/PRIVACY.md).
     public const string GamePrefix = "game:";
     public const string TagPrefix = "tag:";
     // The user's own games and tags count under this name, followed by their own name (#153).

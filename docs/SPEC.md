@@ -32,7 +32,7 @@ The work runs in four stages: a technical POC, an MVP for ZiL and beta testers, 
 | --- | --- | --- |
 | POC | Prove the risky tech before building UI | Video playback in Avalonia (clip switch under 150 ms, 4x speed, audio-track switching, overlay test), thumbnail extraction (tried, then postponed: see `docs/THUMBNAILS.md`), drag-out of real files into Premiere and Explorer |
 | MVP | Full core loop, tested by ZiL and beta testers | Source folders + scanning, review sessions (Keep/Yeet/Skip, tags, markers, sticky tags, undo, progress counter, carousel badges, crash recovery), boxes-and-tags model with a Tag Manager, type-to-tag, hotkeys, Explorer (filters, multi-select, edit, wipe data, drag-out, Windows context menu, marker window), session summary with delete + rename prompts, Recycle Bin delete, rename + restore, migrations + backups, settings, EN/FR, in-app one-click updates (usage statistics and donation prompts moved to v1.0, #21) |
-| v1.0 public | Ready for strangers | Code signing, polished visual design, final Tag Manager UX, privacy notice/policy, website or landing page, performance tuning from beta feedback |
+| v1.0 public | Ready for strangers | Code signing, polished visual design, final Tag Manager UX, privacy notice (on GitHub, no website: #30), performance tuning from beta feedback |
 | Later | Nice to have | Clip thumbnails (needs FFmpeg shipped with the app, see `docs/THUMBNAILS.md`), move/rename detection (file fingerprint), relocate a source folder, Premiere/Resolve marker export, folder-to-tag rules, tag merge, file watcher, macOS |
 
 **Explicit non-goals.** Cloud storage, accounts, collaboration, an integrated video editor or trimmer, AI auto-tagging, re-review *sessions* over old clips (old clips are edited one by one in Explorer instead), separate libraries per game, full-screen playback (theatre mode only), and any import of markers into editing software.
@@ -350,7 +350,7 @@ Yeetle is free, open source under GPL-3.0, funded by PayPal donations, and updat
 - Never collected: filenames, paths, marker labels, or anything from the videos. The privacy line in Settings does not mention tags either way (ZiL, 2026-12-04).
 - Recorded locally first and sent in the background at startup, then every 6 hours while Yeetle runs. A day is sent again whole when it grows, so nothing counts twice.
 - Sent to Yeetle's own server (`server/`, a Cloudflare Worker with a D1 database), which stores no IP address and shows ZiL a dashboard behind a password. The database stays in the EU and the worker's request logs are off. Without an address in `YeetleServer.cs`, nothing is sent.
-- Because the install ID makes the data pseudonymous under GDPR, a short privacy notice is needed before v1.0.
+- Because the install ID makes the data pseudonymous under GDPR, there is a privacy notice: `docs/PRIVACY.md` on GitHub (#30; no website, decided 2026-12-05), linked from Settings › Your stats and the README. It lists everything sent, custom game and tag names included, and changes whenever what is sent changes.
 
 **Support question (ZiL, 2026-12-03).** Every 30 days or every 100 clips decided, whichever comes first, with more than 5 days between two questions; at app start or after a session, never mid-session and never from the tray. Short and casual: "Yeetle is 100% free. No ads…", with three answers: "I'll tell a friend" (shows the download link with a Copy button, and nothing else), "I'd rather throw you some cash" (opens PayPal's donation page in the browser), and "Nope". The answers are counted.
 

@@ -1729,4 +1729,7 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="DiagnosticsCopied" xml:space="preserve">
     <value>Diagnostics copied. Paste them in your report or message.</value>
   </data>
+  <data name="PrivacyNoticeLink" xml:space="preserve">
+    <value>Exactly what is sent (privacy notice)</value>
+  </data>
 </root>
