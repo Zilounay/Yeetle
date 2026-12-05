@@ -383,7 +383,8 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
 
     // Once, when statistics can be sent and the setup did not say it already (#21): with the setup paused,
     // the first screen after installing, with the privacy notice (#164). Nothing is sent before it is
-    // answered (UsageStatistics.UploadAsync); closed without an answer, the next start asks again.
+    // answered (UsageStatistics.UploadAsync). No answer is a dead end: switched off, or closed,
+    // nothing is ever sent, the user goes on and is not asked again (Settings › Your stats can turn it on).
     private async Task AskStatisticsAsync()
     {
         var values = _settings.Values.Statistics;

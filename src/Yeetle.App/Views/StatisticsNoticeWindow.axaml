@@ -8,8 +8,8 @@
         WindowStartupLocation="CenterOwner"
         RequestedThemeVariant="Dark" Classes="dialog">
     <!-- The first screen after installing (#164, SignPath's terms): the statistics switch with the
-         privacy notice, before anything is sent. Closed without Continue, nothing is sent and the
-         next start asks again. -->
+         privacy notice, before anything is sent. Closed without Continue counts as off: nothing is
+         sent, the app goes on and the question does not come back. -->
     <StackPanel Margin="28" Spacing="16">
         <TextBlock Classes="h2" Text="{res:Tr StatsNoticeTitle}" />
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
