@@ -1549,12 +1549,6 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   <data name="StatsNoticeTitle" xml:space="preserve">
     <value>Your stats</value>
   </data>
-  <data name="StatsNoticeOk" xml:space="preserve">
-    <value>Yes</value>
-  </data>
-  <data name="StatsNoticeOff" xml:space="preserve">
-    <value>No thanks</value>
-  </data>
   <data name="StatsNoticeLater" xml:space="preserve">
     <value>You can always change it later in Settings › Your stats.</value>
   </data>
@@ -1731,5 +1725,8 @@ It can no longer be picked. The {1} clip(s) that already carry it keep it under 
   </data>
   <data name="PrivacyNoticeLink" xml:space="preserve">
     <value>Exactly what is sent (privacy notice)</value>
+  </data>
+  <data name="StatsNoticeContinue" xml:space="preserve">
+    <value>Continue</value>
   </data>
 </root>

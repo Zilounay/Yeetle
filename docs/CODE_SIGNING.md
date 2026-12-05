@@ -20,7 +20,7 @@ Every team member uses multi-factor authentication on GitHub and on SignPath.
 
 ## Privacy
 
-This program sends no information to other networked systems unless the user asks for it, with one exception the user can turn off: anonymous usage statistics. Everything that leaves the PC (the update check, the usage statistics and the Report form) is described in the [privacy notice](PRIVACY.md).
+This program sends no information to other networked systems unless the user asks for it, with one exception the user can turn off: anonymous usage statistics. Everything that leaves the PC (the update check, the usage statistics and the Report form) is described in the [privacy notice](PRIVACY.md). The installer has no screens of its own, so the first screen Yeetle shows after installing asks about the usage statistics, with an on/off switch and a link to the privacy notice, before anything is sent.
 
 ## Reporting a problem
 

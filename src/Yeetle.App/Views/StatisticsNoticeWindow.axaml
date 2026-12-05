@@ -1,0 +1,25 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="using:Yeetle.App.Resources"
+        x:Class="Yeetle.App.Views.StatisticsNoticeWindow"
+        Title="{res:Tr StatsNoticeTitle}"
+        Width="560" SizeToContent="Height"
+        CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        RequestedThemeVariant="Dark" Classes="dialog">
+    <!-- The first screen after installing (#164, SignPath's terms): the statistics switch with the
+         privacy notice, before anything is sent. Closed without Continue, nothing is sent and the
+         next start asks again. -->
+    <StackPanel Margin="28" Spacing="16">
+        <TextBlock Classes="h2" Text="{res:Tr StatsNoticeTitle}" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+            <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Text="{res:Tr StatsNoticeQuestion}" />
+            <ToggleSwitch x:Name="SendSwitch" Grid.Column="1" VerticalAlignment="Center" IsChecked="True"
+                          AutomationProperties.Name="{res:Tr StatsNoticeTitle}" />
+        </Grid>
+        <Button x:Name="PrivacyButton" Classes="link" HorizontalAlignment="Left" Content="{res:Tr PrivacyNoticeLink}" />
+        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr StatsNoticeLater}" />
+        <Button x:Name="ContinueButton" Classes="primary" HorizontalAlignment="Right" Content="{res:Tr StatsNoticeContinue}"
+                IsDefault="True" />
+    </StackPanel>
+</Window>

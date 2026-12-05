@@ -4662,24 +4662,6 @@ namespace Yeetle.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fine by me.
-        /// </summary>
-        public static string StatsNoticeOk {
-            get {
-                return ResourceManager.GetString("StatsNoticeOk", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Turn it off.
-        /// </summary>
-        public static string StatsNoticeOff {
-            get {
-                return ResourceManager.GetString("StatsNoticeOff", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to You can change this at any time in Settings › Your stats..
         /// </summary>
         public static string StatsNoticeLater {
@@ -5207,6 +5189,15 @@ namespace Yeetle.App.Resources {
         public static string PrivacyNoticeLink {
             get {
                 return ResourceManager.GetString("PrivacyNoticeLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Continue.
+        /// </summary>
+        public static string StatsNoticeContinue {
+            get {
+                return ResourceManager.GetString("StatsNoticeContinue", resourceCulture);
             }
         }
     }

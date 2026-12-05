@@ -51,6 +51,9 @@ public interface IDialogs
     // The support question (#21); count gets the counter name of each answer.
     Task ShowSupportAsync(string message, Action<string> count);
 
+    // The statistics question with the privacy notice (#164): the switch's answer, or null when closed.
+    Task<bool?> AskStatisticsAsync();
+
     // A question with a few answers and Cancel; null on Cancel.
     Task<T?> ChooseAsync<T>(string title, string message, IReadOnlyList<(string Label, T Value)> choices) where T : struct;
 }
