@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SignPath artifact configuration "yeetle-files" (#29): Yeetle's own program files, before Velopack packs
+     them. Paste it in SignPath › Project › Artifact configurations. Only files built from this repository;
+     Avalonia, LibVLC, SQLite and the other libraries in the same folder are never signed. -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <pe-file-set>
+      <include path="Yeetle.exe" product-name="Yeetle" />
+      <include path="Yeetle.dll" product-name="Yeetle" />
+      <include path="Yeetle.*.dll" product-name="Yeetle" max-matches="unbounded" />
+      <include path="*/Yeetle.*.resources.dll" product-name="Yeetle" max-matches="unbounded" />
+      <for-each>
+        <authenticode-sign />
+      </for-each>
+    </pe-file-set>
+  </zip-file>
+</artifact-configuration>

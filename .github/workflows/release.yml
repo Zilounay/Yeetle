@@ -71,6 +71,49 @@ jobs:
           dotnet publish src/Yeetle.Desktop --configuration Release --runtime ${{ env.RUNTIME }} --self-contained
           -p:VersionPrefix=${{ steps.version.outputs.value }} --output publish
 
+      # Code signing through SignPath Foundation (#29, docs/CODE_SIGNING.md). Off until the repository
+      # variable SIGNPATH_ORGANIZATION_ID and the secret SIGNPATH_API_TOKEN exist; until then a release is
+      # unsigned, as before. The slugs default to the names in docs/CODE_SIGNING.md (a variable of the
+      # same name overrides one). Only Yeetle's own files are signed, never the libraries beside them
+      # (.signpath/yeetle-files.xml), and each request waits for ZiL's approval in SignPath.
+      - name: Gather Yeetle's own files for signing
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        shell: pwsh
+        run: |
+          Get-ChildItem publish -Recurse -File -Include 'Yeetle.exe', 'Yeetle*.dll' | ForEach-Object {
+            $target = Join-Path unsigned-files ([IO.Path]::GetRelativePath((Resolve-Path publish), $_.FullName))
+            New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
+            Copy-Item $_.FullName $target
+          }
+
+      - name: Upload the files to sign
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        id: unsigned-files
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-files
+          path: unsigned-files
+
+      - name: Sign Yeetle's files (approve in SignPath)
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'yeetle' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_FILES_CONFIG || 'yeetle-files' }}
+          github-artifact-id: ${{ steps.unsigned-files.outputs.artifact-id }}
+          wait-for-completion: true
+          # Time for ZiL to approve the request.
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed-files
+
+      - name: Put the signed files back
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        shell: pwsh
+        run: Copy-Item signed-files/* publish -Recurse -Force
+
       - name: Install vpk
         run: dotnet tool install --global vpk --version ${{ env.VPK_VERSION }}
 
@@ -84,6 +127,33 @@ jobs:
         run: >
           vpk pack --packId ${{ env.PACK_ID }} --packVersion ${{ steps.version.outputs.value }} --packDir publish
           --mainExe Yeetle.exe --packTitle ${{ env.PACK_TITLE }} --packAuthors ${{ env.PACK_AUTHORS }} --outputDir releases
+
+      - name: Upload the installer to sign
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        id: unsigned-installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-installer
+          path: releases/YeetleApp-win-Setup.exe
+
+      - name: Sign the installer (approve in SignPath)
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'yeetle' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_INSTALLER_CONFIG || 'installer' }}
+          github-artifact-id: ${{ steps.unsigned-installer.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed-installer
+
+      - name: Put the signed installer back
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        shell: pwsh
+        run: Copy-Item signed-installer/YeetleApp-win-Setup.exe releases -Force
 
       - name: Upload to GitHub Releases
         run: >
