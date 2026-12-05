@@ -4,16 +4,25 @@
 
 **Keep it or yeet it.** Yeetle is a free, open-source Windows app that helps streamers and video creators get through the pile of clips left after a stream: watch each clip, tag it, keep or yeet it, then find it again later and drag it straight into Premiere Pro, DaVinci Resolve or any other app.
 
-> **Status: pre-alpha.** The spec is done, the player proof of concept is settled, and the MVP is being built. Nothing is ready to download yet.
+## Download
 
-## What it will do
+**[Download Yeetle for Windows](https://github.com/Zilounay/Yeetle/releases/latest/download/YeetleApp-win-Setup.exe)** (Windows 10 or 11, 64-bit). Free, no account, no ads.
 
-- **Review fast.** One clip at a time, keyboard-first: Enter keeps, Del yeets, Shift+→ skips. Tags carry over from the previous clip, so a run of clips from the same game needs no re-tagging.
-- **Tag properly.** Games, maps, heroes, friends, moments: your own vocabulary, with rules like "one map per clip".
-- **Mark moments.** Drop a marker on the kill or the joke while the clip plays, and see all markers later.
-- **Find anything.** A library organized by tags instead of folders: "CS2 + Dust2 + M4" finds those clips in a second.
-- **Drag out real files.** Select clips and drag them into your editor, a folder or a browser upload, just like from Windows Explorer.
-- **Never lose your files.** Yeetle never touches a file unless you explicitly ask it to delete or rename it, and it backs up its own database automatically.
+Run the installer and Yeetle opens. It updates itself in one click when a new version is out. All versions and their notes are on the [Releases page](https://github.com/Zilounay/Yeetle/releases). To uninstall, use Windows Settings › Apps › Installed apps › Yeetle.
+
+## What it does
+
+- **Review fast.** One clip at a time, keyboard first: Enter keeps, Del yeets, Shift+→ skips. Play at up to 4x, switch audio tracks, and jump back to any clip of the session.
+- **Tag properly.** Games, maps, heroes, weapons, friends, moments: your own vocabulary in boxes with rules like "one map per clip". Starter tags for 20 popular games are included, and you only get the games you play.
+- **Tags that carry over.** The previous clip's tags are applied to the next one, so a run of clips from the same game needs no re-tagging.
+- **The game, already tagged.** Yeetle notes which game was running when a clip was recorded (from the program itself, OBS or your capture app's folders) and tags it before you open the clip. Nothing about your other programs is kept.
+- **Knows when your stream ends.** It can wait in the notification area, pick up new clips as they arrive, stay out of the way while you're live, and ask "Review them now?" once the stream is over.
+- **Mark moments.** Drop a marker on the kill or the joke while the clip plays, and find every marker later.
+- **Find anything.** A library organized by tags instead of folders: "CS2 + Dust2 + M4" finds those clips in a second. Browse by clip, or by session to see what you decided each night.
+- **Drag out real files.** Select clips and drag them into Premiere Pro, DaVinci Resolve, a folder or a browser upload, just like from Windows Explorer.
+- **Clean up safely.** After a session, send the yeeted clips to the Recycle Bin and rename the kept ones by their tags, only when you confirm, and with the original names kept to restore.
+- **Never lose your work.** Yeetle never touches a video file unless you ask, survives crashes mid-session, and backs up its own database automatically.
+- **Your look, your language.** Three colour themes, a reduce-motion option, English and French.
 
 ## Tech
 
@@ -21,7 +30,7 @@ C# on .NET 10, Avalonia 12, SQLite and a VLC-based player. Windows first.
 
 The full product and technical specification is in [`docs/SPEC.md`](docs/SPEC.md). Work is tracked in [GitHub Issues](https://github.com/Zilounay/Yeetle/issues), grouped by milestone.
 
-## Trying it on a throwaway library
+## For developers: a throwaway library
 
 Yeetle keeps its database, `settings.json`, backups and logs in `%LOCALAPPDATA%\Yeetle`. To try something without touching that, point it at another folder first:
 
@@ -38,7 +47,11 @@ Yeetle needs no account, and your videos, file names and folders never leave you
 
 ## Code signing policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org) (applied for). Who builds, reviews and approves what gets signed: [`docs/CODE_SIGNING.md`](docs/CODE_SIGNING.md).
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org). Who builds, reviews and approves what gets signed: [`docs/CODE_SIGNING.md`](docs/CODE_SIGNING.md).
+
+## Support
+
+Found a bug or have an idea? Use **Settings › Report** in the app, or open an [issue](https://github.com/Zilounay/Yeetle/issues). Yeetle is 100% free; if it saves you time, you can [buy me a coffee on PayPal](https://www.paypal.com/donate/?business=sixonetube%40gmail.com&item_name=Yeetle&currency_code=EUR).
 
 ## License
 

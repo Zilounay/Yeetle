@@ -6,7 +6,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 
 ## What is signed
 
-Only what this repository builds: the Yeetle installer and the program files inside it, made by the GitHub Actions release workflow (`.github/workflows/release.yml`) from a tagged commit of this repository. Nothing is signed by hand or built on a personal PC. Libraries from other projects (Avalonia, LibVLC, FFmpeg, SQLite, Velopack and the others in `Directory.Packages.props`) ship as their authors publish them and are not signed with Yeetle's certificate.
+Only what this repository builds: the Yeetle installer and the program files inside it, made by the GitHub Actions release workflow (`.github/workflows/release.yml`) from a tagged commit of this repository. Nothing is signed by hand or built on a personal PC. Libraries from other projects (Avalonia, SukiUI, LibVLC, SQLite, Dapper, Velopack, CommunityToolkit.Mvvm and the others in `Directory.Packages.props`) ship as their authors publish them and are not signed with Yeetle's certificate.
 
 ## Team and roles
 
