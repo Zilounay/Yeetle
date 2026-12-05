@@ -228,6 +228,11 @@
                                    Text="{res:Tr HomeReady}" IsVisible="{Binding Session.HasNewClips}" />
                         <TextBlock FontSize="36" FontWeight="Bold" TextWrapping="Wrap" Text="{Binding Session.HomeText}"
                                    IsVisible="{Binding Session.IsHomeLoaded}" />
+                        <!-- From how many folders, the oldest recording, about how long at the default speed (#96). -->
+                        <Panel IsVisible="{Binding Session.ShowsReadyDetail}">
+                            <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{Binding Session.Home.ReadyDetail}"
+                                       IsVisible="{Binding Session.Home.ReadyDetail, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        </Panel>
                         <!-- Until the count of new clips arrives (#78): a placeholder as tall as the text. -->
                         <Border Classes="skeleton" Width="420" Height="36" Margin="0,4" IsVisible="{Binding !Session.IsHomeLoaded}" />
                     </StackPanel>
