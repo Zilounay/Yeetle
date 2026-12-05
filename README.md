@@ -15,7 +15,7 @@ Run the installer and Yeetle opens. It updates itself in one click when a new ve
 - **Review fast.** One clip at a time, keyboard first: Enter keeps, Del yeets, Shift+→ skips. Play at up to 4x, switch audio tracks, and jump back to any clip of the session.
 - **Tag properly.** Games, maps, heroes, weapons, friends, moments: your own vocabulary in boxes with rules like "one map per clip". Starter tags for 20 popular games are included, and you only get the games you play.
 - **Tags that carry over.** The previous clip's tags are applied to the next one, so a run of clips from the same game needs no re-tagging.
-- **The game, already tagged.** Yeetle notes which game was running when a clip was recorded (from the program itself, OBS or your capture app's folders) and tags it before you open the clip. Nothing about your other programs is kept.
+- **The game, already tagged.** Yeetle notes which game was running when a clip was recorded (from the program itself, OBS or your capture app's folders) and tags it before you open the clip.
 - **Knows when your stream ends.** It can wait in the notification area, pick up new clips as they arrive, stay out of the way while you're live, and ask "Review them now?" once the stream is over.
 - **Mark moments.** Drop a marker on the kill or the joke while the clip plays, and find every marker later.
 - **Find anything.** A library organized by tags instead of folders: "CS2 + Dust2 + M4" finds those clips in a second. Browse by clip, or by session to see what you decided each night.
