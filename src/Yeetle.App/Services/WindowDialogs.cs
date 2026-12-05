@@ -138,7 +138,10 @@ public sealed class WindowDialogs(
     public bool IsMainWindowShown =>
         Avalonia.Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow.IsVisible: true };
 
-    public Task<bool?> AskStatisticsAsync() => ShowAsync<bool?>(new StatisticsNoticeWindow(shell.OpenLink));
+    // Closed with the X or Esc counts as no: nothing is sent and the app goes on. Null only when it
+    // could not be shown.
+    public async Task<bool?> AskStatisticsAsync() =>
+        ActiveWindow() is null ? null : await ShowAsync<bool?>(new StatisticsNoticeWindow(shell.OpenLink)) ?? false;
 
     public Task ShowSupportAsync(string message, Action<string> count) =>
         ShowAsync<object>(new SupportWindow(message, count, shell.OpenLink));
