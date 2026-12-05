@@ -47,10 +47,13 @@ public sealed partial class SessionViewModel : ViewModelBase
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(StartCommand))]
-    [NotifyPropertyChangedFor(nameof(HasNewClips))]
+    [NotifyPropertyChangedFor(nameof(HasNewClips), nameof(ShowsReadyDetail))]
     private int _newCount;
 
     public bool HasNewClips => NewCount > 0;
+
+    // The home card's line under the count (#96): only when it counts new clips, not a paused session.
+    public bool ShowsReadyDetail => HasNewClips && Paused is null;
 
     [ObservableProperty]
     private string _counter = string.Empty;
@@ -198,7 +201,7 @@ public sealed partial class SessionViewModel : ViewModelBase
     // A session paused (#69 review): Pause, closing the app or a crash leave it in the journal, and
     // Start picks it up where it was left.
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsPaused), nameof(StartText), nameof(NeedsSources))]
+    [NotifyPropertyChangedFor(nameof(IsPaused), nameof(StartText), nameof(NeedsSources), nameof(ShowsReadyDetail))]
     [NotifyCanExecuteChangedFor(nameof(StartCommand))]
     private UnfinishedSession? _paused;
 

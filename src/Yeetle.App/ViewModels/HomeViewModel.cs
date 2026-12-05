@@ -2,6 +2,7 @@ using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Yeetle.App.Resources;
+using Yeetle.Application.Diagnostics;
 using Yeetle.Application.Library;
 using Yeetle.Domain.Clips;
 using Yeetle.Domain.Library;
@@ -14,7 +15,7 @@ public sealed record WeekBar(double Height, string Tip);
 
 // The home dashboard's four cards under "Ready to review" (#96, decided in #63). Read in the background,
 // with placeholders until then (#78); the cards' clicks go to the main window.
-public sealed partial class HomeViewModel(HomeDashboard dashboard) : ViewModelBase
+public sealed partial class HomeViewModel(HomeDashboard dashboard, ILog log) : ViewModelBase
 {
     // The tallest bar of the weeks card, in pixels.
     private const double BarHeight = 64;
@@ -22,6 +23,9 @@ public sealed partial class HomeViewModel(HomeDashboard dashboard) : ViewModelBa
     private const string Separator = " · ";
 
     private HomeView? _view;
+
+    // Several refreshes can run at once (a commit also changes the library): only the last one shows.
+    private int _refresh;
 
     [ObservableProperty]
     private bool _isLoaded;
@@ -75,8 +79,21 @@ public sealed partial class HomeViewModel(HomeDashboard dashboard) : ViewModelBa
     // numbers arrive.
     public async Task RefreshAsync()
     {
-        _view = await dashboard.LoadAsync();
-        Show();
+        var refresh = ++_refresh;
+        try
+        {
+            var view = await dashboard.LoadAsync();
+            if (refresh != _refresh)
+                return;
+            _view = view;
+            Show();
+        }
+        catch (Exception e)
+        {
+            // The cards are extras: they stay as they were (or empty) rather than pulsing forever.
+            log.Error("The home dashboard could not be read.", e);
+            ShowLoaded();
+        }
     }
 
     public void Relocalize() => Show();
@@ -108,6 +125,11 @@ public sealed partial class HomeViewModel(HomeDashboard dashboard) : ViewModelBa
                 string.Format(Strings.HomeWeekTip, w.Monday.ToString(DateFormat, CultureInfo.CurrentCulture), w.Clips))).ToList();
         ThisWeek = string.Format(Strings.HomeThisWeek, view.Weeks[^1].Clips);
         TopTags = view.TopTags;
+        ShowLoaded();
+    }
+
+    private void ShowLoaded()
+    {
         IsLoaded = true;
         OnPropertyChanged(nameof(HasLastSession));
         OnPropertyChanged(nameof(HasRecentlyKept));
