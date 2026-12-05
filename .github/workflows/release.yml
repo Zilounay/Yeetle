@@ -89,3 +89,13 @@ jobs:
         run: >
           vpk upload github --repoUrl https://github.com/${{ github.repository }} --token ${{ github.token }}
           --outputDir releases --tag ${{ github.ref_name }} --releaseName "Yeetle ${{ steps.version.outputs.value }}" --publish
+
+      # SignPath Foundation asks for the code signing policy on every download page (#29).
+      - name: Link the code signing policy on the release page
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $body = gh release view '${{ github.ref_name }}' --repo '${{ github.repository }}' --json body --jq .body
+          $policy = "Code signing policy: https://github.com/${{ github.repository }}/blob/main/docs/CODE_SIGNING.md"
+          gh release edit '${{ github.ref_name }}' --repo '${{ github.repository }}' --notes "$body`n`n$policy"
