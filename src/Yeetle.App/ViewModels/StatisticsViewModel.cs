@@ -1,6 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Yeetle.App.Resources;
 using Yeetle.Application.Settings;
+using Yeetle.Application.Shell;
 using Yeetle.Application.Statistics;
 
 namespace Yeetle.App.ViewModels;
@@ -12,8 +14,12 @@ public sealed record StatGroup(string Title, IReadOnlyList<StatRow> Rows);
 // Settings › Your stats (#21): a plain list of the user's own numbers, and the switch that shares the
 // counts.
 public sealed partial class StatisticsViewModel(
-    UsageStatistics statistics, IUsageStore store, ILibraryNumbers library, SettingsService settings) : ViewModelBase
+    UsageStatistics statistics, IUsageStore store, ILibraryNumbers library, SettingsService settings, IShell shell) : ViewModelBase
 {
+    // The privacy notice on GitHub (#30): exactly what is sent.
+    [RelayCommand]
+    private void OpenPrivacy() => shell.OpenLink(YeetleLinks.Privacy);
+
     private const int SecondsPerMinute = 60;
     private const int MinutesPerHour = 60;
     private const int MillisecondsPerSecond = 1000;

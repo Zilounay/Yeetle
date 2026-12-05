@@ -8,6 +8,9 @@ public static class YeetleLinks
     public const string Issues = Repository + "/issues";
     public const string Releases = Repository + "/releases";
 
+    // The privacy notice (#30): what Yeetle sends, and to whom.
+    public const string Privacy = Repository + "/blob/main/docs/PRIVACY.md";
+
     public const string Email = "sixonetube@gmail.com";
     public const string MailTo = "mailto:" + Email + "?subject=Yeetle";
     public const string PayPal = Email;
@@ -16,7 +19,7 @@ public static class YeetleLinks
 
     // A rough estimate of the hours spent on Yeetle, testing and thinking included, rounded up. Raised
     // with every pull request (CLAUDE.md, Workflow).
-    public const int HoursSpent = 278;
+    public const int HoursSpent = 280;
 
     // Always the newest release's installer (docs/RELEASING.md).
     public const string Download = Repository + "/releases/latest/download/YeetleApp-win-Setup.exe";

@@ -5200,5 +5200,14 @@ namespace Yeetle.App.Resources {
                 return ResourceManager.GetString("DiagnosticsCopied", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exactly what is sent (privacy notice).
+        /// </summary>
+        public static string PrivacyNoticeLink {
+            get {
+                return ResourceManager.GetString("PrivacyNoticeLink", resourceCulture);
+            }
+        }
     }
 }

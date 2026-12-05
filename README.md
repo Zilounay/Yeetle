@@ -32,6 +32,10 @@ dotnet run --project src/Yeetle.Desktop
 
 That copy uses only the given folder and can run beside the real one. It still reads and changes the clip files of the source folders you add to it, so add a folder of copies.
 
+## Privacy
+
+Yeetle needs no account, and your videos, file names and folders never leave your PC. What it does send (the update check, the usage statistics you can turn off, and the Report form when you press Send) is described in [`docs/PRIVACY.md`](docs/PRIVACY.md).
+
 ## License
 
 Yeetle is licensed under the [GNU General Public License v3.0](LICENSE). You can use, study, modify and share it; modified versions you distribute must stay open source under the same license.

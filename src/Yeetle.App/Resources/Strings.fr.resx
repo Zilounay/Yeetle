@@ -1729,4 +1729,7 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="DiagnosticsCopied" xml:space="preserve">
     <value>Diagnostics copiés. Collez-les dans votre signalement ou message.</value>
   </data>
+  <data name="PrivacyNoticeLink" xml:space="preserve">
+    <value>Ce qui est envoyé, en détail (confidentialité)</value>
+  </data>
 </root>
