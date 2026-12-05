@@ -134,6 +134,8 @@
                                 <TextBlock Classes="h3" Text="{res:Tr StatsNoticeTitle}" />
                                 <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr StatsNoticeQuestion}" />
                                 <TextBlock Classes="hint" TextWrapping="Wrap" Text="{res:Tr StatsNoticeLater}" />
+                                <Button Classes="link" HorizontalAlignment="Left" Content="{res:Tr PrivacyNoticeLink}"
+                                        Command="{Binding OpenPrivacyCommand}" />
                             </StackPanel>
                             <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding ShareStatistics}"
                                           AutomationProperties.Name="{res:Tr StatsNoticeTitle}" />

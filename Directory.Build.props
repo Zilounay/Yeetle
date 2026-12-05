@@ -12,6 +12,8 @@
   <PropertyGroup>
     <!-- Every binary says it is Yeetle: SignPath checks the product name of what it signs (#29). -->
     <Product>Yeetle</Product>
+    <!-- One product version on all of Yeetle's files, equal to the tag: no "+commit" suffix (#164). -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <VersionPrefix>0.0.2</VersionPrefix>
     <BuildNumber Condition="'$(BuildNumber)' == ''">$(GITHUB_RUN_NUMBER)</BuildNumber>
     <BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>

@@ -5,6 +5,7 @@ using Yeetle.App.Resources;
 using Yeetle.App.Services;
 using Yeetle.Application.Library;
 using Yeetle.Application.Settings;
+using Yeetle.Application.Shell;
 using Yeetle.Application.Statistics;
 using Yeetle.Application.Tagging;
 using Yeetle.Domain.Tagging;
@@ -79,6 +80,7 @@ public sealed partial class SetupViewModel : ViewModelBase
     private readonly GameActivity _activity;
     private readonly IPreTagStore _preTags;
     private readonly UsageStatistics _statistics;
+    private readonly IShell _shell;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsLanguage), nameof(IsGames), nameof(IsPreTagging), nameof(IsFolders), nameof(CanGoBack),
@@ -97,8 +99,9 @@ public sealed partial class SetupViewModel : ViewModelBase
 
     public SetupViewModel(SettingsService settings, SourceFolders folders, RecordingFolderFinder finder, TagFileImport tagFiles,
         TagManager tagManager, IFolderPicker picker, IStartWithWindows startWithWindows, GameActivity activity, IPreTagStore preTags,
-        IYeetleServer server, UsageStatistics statistics)
+        IYeetleServer server, UsageStatistics statistics, IShell shell)
     {
+        _shell = shell;
         TellsStatistics = server.IsSetUp;
         _statistics = statistics;
         _activity = activity;
@@ -126,6 +129,10 @@ public sealed partial class SetupViewModel : ViewModelBase
 
     // The question about usage statistics shows on the last screen, once there is a server to send them to.
     public bool TellsStatistics { get; }
+
+    // The privacy notice beside the statistics switch, before anything is sent (#164).
+    [RelayCommand]
+    private void OpenPrivacy() => _shell.OpenLink(YeetleLinks.Privacy);
 
     // Its answer: the same switch as in Settings › Your stats, on by default (#21).
     public bool ShareStatistics

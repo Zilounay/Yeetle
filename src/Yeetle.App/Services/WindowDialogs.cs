@@ -138,6 +138,8 @@ public sealed class WindowDialogs(
     public bool IsMainWindowShown =>
         Avalonia.Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow.IsVisible: true };
 
+    public Task<bool?> AskStatisticsAsync() => ShowAsync<bool?>(new StatisticsNoticeWindow(shell.OpenLink));
+
     public Task ShowSupportAsync(string message, Action<string> count) =>
         ShowAsync<object>(new SupportWindow(message, count, shell.OpenLink));
 

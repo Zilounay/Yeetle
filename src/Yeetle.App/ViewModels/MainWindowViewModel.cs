@@ -381,8 +381,9 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         await AskSupportAsync();
     }
 
-    // Once, when statistics can be sent and the setup did not say it already (#21). Closed without an
-    // answer, nothing is sent and the next start asks again.
+    // Once, when statistics can be sent and the setup did not say it already (#21): with the setup paused,
+    // the first screen after installing, with the privacy notice (#164). Nothing is sent before it is
+    // answered (UsageStatistics.UploadAsync); closed without an answer, the next start asks again.
     private async Task AskStatisticsAsync()
     {
         var values = _settings.Values.Statistics;
@@ -392,9 +393,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IHotkeyTarget
         bool? answer;
         try
         {
-            answer = await _dialogs.ChooseAsync(Resources.Strings.StatsNoticeTitle,
-                Resources.Strings.StatsNoticeQuestion + Environment.NewLine + Environment.NewLine + Resources.Strings.StatsNoticeLater,
-                [(Resources.Strings.StatsNoticeOk, true), (Resources.Strings.StatsNoticeOff, false)]);
+            answer = await _dialogs.AskStatisticsAsync();
         }
         finally
         {

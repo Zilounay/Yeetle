@@ -1549,12 +1549,6 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   <data name="StatsNoticeTitle" xml:space="preserve">
     <value>Vos stats</value>
   </data>
-  <data name="StatsNoticeOk" xml:space="preserve">
-    <value>Oui</value>
-  </data>
-  <data name="StatsNoticeOff" xml:space="preserve">
-    <value>Non merci</value>
-  </data>
   <data name="StatsNoticeLater" xml:space="preserve">
     <value>Vous pourrez toujours changer ça dans Paramètres › Vos stats.</value>
   </data>
@@ -1731,5 +1725,8 @@ On ne pourra plus le choisir. Les {1} clip(s) qui l'ont déjà le gardent sous c
   </data>
   <data name="PrivacyNoticeLink" xml:space="preserve">
     <value>Ce qui est envoyé, en détail (confidentialité)</value>
+  </data>
+  <data name="StatsNoticeContinue" xml:space="preserve">
+    <value>Continuer</value>
   </data>
 </root>
