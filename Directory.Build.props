@@ -10,6 +10,8 @@
        passes the tag's version (vX.Y.Z) as VersionPrefix. Between releases this is the version
        being built. The file version adds the CI run number (0 locally): 0.0.1.<build>. -->
   <PropertyGroup>
+    <!-- Every binary says it is Yeetle: SignPath checks the product name of what it signs (#29). -->
+    <Product>Yeetle</Product>
     <VersionPrefix>0.0.2</VersionPrefix>
     <BuildNumber Condition="'$(BuildNumber)' == ''">$(GITHUB_RUN_NUMBER)</BuildNumber>
     <BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
